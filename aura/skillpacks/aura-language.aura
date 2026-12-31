@@ -4,7 +4,7 @@ fn skill() {
         id: "aura-language",
         title: "Aura language engineering",
         summary: "Implement and explain real Aura syntax using the repository as source of truth",
-        workflow: ["Read the language specification and interpreter before editing", "Write only syntax supported by the current Aura grammar", "Add focused regression tests for each semantic change", "Update runnable .aura examples and reference docs", "Run the full test suite and Aura doctor"],
+        workflow: ["Read the language specification and interpreter before editing", "Write only syntax supported by the current Aura grammar", "Use delete(map, key) to remove map entries and check its boolean result", "Add focused regression tests for each semantic change", "Update runnable .aura examples and reference docs", "Run the full test suite and Aura doctor"],
         guardrails: ["Never invent unsupported syntax", "Do not describe roadmap items as implemented", "Prefer Aura source over host-language substitutes"]
     }
 }
