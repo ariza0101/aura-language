@@ -43,7 +43,7 @@ def validate() -> list[str]:
     readme = ROOT / "README.md"
     if readme.is_file():
         markdown = readme.read_text(encoding="utf-8")
-        for raw_target in re.findall(r"(?<!!)\\[[^]]*\\]\\(([^)]+)\\)", markdown):
+        for raw_target in re.findall(r"\\]\\(([^)]+)\\)", markdown):
             target = raw_target.split("#", 1)[0].strip()
             if not target or "://" in target or target.startswith("mailto:"):
                 continue
