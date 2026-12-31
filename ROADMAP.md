@@ -7,7 +7,7 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [x] Initial lexer, parser, tree-walking interpreter, functions, closures, CLI, and REPL
 - [x] Initial language reference, tests, and example program
 - [x] AI-first, web, game/3D, desktop/OS, and expanded computing specifications
-- [ ] Confirm CI passes on the latest main commit and resolve all regressions
+- [x] Confirm CI passes on the latest main commit and resolve all regressions
 - [ ] Improve diagnostics, source spans, and call traces
 - [x] Array and map literals, indexed reads and writes, and collection built-ins
 - [x] Indexed assignment and array/string slicing with optional bounds and steps
