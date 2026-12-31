@@ -1,0 +1,18 @@
+# Functional collection operations in Aura
+
+fn double(value) {
+    return value * 2
+}
+
+fn is_even(value) {
+    return value % 2 == 0
+}
+
+fn add(total, value) {
+    return total + value
+}
+
+let numbers = [1, 2, 3, 4]
+print("Mapped:", map(numbers, double))
+print("Filtered:", filter(numbers, is_even))
+print("Reduced:", reduce(numbers, 0, add))
