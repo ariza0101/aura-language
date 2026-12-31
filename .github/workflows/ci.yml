@@ -50,6 +50,9 @@ jobs:
           test -f "$RUNNER_TEMP/aura-agent-smoke/.agents/skills/aura-roblox/SKILL.md"
           test -f "$RUNNER_TEMP/aura-agent-smoke/.claude/skills/blender-3d/SKILL.md"
           test -f "$RUNNER_TEMP/aura-agent-smoke/.github/skills/media-production/SKILL.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.agents/skills/compiler-engineering/SKILL.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.claude/skills/backend-development/SKILL.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.github/skills/mathematics/SKILL.md"
           aura agent install "$RUNNER_TEMP/aura-agent-smoke" --tools copilot
           aura agent list
       - name: Check Aura version
