@@ -37,3 +37,17 @@ def test_discovery_recursively_finds_and_deduplicates_files(tmp_path):
     first.write_text("assert(true)", encoding="utf-8")
     second.write_text("assert(true)", encoding="utf-8")
     assert discover([str(tmp_path), str(first)]) == sorted([first, second], key=lambda item: item.resolve().as_posix())
+
+
+def test_runner_rejects_symlink_test_file(tmp_path, capsys):
+    target = tmp_path / "target.aura"
+    target.write_text("assert(true)", encoding="utf-8")
+    link = tmp_path / "linked.aura"
+    link.symlink_to(target)
+    assert main([str(link)]) == 2
+    assert "refusing symlink test path" in capsys.readouterr().err
+
+
+def test_runner_reports_empty_test_directory(tmp_path, capsys):
+    assert main([str(tmp_path)]) == 2
+    assert "no .aura test files found" in capsys.readouterr().err
