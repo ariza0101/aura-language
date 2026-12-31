@@ -1,0 +1,13 @@
+# Lesson 12: calculate a game leaderboard
+let players = [
+    {"name": "Ari", "score": 120},
+    {"name": "Sam", "score": 95},
+    {"name": "Lee", "score": 140}
+]
+fn add_bonus(score, bonus) {
+    return score + bonus
+}
+for player in players {
+    let final_score = add_bonus(player["score"], 10)
+    print(player["name"], "final score:", final_score)
+}
