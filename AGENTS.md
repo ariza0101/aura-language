@@ -44,6 +44,7 @@ python -m pip check
 python -m pytest -q
 python -m aura --help
 python -m aura examples/hello.aura
+python -m aura examples/collections.aura
 aura --help
 aura examples/hello.aura
 ```
