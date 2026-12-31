@@ -1,16 +1,17 @@
-# Lesson 9: a tiny study quiz using maps and functions
+# Lesson 9: a tiny study quiz using maps, arrays, and functions
 let questions = [
     {"question": "What keyword defines a function?", "answer": "fn"},
     {"question": "What keyword creates a variable?", "answer": "let"},
     {"question": "What value represents no value?", "answer": "nil"}
 ]
+let attempts = ["fn", "let", "nil"]
 fn check_answer(expected, submitted) {
     return expected == submitted
 }
 let correct = 0
-for item in questions {
-    print("Question:", item["question"])
-    if check_answer(item["answer"], item["answer"]) {
+for index in range(0, len(questions)) {
+    print("Question:", questions[index]["question"])
+    if check_answer(questions[index]["answer"], attempts[index]) {
         correct = correct + 1
     }
 }
