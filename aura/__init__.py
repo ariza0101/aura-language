@@ -442,6 +442,9 @@ class Interpreter:
             "keys": lambda value: list(value.keys()) if isinstance(value, dict) else self._collection_error("keys", "a map"),
             "values": lambda value: list(value.values()) if isinstance(value, dict) else self._collection_error("values", "a map"),
             "has": self._has,
+            "sum": self._sum,
+            "all": self._all,
+            "any": self._any,
             "upper": lambda value: self._string_operation("upper", value, str.upper),
             "lower": lambda value: self._string_operation("lower", value, str.lower),
             "trim": lambda value: self._string_operation("trim", value, str.strip),
@@ -560,6 +563,26 @@ class Interpreter:
         if not isinstance(collection, (list, dict, str)):
             raise AuraError("has() expects an array, map, or string")
         return value in collection
+
+    @staticmethod
+    def _sum(values: Any) -> int | float:
+        if not isinstance(values, list):
+            raise AuraError("sum() expects an array of numbers")
+        if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in values):
+            raise AuraError("sum() array items must all be numbers")
+        return sum(values)
+
+    @staticmethod
+    def _all(values: Any) -> bool:
+        if not isinstance(values, list):
+            raise AuraError("all() expects an array")
+        return all(Interpreter.truthy(value) for value in values)
+
+    @staticmethod
+    def _any(values: Any) -> bool:
+        if not isinstance(values, list):
+            raise AuraError("any() expects an array")
+        return any(Interpreter.truthy(value) for value in values)
 
     def run(self, source: str, source_path: str | Path | None = None) -> Any:
         previous_path = self.current_path

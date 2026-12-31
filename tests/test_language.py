@@ -596,3 +596,26 @@ print(round(2.5))
 def test_numeric_rounding_builtins_validate_arguments(source, message):
     with pytest.raises(AuraError, match=re.escape(message)):
         run(source)
+
+
+def test_array_aggregation_builtins():
+    output = []
+    run("""
+print(sum([1, 2, 3.5]))
+print(all([true, 1, "yes"]))
+print(all([]))
+print(any([false, 0, "ready"]))
+print(any([]))
+""", output.append)
+    assert output == ["6.5", "true", "true", "true", "false"]
+
+
+@pytest.mark.parametrize("source, message", [
+    ("sum(4)", "sum() expects an array of numbers"),
+    ("sum([1, true])", "sum() array items must all be numbers"),
+    ("all(1)", "all() expects an array"),
+    ("any(\"x\")", "any() expects an array"),
+])
+def test_array_aggregation_builtins_validate_arguments(source, message):
+    with pytest.raises(AuraError, match=re.escape(message)):
+        run(source)
