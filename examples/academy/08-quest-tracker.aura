@@ -1,0 +1,16 @@
+# Lesson 8: game quest tracker data
+let quests = [
+    {"name": "Find the key", "complete": true, "reward": 10},
+    {"name": "Open the gate", "complete": false, "reward": 20},
+    {"name": "Reach the village", "complete": false, "reward": 15}
+]
+let earned = 0
+for quest in quests {
+    if quest["complete"] {
+        earned = earned + quest["reward"]
+        print("Complete:", quest["name"])
+    } else {
+        print("Remaining:", quest["name"])
+    }
+}
+print("Earned quest points:", earned)
