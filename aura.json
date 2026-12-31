@@ -139,5 +139,15 @@
   "manifest_schemas": {
     "plugin": "schemas/aura-plugin.schema.json",
     "connector": "schemas/aura-connector.schema.json"
+  },
+  "language_specification": "docs/language-specification.md",
+  "project_policies": {
+    "license": "LICENSE",
+    "legal_release_policy": "docs/legal-and-release-policy.md",
+    "security": "SECURITY.md",
+    "third_party_notices": "THIRD_PARTY_NOTICES.md",
+    "trademarks": "TRADEMARKS.md",
+    "code_of_conduct": "CODE_OF_CONDUCT.md",
+    "support": "SUPPORT.md"
   }
 }
