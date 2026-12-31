@@ -24,7 +24,7 @@ class AuraError(Exception):
                  phase: str | None = None, line: int | None = None,
                  column: int | None = None, source: str | None = None):
         super().__init__(message)
-        match = re.match(r"^\\[(\\d+):(\\d+)\\] ", message)
+        match = re.match(r"^\[(\d+):(\d+)\] ", message)
         if match:
             line = line if line is not None else int(match.group(1))
             column = column if column is not None else int(match.group(2))
