@@ -589,6 +589,8 @@ class Interpreter:
                 raise AuraError("return can only be used inside a function") from signal
             except LoopSignal as signal:
                 raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
+            except AuraThrown as signal:
+                raise AuraError(f"Uncaught throw: {self._stringify(signal.value)}") from signal
         finally:
             self.current_path = previous_path
 
