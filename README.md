@@ -44,6 +44,7 @@ python -m aura
 - [Expanded computing domains](docs/expanded-computing-domains.md)
 - [Creative editing and production suite](docs/creative-editing-and-production-suite.md)
 - [Film, television, and cinematic production](docs/film-and-tv-production.md)
+- [Advanced effects, sound design, and 3D creation](docs/advanced-effects-sound-and-3d.md)
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
