@@ -234,3 +234,16 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Aura AI production assistant: reversible edit plans, project-aware agents, test tools, and human approvals
 - [ ] Cross-product handoff between games, replays, clips, video, audio, graphics, and publishing
 - [ ] Validate real media, frame accuracy, exports, stream stability, game performance, privacy, and accessibility
+
+
+## 19. Creator studio and media operations
+
+- [ ] Aura Capture: multi-source screen/game/camera/audio capture, markers, health diagnostics, and recovery
+- [ ] Aura Clips: transcript-assisted highlights, reframing, captions, batch variants, and source-linked edits
+- [ ] Aura Stream: scenes, source management, audio routing, stream health, local recording, and secure destinations
+- [ ] Aura Broadcast: multicamera production, rundown, remote guests, replay, operator roles, and redundancy
+- [ ] Aura Replay: gameplay/event markers, synchronized sources, review, and clip handoff
+- [ ] Creator workspace: shared media graph, metadata, asset identity, templates, archives, and cross-product handoff
+- [ ] Publishing operations: calendars, platform validation, rights tracking, analytics imports, and archive packages
+- [ ] Permission-scoped production agents with reversible plans, audit logs, and approval gates
+- [ ] Validate long-duration capture, stream stability, sync, exports, privacy, accessibility, recovery, and interoperability
