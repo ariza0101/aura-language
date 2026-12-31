@@ -17,6 +17,8 @@ python -m aura
 
 ## Current language foundation
 
+The discovery catalogue now tracks **526 external tools across 13 categories**, including **124 game-development tools**, **79 media/audio/image tools**, and a new education-and-learning category. These are discovery records, not 526 working Aura integrations; check each entry's status before relying on it.
+
 - Variables, numbers, strings, booleans, nil, arrays, maps, and indexed reads/writes
 - Arithmetic, comparisons, and boolean operators
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
