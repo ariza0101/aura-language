@@ -87,6 +87,10 @@ jobs:
         run: python -m aura examples/collections.aura
       - name: Run collections example through installed CLI
         run: aura examples/collections.aura
+      - name: Run module import example through both CLIs
+        run: |
+          python -m aura examples/modules/main.aura
+          aura examples/modules/main.aura
       - name: Run game logic example
         run: aura examples/game_inventory.aura
       - name: Run media timeline example
