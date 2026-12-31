@@ -65,7 +65,7 @@ Existing files are preserved by default. Use `--force` only when you intentional
 | Windsurf | `.windsurf/rules/aura.md` | Shared instructions |
 | Continue | `.continue/rules/aura.md` | Shared instructions |
 
-Native skill discovery varies by product and version. The same repository can carry several formats, but each agent harness decides which files it loads. Some products may require a new session, explicit skill selection, approval, or configuration.
+Native skill discovery varies by product and version. The installer writes the 45 native skill packs into `.agents/skills/`, `.claude/skills/`, and `.github/skills/` for the matching providers. The same repository can carry several formats, but each agent harness decides which files it loads. Some products may require a new session, explicit skill selection, approval, or configuration.
 
 ## Aura-native skill library
 
