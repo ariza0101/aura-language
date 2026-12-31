@@ -23,12 +23,13 @@ def validate() -> list[str]:
         return [f"Cannot read aura.json: {exc}"]
 
     required = ("schema_version", "name", "version", "runtime", "implemented_features",
-                "not_implemented_yet", "agent_instructions", "language_reference", "integrations_registry")
+                "not_implemented_yet", "agent_instructions", "language_reference", "integrations_registry",
+                "ai_agent_setup", "agent_skill_directories", "agent_skills")
     for key in required:
         if key not in manifest:
             errors.append(f"aura.json is missing required field: {key}")
 
-    for key in ("agent_instructions", "language_reference"):
+    for key in ("agent_instructions", "language_reference", "ai_agent_setup"):
         target = manifest.get(key)
         if isinstance(target, str) and not (ROOT / target).is_file():
             errors.append(f"aura.json points to missing {key}: {target}")
@@ -54,6 +55,12 @@ def validate() -> list[str]:
     for target in manifest.get("examples", []):
         if not (ROOT / target).is_file():
             errors.append(f"Missing Aura example: {target}")
+
+    for provider, directory in manifest.get("agent_skill_directories", {}).items():
+        for skill in manifest.get("agent_skills", []):
+            skill_path = ROOT / directory / skill / "SKILL.md"
+            if not skill_path.is_file():
+                errors.append(f"Missing {provider} agent skill {skill}: {skill_path.relative_to(ROOT)}")
 
     instruction_files = manifest.get("agent_instruction_files", [])
     for target in instruction_files:
