@@ -1,0 +1,55 @@
+import pytest
+
+from aura import AuraError, run
+from aura.bytecode import Bytecode, Instruction, compile_source, run_source
+
+
+def test_vm_compiles_to_real_instructions_and_disassembles():
+    code = compile_source("let answer = 6 * 7\nprint(answer)")
+    assert any(item.op == "BINARY" for item in code.instructions)
+    assert "BUILD_LIST" not in code.disassemble()
+    assert "CALL 1" in code.disassemble()
+
+
+@pytest.mark.parametrize("source", [
+    "let total = 1 + 2 * 3\nprint(total)",
+    "let values = [1, 2, 3]\nvalues[1] = 9\nprint(values)",
+    'let data = {name: "Aura", score: 10}\nprint(data.name)',
+    'let data = {name: "Aura"}\nlet name = "score"\ndata[name] = 8\nprint(data[name])',
+    'print("abcdef"[1:5:2])',
+    "print(0 and missing_name)\nprint(1 or missing_name)",
+    "let n = 0\nwhile n < 4 { n = n + 1 }\nprint(n)",
+    "let total = 0\nfor n in [1, 2, 3, 4] { total = total + n }\nprint(total)",
+    "let n = 0\nwhile true { n = n + 1\nif n == 3 { break } }\nprint(n)",
+    "let total = 0\nfor n in [1, 2, 3, 4] { if n == 2 { continue }\ntotal = total + n }\nprint(total)",
+])
+def test_vm_and_interpreter_match_for_supported_programs(source):
+    vm_output = []
+    interpreter_output = []
+    run_source(source, output=vm_output.append)
+    run(source, output=interpreter_output.append)
+    assert vm_output == interpreter_output
+
+
+def test_vm_returns_final_expression_result():
+    assert run_source("let value = 40\nvalue + 2") == 42
+
+
+def test_vm_rejects_unsupported_function_declarations_explicitly():
+    with pytest.raises(AuraError, match="does not yet support statement 'fn'"):
+        compile_source("fn answer() { return 42 }")
+
+
+def test_vm_verifier_rejects_invalid_jump_targets():
+    malformed = Bytecode([Instruction("JUMP", 99), Instruction("HALT")])
+    with pytest.raises(AuraError, match="Invalid bytecode jump target"):
+        from aura.bytecode import VirtualMachine
+        VirtualMachine.verify(malformed)
+
+
+def test_vm_cli_executes_file(tmp_path, capsys):
+    from aura import main
+    source = tmp_path / "vm_test.aura"
+    source.write_text('print("VM ready")', encoding="utf-8")
+    assert main(["vm", str(source)]) == 0
+    assert capsys.readouterr().out.strip() == "VM ready"
