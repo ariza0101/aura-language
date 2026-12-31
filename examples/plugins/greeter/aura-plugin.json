@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "aura-plugin",
+  "id": "org.aura.example-greeter",
+  "name": "Example Greeter Plugin",
+  "version": "0.1.0",
+  "api_version": "1",
+  "description": "A metadata-only example plugin manifest for learning Aura's plugin contract.",
+  "permissions": [
+    "project.read"
+  ],
+  "capabilities": [
+    "example.greeting"
+  ],
+  "entry_point": "plugin.py",
+  "dependencies": [],
+  "network_hosts": []
+}
