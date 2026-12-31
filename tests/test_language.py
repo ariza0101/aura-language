@@ -178,7 +178,7 @@ def test_for_loop_variable_does_not_leak():
 def test_boolean_operators_short_circuit():
     output = []
     run("""
-fn emit() { print("called") return true }
+fn emit() { print("called"); return true }
 let a = false and emit()
 let b = true or emit()
 """, output.append)
