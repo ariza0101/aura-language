@@ -29,7 +29,11 @@ def test_plugin_init_creates_valid_manifest_and_refuses_overwrite(tmp_path, caps
 
 def test_connector_init_creates_valid_manifest(tmp_path):
     assert main(["connector", "init", str(tmp_path), "--id", "org.example.api", "--name", "API"]) == 0
-    assert validate_manifest(tmp_path / "aura-connector.json", "connector") == []
+    manifest = tmp_path / "aura-connector.json"
+    assert validate_manifest(manifest, "connector") == []
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    assert data["auth"]["type"] == "none"
+    assert "secrets.access" not in data["permissions"]
 
 
 def test_plugin_manifest_rejects_traversal_and_unknown_permissions(tmp_path):
