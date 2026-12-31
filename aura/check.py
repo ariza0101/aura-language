@@ -12,6 +12,21 @@ import sys
 from . import AuraError, Lexer, Parser
 
 
+def check_source(source: str, source_name: str = "<stdin>") -> None:
+    """Parse in-memory Aura source without evaluating any statements."""
+    try:
+        Parser(Lexer(source).scan()).program()
+    except AuraError as exc:
+        raise AuraError(
+            f"{source_name}: {exc}",
+            code=exc.code,
+            phase=exc.phase,
+            line=exc.line,
+            column=exc.column,
+            source=source_name,
+        ) from exc
+
+
 def check_file(path: str | Path) -> None:
     """Read and parse one Aura file without evaluating any statements."""
     source_path = Path(path)
@@ -23,21 +38,17 @@ def check_file(path: str | Path) -> None:
             phase="io",
             source=str(source_path),
         ) from exc
-    try:
-        Parser(Lexer(source).scan()).program()
-    except AuraError as exc:
-        raise AuraError(
-            f"{source_path}: {exc}",
-            code=exc.code,
-            phase=exc.phase,
-            line=exc.line,
-            column=exc.column,
-            source=str(source_path),
-        ) from exc
+    check_source(source, str(source_path))
 
 
 def _result(filename: str) -> dict:
-    """Return one stable machine-readable result for a source file."""
+    """Return one stable machine-readable result for a source file or stdin."""
+    if filename == "-":
+        try:
+            check_source(sys.stdin.read())
+        except AuraError as exc:
+            return {"file": "-", "ok": False, "diagnostics": [exc.to_dict()]}
+        return {"file": "-", "ok": True, "diagnostics": []}
     try:
         check_file(filename)
     except AuraError as exc:
@@ -48,15 +59,22 @@ def _result(filename: str) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="aura check",
-        description="Parse Aura files without executing them.",
+        description="Parse Aura files or standard input without executing them.",
     )
     parser.add_argument(
         "--json",
         action="store_true",
-        help="emit one machine-readable JSON report for all files",
+        help="emit one machine-readable JSON report for all inputs",
     )
-    parser.add_argument("files", nargs="+", metavar="FILE.aura")
+    parser.add_argument(
+        "files",
+        nargs="+",
+        metavar="FILE.aura",
+        help="Aura source file; use - to read source from standard input",
+    )
     args = parser.parse_args(argv)
+    if args.files.count("-") > 1:
+        parser.error("standard input ('-') may only be specified once")
 
     results = [_result(filename) for filename in args.files]
     failed = any(not result["ok"] for result in results)
