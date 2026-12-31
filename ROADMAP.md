@@ -18,7 +18,7 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [x] Local-first package manager with source-tree lock hashes and safe local installation
 - [x] Parse-only syntax checking and expanded string standard library
 - [x] Runtime assertion built-in for executable checks
-- [x] Basic try/catch and explicit throw semantics
+- [x] Basic try/catch, finally, and explicit throw semantics
 - [x] Aura-native test runner with isolated test files and CI smoke coverage
 - [x] Aura-only plugin source format, scaffolding, validation, and trusted interpreter execution
 - [ ] Permission broker, plugin isolation, package signing, and connector runtime
