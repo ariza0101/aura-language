@@ -55,6 +55,8 @@ python -m aura
 - [Media, games, film, AI training, and QA](docs/media-game-film-ai-training-and-qa.md)
 - [Language reference](docs/language.md)
 - [Collections example](examples/collections.aura)
+- [Game inventory example](examples/game_inventory.aura)
+- [Media timeline example](examples/media_timeline.aura)
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
 - [AI agent quickstart](docs/ai-agent-quickstart.md)
