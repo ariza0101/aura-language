@@ -1,0 +1,3 @@
+# Aura-native smoke tests use assert; each file runs in a fresh interpreter.
+assert(1 + 1 == 2, "addition should work")
+assert(upper("aura") == "AURA", "string helpers should be available")
