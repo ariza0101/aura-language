@@ -83,3 +83,41 @@ fn choose(flag) {
 }
 let result = choose(true) + "wrong"
 """)
+
+
+def test_exhaustive_match_with_returning_cases_infers_return_type():
+    with pytest.raises(AuraError, match="operator '\\+' cannot combine number and string"):
+        check_types("""
+fn choose(flag) {
+    match flag {
+        case true { return 1 }
+        case _ { return 2 }
+    }
+}
+let result = choose(true) + "wrong"
+""")
+
+
+def test_non_exhaustive_match_does_not_infer_a_complete_return_type():
+    check_types("""
+fn maybe(flag) {
+    match flag {
+        case true { return 1 }
+    }
+}
+let result = maybe(false)
+result + " remains dynamic"
+""")
+
+
+def test_exhaustive_match_with_fallthrough_case_stays_dynamic():
+    check_types("""
+fn maybe(flag) {
+    match flag {
+        case true { return 1 }
+        case _ { print("no value") }
+    }
+}
+let result = maybe(true)
+result + " remains dynamic"
+""")
