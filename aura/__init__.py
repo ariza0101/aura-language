@@ -357,7 +357,7 @@ class Interpreter:
             "print": lambda *xs: self.output(" ".join(str(x) for x in xs)),
             "input": lambda prompt="": self.input_fn(str(prompt)),
             "len": len,
-            "type": lambda x: "nil" if x is None else ("bool" if isinstance(x, bool) else "number" if isinstance(x, (int, float)) else "string" if isinstance(x, str) else type(x).__name__),
+            "type": lambda x: "nil" if x is None else ("bool" if isinstance(x, bool) else "number" if isinstance(x, (int, float)) else "string" if isinstance(x, str) else "array" if isinstance(x, list) else "map" if isinstance(x, dict) else type(x).__name__),
             "str": str,
             "int": int,
             "float": float,
