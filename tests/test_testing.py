@@ -36,4 +36,4 @@ def test_discovery_recursively_finds_and_deduplicates_files(tmp_path):
     second = nested / "test_second.aura"
     first.write_text("assert(true)", encoding="utf-8")
     second.write_text("assert(true)", encoding="utf-8")
-    assert discover([str(tmp_path), str(first)]) == [first, second]
+    assert discover([str(tmp_path), str(first)]) == sorted([first, second], key=lambda item: item.resolve().as_posix())
