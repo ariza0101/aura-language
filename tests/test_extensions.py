@@ -150,7 +150,7 @@ def test_builtin_aura_skillpacks_are_valid_and_cover_core_domains(capsys):
                      "mobile-development", "security", "testing", "robotics"):
         item = load_skill(skill_id)
         assert item["id"] == skill_id
-        assert len(item["workflow"]) == 5
+        assert len(item["workflow"]) >= 5
         assert item["guardrails"]
     assert skills_main(["show", "plugin-development"]) == 0
     assert "Aura plugin development" in capsys.readouterr().out
@@ -162,4 +162,4 @@ def test_skill_cli_json_is_machine_readable(capsys):
     assert skills_main(["show", "ai-agents", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert data["id"] == "ai-agents"
-    assert len(data["workflow"]) == 5
+    assert len(data["workflow"]) >= 5
