@@ -160,3 +160,39 @@ try {
     run_source(source, output=vm_output.append)
     run(source, output=interpreter_output.append)
     assert vm_output == interpreter_output == ["caught", "finished"]
+def test_vm_source_diagnostics_include_file_path_for_lexical_errors(tmp_path):
+    from aura.bytecode import run_source
+
+    source_file = tmp_path / "broken-vm.aura"
+    with pytest.raises(AuraError) as exc:
+        run_source("let value = 1\n@", source_name=str(source_file))
+
+    diagnostic = exc.value.to_dict()
+    assert diagnostic["code"] == "AURA1000"
+    assert diagnostic["phase"] == "lexical"
+    assert diagnostic["source"] == str(source_file.resolve())
+    assert diagnostic["line"] == 2
+    assert diagnostic["column"] == 1
+
+
+def test_vm_source_diagnostics_include_file_path_for_runtime_errors(tmp_path):
+    from aura.bytecode import run_source
+
+    source_file = tmp_path / "runtime-vm.aura"
+    with pytest.raises(AuraError) as exc:
+        run_source("print(missing_name)", source_name=str(source_file))
+
+    diagnostic = exc.value.to_dict()
+    assert diagnostic["code"] == "AURA3000"
+    assert diagnostic["phase"] == "runtime"
+    assert diagnostic["source"] == str(source_file.resolve())
+    assert diagnostic["message"] == "Undefined name 'missing_name'"
+
+
+def test_vm_source_diagnostics_preserve_null_for_in_memory_sources():
+    from aura.bytecode import run_source
+
+    with pytest.raises(AuraError) as exc:
+        run_source("print(missing_name)")
+
+    assert exc.value.to_dict()["source"] is None
