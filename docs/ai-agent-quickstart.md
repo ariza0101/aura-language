@@ -6,7 +6,19 @@ This guide covers ChatGPT coding agents, Claude, Gemini, Copilot, Cursor, Aider,
 
 A repository cannot force every AI product to install a plugin or automatically load instructions. Aura provides a shared AGENTS.md plus conventions for common tools. The installer creates these files in your project; it does not install AI apps, configure accounts, or grant permissions.
 
-## 1. Give the AI the repository
+## 1. Learn Aura and inspect available apps
+
+Start with [Aura Academy](learn-aura.md) and run the seven programs in `examples/academy/`. Inspect the app directory:
+
+```bash
+python -m aura apps list
+python -m aura apps show vscode
+python -m aura apps show blender
+```
+
+Read [apps, plugins, and connectors](apps-plugins-connectors.md) to understand what is available and what is only planned.
+
+## 2. Give the AI the repository
 
 Repository: https://github.com/ariza0101/aura-language
 
@@ -14,7 +26,7 @@ Ask the agent:
 
 > Read AGENTS.md, aura.json, README.md, and docs/language.md. Explain which Aura features are implemented and which are planned. Do not guess. Use the interpreter and tests as the source of truth.
 
-## 2. Install Aura and agent instructions
+## 3. Install Aura and agent instructions
 
 Requires Python 3.10 or newer:
 
@@ -23,7 +35,7 @@ python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 aura agent install /path/to/your/project
 ```
 
-## 3. Install AI instructions into a project
+## 4. Install AI instructions into a project
 
 ```bash
 aura agent install /path/to/your/project
@@ -38,7 +50,7 @@ aura agent list
 
 Only use --force when you intentionally want to replace existing files. See [the complete agent installer guide](agent-installer.md).
 
-## 4. Run Aura
+## 5. Run Aura
 
 ```bash
 python -m aura examples/hello.aura
@@ -48,7 +60,7 @@ python -m aura doctor
 
 After installing the package, use the aura command instead of python -m aura if preferred.
 
-## 5. Ask the AI to write Aura code
+## 6. Ask the AI to write Aura code
 
 ```text
 Use Aura, not Python, for .aura programs.
@@ -60,7 +72,7 @@ Create a small .aura program, run it, and fix every error.
 Do not claim unimplemented roadmap features work.
 ```
 
-## 6. Ask the AI to implement a feature
+## 7. Ask the AI to implement a feature
 
 ```text
 Follow AGENTS.md. Inspect the current implementation before editing.
@@ -69,16 +81,16 @@ Implement one complete feature. Add success and failure tests, a runnable
 validation command. Fix failures and report exact test results and limitations.
 ```
 
-## 7. Use Aura in VS Code
+## 8. Use Aura in VS Code
 
 Open the repository folder in VS Code, create a Python virtual environment, install the development dependencies, and select that environment as the Python interpreter. Recommended extensions and tasks are in .vscode.
 
 This is a Python-based development setup. A dedicated Aura language server, syntax highlighter, debugger, and formatter are not yet implemented.
 
-## 8. Blender, games, and creative software
+## 9. Blender, games, and creative software
 
 Aura does not yet contain a game engine, Blender API adapter, video editor, or render pipeline. An AI may separately use installed creative tools if its environment supports them, but that does not mean Aura controls those tools.
 
-## 9. Validate changes
+## 10. Validate changes
 
 Run the commands in AGENTS.md. GitHub Actions tests Python 3.10, 3.11, 3.12, and 3.13. Interpreter tests do not prove that unimplemented game, video, 3D, GPU, or AI-training features work.
