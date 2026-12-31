@@ -1,0 +1,11 @@
+# Aura-native skill: Desktop application development
+fn skill() {
+    return {
+        id: "desktop-development",
+        title: "Desktop application development",
+        summary: "Plan cross-platform desktop software and native integrations",
+        workflow: ["Define supported operating systems and minimum versions", "Separate UI, application services, and storage", "Design keyboard navigation and accessibility", "Test packaging, updates, and rollback", "Verify native API behaviour on each target"],
+        guardrails: ["Do not claim native desktop targets without working builds", "Request OS permissions only when needed", "Keep user data migration reversible"]
+    }
+}
+skill()
