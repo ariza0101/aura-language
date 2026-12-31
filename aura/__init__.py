@@ -222,10 +222,19 @@ class Parser:
             return ("break",)
         if self.match("CONTINUE"):
             return ("continue",)
-        if self.at("IDENT") and self.tokens[self.i + 1].kind == "OP" and self.tokens[self.i + 1].value == "=":
-            name = self.take().value
-            self.take()
-            return ("assign", name, self.expression())
+        if self.at("IDENT"):
+            saved = self.i
+            target = self.expression()
+            if self.at("OP") and self.peek().value == "=":
+                self.take()
+                value = self.expression()
+                if target[0] == "name":
+                    return ("assign", target[1], value)
+                if target[0] == "index":
+                    return ("set_index", target[1], target[2], value)
+                t = self.peek()
+                raise AuraError(f"[{t.line}:{t.column}] Invalid assignment target")
+            self.i = saved
         return ("expr", self.expression())
 
     PRECEDENCE = {"or": 1, "and": 2, "==": 3, "!=": 3, "<": 4, "<=": 4, ">": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6}
@@ -438,6 +447,16 @@ class Interpreter:
             env.define(stmt[1], self.evaluate(stmt[2], env))
         elif kind == "assign":
             env.assign(stmt[1], self.evaluate(stmt[2], env))
+        elif kind == "set_index":
+            collection = self.evaluate(stmt[1], env)
+            index = self.evaluate(stmt[2], env)
+            value = self.evaluate(stmt[3], env)
+            try:
+                if not isinstance(collection, (list, dict)):
+                    raise TypeError("only arrays and maps support indexed assignment")
+                collection[index] = value
+            except (IndexError, KeyError, TypeError) as exc:
+                raise AuraError(f"Invalid indexed assignment: {exc}") from exc
         elif kind == "expr":
             return self.evaluate(stmt[1], env)
         elif kind == "fn":
