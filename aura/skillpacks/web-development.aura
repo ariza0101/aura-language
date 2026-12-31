@@ -1,0 +1,11 @@
+# Aura-native skill: Web and API development
+fn skill() {
+    return {
+        id: "web-development",
+        title: "Web and API development",
+        summary: "Build accessible, secure, testable web systems",
+        workflow: ["Define routes, API contracts, and user journeys", "Validate all untrusted inputs at boundaries", "Design authentication and authorization separately", "Add unit, integration, and browser tests", "Measure accessibility and performance"],
+        guardrails: ["Do not expose secrets to browser code", "Use CSRF and output-encoding protections where applicable", "Do not claim Aura has a browser runtime yet"]
+    }
+}
+skill()
