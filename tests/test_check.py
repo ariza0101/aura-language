@@ -1,4 +1,4 @@
-from aura.check import check_file, main
+from aura.check import check_file, check_source, main
 from aura import AuraError
 import json
 import pytest
@@ -20,6 +20,14 @@ def test_check_file_rejects_invalid_source_with_path_and_location(tmp_path):
 def test_check_file_reports_missing_file(tmp_path):
     with pytest.raises(AuraError, match="Cannot read"):
         check_file(tmp_path / "missing.aura")
+
+
+def test_check_source_reports_named_location():
+    with pytest.raises(AuraError) as error:
+        check_source("let value = }", "editor-buffer.aura")
+    assert error.value.source == "editor-buffer.aura"
+    assert error.value.phase == "syntax"
+    assert error.value.line == 1
 
 
 def test_check_cli_checks_multiple_files_and_returns_failure(tmp_path, capsys):
@@ -69,3 +77,27 @@ def test_check_json_reports_read_errors_without_tracebacks(tmp_path, capsys):
     assert diagnostic["phase"] == "io"
     assert diagnostic["source"] == str(missing)
     assert "Cannot read" in diagnostic["message"]
+
+
+def test_check_stdin_accepts_valid_source(monkeypatch, capsys):
+    import io
+    monkeypatch.setattr("sys.stdin", io.StringIO('let answer = 6 * 7\n'))
+    assert main(["-"]) == 0
+    assert "OK: -" in capsys.readouterr().out
+
+
+def test_check_stdin_json_reports_syntax_error(monkeypatch, capsys):
+    import io
+    monkeypatch.setattr("sys.stdin", io.StringIO("let answer = }\n"))
+    assert main(["--json", "-"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    diagnostic = report["files"][0]["diagnostics"][0]
+    assert diagnostic["source"] == "<stdin>"
+    assert diagnostic["phase"] == "syntax"
+    assert diagnostic["line"] == 1
+
+
+def test_check_rejects_duplicate_stdin_arguments():
+    with pytest.raises(SystemExit) as error:
+        main(["-", "-"])
+    assert error.value.code == 2
