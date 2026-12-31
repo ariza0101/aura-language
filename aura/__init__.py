@@ -707,6 +707,9 @@ def run(source: str, output: Callable[[str], None] = print) -> Any:
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "package":
+        from .packages import main as packages_main
+        return packages_main(args[1:])
     if args and args[0] == "agent":
         from .agent import main as agent_main
         return agent_main(args[1:])
