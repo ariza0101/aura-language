@@ -1,0 +1,11 @@
+# Aura-native skill pack: Performance engineering
+fn skill() {
+    return {
+        id: "performance-engineering",
+        title: "Performance engineering",
+        summary: "Measure and improve runtime, memory, startup, and user-perceived speed",
+        workflow: ["Define user-visible performance goals and representative workloads", "Establish a repeatable baseline before changing code", "Profile CPU, memory, I/O, network, and rendering separately", "Identify bottlenecks using measurements rather than intuition", "Make one targeted change at a time and compare results", "Add regression thresholds where measurements are stable", "Publish hardware, workload, methodology, and variance"],
+        guardrails: ["Never fabricate benchmarks or cherry-pick results", "Do not trade correctness or security for unmeasured speed", "Avoid optimization without a reproducible baseline", "State hardware and environment limitations"]
+    }
+}
+skill()
