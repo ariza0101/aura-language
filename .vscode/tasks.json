@@ -11,7 +11,10 @@
       "label": "Aura: run all tests",
       "type": "shell",
       "command": "python -m pytest -q",
-      "group": { "kind": "test", "isDefault": true },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
       "problemMatcher": []
     },
     {
@@ -24,6 +27,18 @@
       "label": "Aura: validate all",
       "type": "shell",
       "command": "python -m compileall -q aura tests && python -m pip check && python -m pytest -q && python -m aura --help && python -m aura examples/hello.aura",
+      "problemMatcher": []
+    },
+    {
+      "label": "Aura: list apps and integrations",
+      "type": "shell",
+      "command": "python -m aura apps list",
+      "problemMatcher": []
+    },
+    {
+      "label": "Aura: run Academy lessons",
+      "type": "shell",
+      "command": "for lesson in examples/academy/*.aura; do python -m aura \"$lesson\" || exit 1; done",
       "problemMatcher": []
     }
   ]
