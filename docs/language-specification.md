@@ -40,7 +40,8 @@ while-stmt    = "while", expression, block ;
 for-stmt      = "for", identifier, "in", expression, block ;
 block         = "{", { separator }, { statement, { separator } }, "}" ;
 assignment    = identifier, "=", expression
-              | postfix-index, "=", expression ;
+              | indexed-target, "=", expression ;
+indexed-target = primary, { call | index }, index ;
 expression    = unary, { binary-operator, unary } ;
 unary         = ( "-", "!" | "not" ), unary | postfix ;
 postfix       = primary, { call | index } ;
