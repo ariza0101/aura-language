@@ -596,6 +596,9 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] == "apps":
         from .apps import main as apps_main
         return apps_main(args[1:])
+    if args and args[0] in ("plugin", "connector"):
+        from .extensions import main as extensions_main
+        return extensions_main(args)
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
         print("       python -m aura doctor")
@@ -603,6 +606,10 @@ def main(argv: list[str] | None = None) -> int:
         print("       python -m aura agent list")
         print("       python -m aura apps list [--category CATEGORY] [--status STATUS]")
         print("       python -m aura apps show INTEGRATION_ID")
+        print("       python -m aura plugin init DIRECTORY --id ID --name NAME")
+        print("       python -m aura plugin validate MANIFEST.json")
+        print("       python -m aura connector init DIRECTORY --id ID --name NAME")
+        print("       python -m aura connector validate MANIFEST.json")
         print("       python -m aura --version")
         return 0
     if args and args[0] in ("-V", "--version"):
