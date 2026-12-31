@@ -13,11 +13,13 @@ python -m aura apps show vscode
 python -m aura apps list --search blender
 python -m aura apps list --category video-and-audio
 python -m aura apps categories
+python -m aura apps list --search blender --json
+python -m aura apps show blender --json
 ```
 
 After installing Aura, use `aura apps ...`.
 
-The registry lives in `aura/integrations.json` and is included in the installed Python package. It records each entry's type, category, status, capabilities, limitations, and documentation pointer. The catalogue currently contains 141 entries spanning developer tools, AI coding agents, games, 3D and animation, video and audio, design, and cloud/data services. Use `--search`, `--category`, `--kind`, and `--status` to filter it.
+The registry lives in `aura/integrations.json` and is included in the installed Python package. It records each entry's type, category, status, capabilities, limitations, and documentation pointer. The catalogue currently contains 209 entries spanning developer tools, AI coding agents, games, 3D and animation, video and audio, design, and cloud/data services. Use `--search`, `--category`, `--kind`, and `--status` to filter it.
 
 ## Status meanings
 
@@ -57,7 +59,7 @@ python -m aura connector init ./my-connector --id org.example.connector --name '
 python -m aura connector validate ./my-connector/aura-connector.json
 ```
 
-See the [plugin and connector development specification](plugin-and-connector-development.md) and example manifests in `examples/plugins/` and `examples/connectors/`. The validator checks metadata, permissions, relative entry-point paths, host declarations, embedded credentials, and confirmation requirements for write operations. It does not load code, install dependencies, or contact services.
+See the [plugin and connector development specification](plugin-and-connector-development.md) and example manifests in `examples/plugins/` and `examples/connectors/`. The validator checks metadata, permissions, relative entry-point paths, host declarations, embedded credentials, and confirmation requirements for write operations. JSON Schemas are published under `schemas/`. The app CLI supports JSON output for agents. Neither validates actual runtime behavior: no code is loaded, dependencies installed, or services contacted.
 
 ## Plugin architecture: proposed design
 
