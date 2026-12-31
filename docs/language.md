@@ -192,3 +192,17 @@ if score < 40 {
     print("Good progress")
 }
 ```
+
+## Match and case
+
+Use `match` to compare one value against ordered case expressions. Use `case _` as a final fallback.
+
+```aura
+match command {
+    case "start" { print("Starting") }
+    case "pause" { print("Paused") }
+    case _ { print("Unknown command") }
+}
+```
+
+The match value is evaluated once. Cases are checked in order and only the first match runs. This version compares expressions; it does not yet destructure arrays or maps.

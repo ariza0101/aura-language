@@ -13,7 +13,7 @@ This document records the behaviour implemented by the current interpreter. It i
 ## Lexical rules
 
 - Identifiers begin with a Unicode alphabetic character or underscore; later characters may be alphanumeric or underscore.
-- Keywords: `let fn return if else while for in break continue true false nil and or not import as try catch throw finally elif`.
+- Keywords: `let fn return if else while for in break continue true false nil and or not import as try catch throw finally elif match case`.
 - Integers, decimal floating-point literals, and scientific notation (for example, `1.25e3`, `2E-2`) are supported. Exponents require at least one digit after the optional sign.
 - Single- and double-quoted strings are supported.
 - String escapes: `\\n`, `\\r`, `\\t`, `\\\\`, `\\"`, and `\\'`. Unknown escapes currently insert the escaped character without the backslash.
@@ -36,6 +36,7 @@ fn-stmt       = "fn", identifier, "(", [ parameters ], ")", block ;
 parameters    = identifier, { ",", identifier } ;
 return-stmt   = "return", [ expression ] ;
 if-stmt       = "if", expression, block, { "elif", expression, block }, [ "else", block ] ;
+match-stmt    = "match", expression, "{", { "case", expression, block }, "}" ;
 while-stmt    = "while", expression, block ;
 for-stmt      = "for", identifier, "in", expression, block ;
 import-stmt   = "import", string, "as", identifier ;
@@ -131,6 +132,10 @@ print(math.pi_approx)
 - Circular imports are detected and reported.
 - Importing from an in-memory `run(source)` call is rejected because there is no source-file location. Use `Interpreter.run_file(path)` or the CLI.
 - Importing executes the module's source code. Only import trusted files; Aura is not a sandbox.
+
+## Pattern selection
+
+A match statement evaluates its subject once and checks case expressions from top to bottom. The wildcard name `_` matches any remaining value and must be the final case. Matching uses Aura equality; this is expression matching, not structural destructuring.
 
 ## Condition chains
 

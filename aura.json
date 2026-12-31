@@ -73,7 +73,8 @@
     "try_catch_exception_handling",
     "throw_values",
     "finally_blocks",
-    "elif_conditional_branches"
+    "elif_conditional_branches",
+    "match_case_expression_matching"
   ],
   "not_implemented_yet": [
     "classes",
@@ -143,7 +144,8 @@
     "examples/plugins/greeter/plugin.aura",
     "examples/exceptions.aura",
     "examples/finally.aura",
-    "examples/elif.aura"
+    "examples/elif.aura",
+    "examples/match_case.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -173,7 +175,8 @@
     "python -m aura examples/slicing.aura",
     "python -m aura examples/exceptions.aura",
     "python -m aura examples/finally.aura",
-    "python -m aura examples/elif.aura"
+    "python -m aura examples/elif.aura",
+    "python -m aura examples/match_case.aura"
   ],
   "vscode_extension": "editors/vscode-aura",
   "integrations_registry": "aura/integrations.json",

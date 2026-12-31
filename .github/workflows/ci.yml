@@ -114,6 +114,8 @@ jobs:
         run: aura examples/finally.aura
       - name: Run elif example
         run: aura examples/elif.aura
+      - name: Run match-case example
+        run: aura examples/match_case.aura
       - name: Run array and string slicing example
         run: aura examples/slicing.aura
       - name: Run all Aura Academy lessons
