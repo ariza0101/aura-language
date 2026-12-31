@@ -46,7 +46,8 @@ expression    = unary, { binary-operator, unary } ;
 unary         = ( "-", "!" | "not" ), unary | postfix ;
 postfix       = primary, { call | index | slice } ;
 call          = "(", [ expression, { ",", expression } ], ")" ;
-index         = "[", expression, "]" ;\nslice         = "[", [ expression ], ":", [ expression ], [ ":", [ expression ] ], "]" ;
+index         = "[", expression, "]" ;
+slice         = "[", [ expression ], ":", [ expression ], [ ":", [ expression ] ], "]" ;
 primary       = number | string | "true" | "false" | "nil"
               | identifier | array | map | "(", expression, ")" ;
 array         = "[", [ expression, { ",", expression }, [ "," ] ], "]" ;
@@ -101,7 +102,8 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 - Arrays use zero-based indexes. Negative indexes follow Python list/string indexing in this version.
 - Maps use key/value pairs and support indexed reads and writes.
 - Nested indexed assignment is supported for arrays and maps.
-- Strings support indexed reads and slicing but not indexed assignment.\n- Arrays and strings support Python-style slicing: `[start:end]`, omitted bounds, and optional `[start:end:step]`. The end is exclusive; negative bounds/steps are supported; a zero step is an error. Slicing returns a new array or string.
+- Strings support indexed reads and slicing but not indexed assignment.
+- Arrays and strings support Python-style slicing: `[start:end]`, omitted bounds, and optional `[start:end:step]`. The end is exclusive; negative bounds/steps are supported; a zero step is an error. Slicing returns a new array or string.
 - Invalid reads and writes are converted to Aura runtime errors.
 - Map keys must be hashable under the current Python-backed implementation.
 - Array and map literals accept trailing commas and multiline entries.
@@ -145,7 +147,3 @@ Every language change must update:
 
 Do not promote an item to stable until semantics are specified, cross-version tests pass, compatibility is considered, and the release gates in [the master roadmap](../ROADMAP.md) are satisfied.
 
-
-## Slicing semantics
-
-Slicing is available on arrays and strings only. The grammar is `value[start:end:step]`, with either bound and the step optional. The end bound is exclusive. Bounds and step must be integers (or omitted); a zero step raises an Aura runtime error. Negative bounds and negative steps use Python-compatible sequence slicing semantics. A slice returns a new array or string and does not mutate its source. Maps are not sliceable.
