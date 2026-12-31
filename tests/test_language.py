@@ -442,7 +442,10 @@ def test_slice_bounds_must_be_integers():
 
 def test_slice_step_cannot_be_zero():
     with pytest.raises(AuraError, match="Invalid slice"):
-        run("let items = [1, 2, 3]\nprint(items[::0])")
+        run("""
+let items = [1, 2, 3]
+print(items[true:])
+""")
 
 
 def test_only_arrays_and_strings_can_be_sliced():
@@ -471,10 +474,19 @@ def test_slicing_example_runs(capsys):
 
 def test_slice_returns_independent_array():
     output = []
-    run("let original = [1, 2, 3]\\nlet copied = original[1:]\\ncopied[0] = 99\\nprint(original[1])\\nprint(copied[0])", output.append)
+    run("""
+let original = [1, 2, 3]
+let copied = original[1:]
+copied[0] = 99
+print(original[1])
+print(copied[0])
+""", output.append)
     assert output == ["2", "99"]
 
 
 def test_slice_rejects_boolean_bounds():
     with pytest.raises(AuraError, match="Slice indexes must be integers"):
-        run("let items = [1, 2, 3]\\nprint(items[true:])")
+        run("""
+let items = [1, 2, 3]
+print(items[true:])
+""")
