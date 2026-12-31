@@ -95,3 +95,68 @@ def test_vm_rejects_top_level_return():
 def test_vm_checks_function_arity():
     with pytest.raises(AuraError, match="expects 1 argument"):
         run_source("fn one(value) { return value }\none()")
+
+
+
+def test_vm_matches_interpreter_for_imports(tmp_path):
+    module = tmp_path / "values.aura"
+    main = tmp_path / "main.aura"
+    module.write_text("let answer = 42\n", encoding="utf-8")
+    source = 'import "values.aura" as values\nprint(values.answer)\n'
+    main.write_text(source, encoding="utf-8")
+    vm_output = []
+    interpreter_output = []
+    run_source(source, output=vm_output.append, source_name=str(main))
+    from aura import Interpreter
+    Interpreter(output=interpreter_output.append).run_file(main)
+    assert vm_output == interpreter_output == ["42"]
+
+
+def test_vm_matches_interpreter_for_match_and_wildcard():
+    source = """
+let value = 2
+match value {
+    case 1 { print("one") }
+    case 2 { print("two") }
+    case _ { print("other") }
+}
+"""
+    vm_output = []
+    interpreter_output = []
+    run_source(source, output=vm_output.append)
+    run(source, output=interpreter_output.append)
+    assert vm_output == interpreter_output == ["two"]
+
+
+def test_vm_matches_interpreter_for_throw_catch_and_finally():
+    source = """
+try {
+    throw "problem"
+} catch error {
+    print(error)
+} finally {
+    print("cleanup")
+}
+"""
+    vm_output = []
+    interpreter_output = []
+    run_source(source, output=vm_output.append)
+    run(source, output=interpreter_output.append)
+    assert vm_output == interpreter_output == ["problem", "cleanup"]
+
+
+def test_vm_catches_runtime_errors_and_runs_finally():
+    source = """
+try {
+    missing_name
+} catch error {
+    print("caught")
+} finally {
+    print("finished")
+}
+"""
+    vm_output = []
+    interpreter_output = []
+    run_source(source, output=vm_output.append)
+    run(source, output=interpreter_output.append)
+    assert vm_output == interpreter_output == ["caught", "finished"]
