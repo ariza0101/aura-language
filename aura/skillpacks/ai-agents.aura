@@ -1,0 +1,11 @@
+# Aura-native skill: AI agent application development
+fn skill() {
+    return {
+        id: "ai-agents",
+        title: "AI agent application development",
+        summary: "Build agent workflows with explicit tools, budgets, state, and human approval",
+        workflow: ["Define the agent goal and success criteria", "Design typed inputs and outputs", "Add bounded steps, timeout, cancellation, and retries", "Record trace metadata while redacting private content", "Evaluate with repeatable test cases"],
+        guardrails: ["Never expose credentials in prompts or logs", "Require approval for consequential external actions", "Keep model provider integrations replaceable"]
+    }
+}
+skill()
