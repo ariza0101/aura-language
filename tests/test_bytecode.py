@@ -53,3 +53,50 @@ def test_vm_cli_executes_file(tmp_path, capsys):
     source.write_text('print("VM ready")', encoding="utf-8")
     assert main(["vm", str(source)]) == 0
     assert capsys.readouterr().out.strip() == "VM ready"
+
+
+
+def test_vm_supports_functions_recursion_and_closures():
+    source = """
+fn factorial(n) {
+    if n <= 1 { return 1 }
+    return n * factorial(n - 1)
+}
+fn make_adder(x) {
+    fn add(y) { return x + y }
+    return add
+}
+let add_ten = make_adder(10)
+print(factorial(5))
+print(add_ten(7))
+"""
+    vm_output = []
+    interpreter_output = []
+    run_source(source, output=vm_output.append)
+    run(source, output=interpreter_output.append)
+    assert vm_output == interpreter_output == ["120", "17"]
+
+
+def test_vm_functions_work_with_map_filter_and_reduce():
+    source = """
+fn double(value) { return value * 2 }
+fn even(value) { return value % 2 == 0 }
+fn add(total, value) { return total + value }
+let values = [1, 2, 3, 4]
+print(map(values, double))
+print(filter(values, even))
+print(reduce(values, 0, add))
+"""
+    vm_output = []
+    run_source(source, output=vm_output.append)
+    assert vm_output == ["[2, 4, 6, 8]", "[2, 4]", "10"]
+
+
+def test_vm_rejects_top_level_return():
+    with pytest.raises(AuraError, match="return can only be used inside a function"):
+        compile_source("return 1")
+
+
+def test_vm_checks_function_arity():
+    with pytest.raises(AuraError, match="expects 1 argument"):
+        run_source("fn one(value) { return value }\none()")
