@@ -101,8 +101,8 @@ def test_vm_checks_function_arity():
 def test_vm_matches_interpreter_for_imports(tmp_path):
     module = tmp_path / "values.aura"
     main = tmp_path / "main.aura"
-    module.write_text("let answer = 42\\n", encoding="utf-8")
-    source = 'import "values.aura" as values\\nprint(values.answer)\\n'
+    module.write_text("let answer = 42\n", encoding="utf-8")
+    source = 'import "values.aura" as values\nprint(values.answer)\n'
     main.write_text(source, encoding="utf-8")
     vm_output = []
     interpreter_output = []
