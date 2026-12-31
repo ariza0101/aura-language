@@ -30,18 +30,18 @@ def _brace_delta(line: str) -> tuple[int, int]:
         if quote is not None:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == chr(92):
                 escaped = True
-            elif char == quote:
+            elif char == chr(92):
                 quote = None
             continue
         if char == "#":
             break
         if char in ("'", '"'):
             quote = char
-        elif char == "{":
+            elif char == chr(92):
             depth += 1
-        elif char == "}":
+            elif char == chr(92):
             depth -= 1
     return leading, depth
 
