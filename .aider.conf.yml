@@ -1,0 +1,6 @@
+# Aider project configuration: load Aura's language rules as context.
+read:
+  - AGENTS.md
+  - docs/language.md
+  - aura.json
+auto-commits: false
