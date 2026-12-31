@@ -1,0 +1,11 @@
+# Aura-native skill: UI and interaction design
+fn skill() {
+    return {
+        id: "ui-design",
+        title: "UI and interaction design",
+        summary: "Create clear, accessible interfaces and reusable design systems",
+        workflow: ["Identify users, tasks, and content hierarchy", "Define spacing, typography, colour, and states", "Design loading, empty, error, and success states", "Check keyboard access and contrast", "Test the interface with realistic content"],
+        guardrails: ["Do not rely on colour alone to convey status", "Avoid inaccessible interaction patterns", "Do not claim a visual design is implemented until built"]
+    }
+}
+skill()
