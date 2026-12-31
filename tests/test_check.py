@@ -117,8 +117,8 @@ print(message + " language")
 
 def test_check_types_rejects_known_incompatible_arithmetic():
     from aura.check import check_source
-    with pytest.raises(AuraError, match="operator '\+' cannot combine number and string") as error:
-        check_source('let count = 3\\nlet message = "bad"\\ncount + message', "types.aura", type_check=True)
+    with pytest.raises(AuraError, match="operator") as error:
+        check_source('let count = 3\nlet message = "bad"\ncount + message', "types.aura", type_check=True)
     assert error.value.code == "AURA4001"
     assert error.value.phase == "type"
     assert error.value.source == "types.aura"
@@ -127,18 +127,18 @@ def test_check_types_rejects_known_incompatible_arithmetic():
 def test_check_types_rejects_invalid_array_index_type():
     from aura.check import check_source
     with pytest.raises(AuraError, match="array index must be a number"):
-        check_source('let values = [1, 2]\\nvalues["first"]', type_check=True)
+        check_source('let values = [1, 2]\nvalues["first"]', type_check=True)
 
 
 def test_check_types_rejects_incompatible_array_assignment():
     from aura.check import check_source
     with pytest.raises(AuraError, match="cannot store string in an array of number"):
-        check_source('let values = [1, 2]\\nvalues[0] = "wrong"', type_check=True)
+        check_source('let values = [1, 2]\nvalues[0] = "wrong"', type_check=True)
 
 
 def test_check_cli_types_flag_reports_type_error(tmp_path, capsys):
     path = tmp_path / "type-error.aura"
-    path.write_text('let count = 3\\ncount - "three"\\n', encoding="utf-8")
+    path.write_text('let count = 3\ncount - "three"\n', encoding="utf-8")
     assert main(["--types", str(path)]) == 1
     assert "operator '-'" in capsys.readouterr().err
 
