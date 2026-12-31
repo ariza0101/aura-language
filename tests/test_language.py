@@ -334,3 +334,31 @@ def test_print_and_str_use_aura_value_formatting():
     output = []
     run('print(true, false, nil)\nprint(str([true, 2]))', output.append)
     assert output == ["true false nil", "[true, 2]"]
+
+
+def test_array_index_assignment():
+    output = []
+    run("let items = [1, 2, 3]\nitems[1] = 9\nprint(items[1])", output.append)
+    assert output == ["9"]
+
+
+def test_map_index_assignment_can_add_and_replace_keys():
+    output = []
+    run('let data = {"x": 1}\ndata["x"] = 2\ndata["y"] = 3\nprint(data["x"] + data["y"])', output.append)
+    assert output == ["5"]
+
+
+def test_nested_index_assignment():
+    output = []
+    run("let items = [[1, 2], [3, 4]]\nitems[1][0] = 8\nprint(items[1][0])", output.append)
+    assert output == ["8"]
+
+
+def test_index_assignment_rejects_immutable_targets():
+    with pytest.raises(AuraError, match="Invalid indexed assignment"):
+        run('let value = "Aura"\nvalue[0] = "O"')
+
+
+def test_index_assignment_reports_out_of_range():
+    with pytest.raises(AuraError, match="Invalid indexed assignment"):
+        run("let items = [1]\nitems[4] = 9")
