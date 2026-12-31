@@ -15,7 +15,7 @@ python -m aura
 
 ## Current language foundation
 
-- Variables, numbers, strings, booleans, and nil
+- Variables, numbers, strings, booleans, nil, arrays, maps, and indexed reads
 - Arithmetic, comparisons, and boolean operators
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
 - Semicolon or newline statement separators, starter built-ins, command-line runner, and interactive shell
@@ -51,7 +51,7 @@ python -m aura
 - [Creator studio and media operations](docs/creator-studio-and-media-operations.md)
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Media, games, film, AI training, and QA](docs/media-game-film-ai-training-and-qa.md)
-- [Language reference](docs/language.md)
+- [Language reference](docs/language.md)\n- [Collections example](examples/collections.aura)
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
 - [AI agent quickstart](docs/ai-agent-quickstart.md)
