@@ -294,9 +294,20 @@ class Parser:
         while True:
             if self.at("[") and 8 >= minimum:
                 self.take()
-                index = self.expression()
-                self.expect("]", "Expected ']' after index")
-                left = ("index", left, index)
+                start = None if self.at(":", "]") else self.expression()
+                if self.match(":"):
+                    end = None if self.at(":", "]") else self.expression()
+                    step = None
+                    if self.match(":"):
+                        step = None if self.at("]") else self.expression()
+                    self.expect("]", "Expected ']' after slice")
+                    left = ("slice", left, start, end, step)
+                else:
+                    if start is None:
+                        token = self.peek()
+                        raise AuraError(f"[{token.line}:{token.column}] Empty index")
+                    self.expect("]", "Expected ']' after index")
+                    left = ("index", left, start)
                 continue
             if self.at("(") and 8 >= minimum:
                 self.take()
@@ -533,6 +544,17 @@ class Interpreter:
                 return collection[index]
             except (IndexError, KeyError, TypeError) as exc:
                 raise AuraError(f"Invalid index: {exc}") from exc
+        if kind == "slice":
+            collection = self.evaluate(node[1], env)
+            if not isinstance(collection, (list, str)):
+                raise AuraError("Slicing expects an array or string")
+            bounds = [None if part is None else self.evaluate(part, env) for part in node[2:]]
+            if any(value is not None and (type(value) is not int) for value in bounds):
+                raise AuraError("Slice indexes must be integers")
+            try:
+                return collection[slice(*bounds)]
+            except ValueError as exc:
+                raise AuraError(f"Invalid slice: {exc}") from exc
         if kind == "unary":
             value = self.evaluate(node[2], env)
             if node[1] == "-":
