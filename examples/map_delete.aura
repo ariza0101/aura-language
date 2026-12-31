@@ -1,0 +1,9 @@
+# Remove an optional field from a player record.
+let player = {name: "Ari", score: 120, title: "Explorer"}
+
+if delete(player, "title") {
+    print("Title removed")
+}
+
+print(has(player, "title"))
+print(delete(player, "missing"))
