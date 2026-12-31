@@ -1,0 +1,11 @@
+# Aura-native skill pack: Accessibility engineering
+fn skill() {
+    return {
+        id: "accessibility",
+        title: "Accessibility engineering",
+        summary: "Make software usable with assistive technologies and diverse needs",
+        workflow: ["Inspect the interface with keyboard-only navigation", "Use semantic structure, labels, names, roles, and states", "Verify focus visibility, order, trapping, and restoration", "Check contrast, zoom, reflow, captions, and reduced motion", "Test with automated checks and available assistive technologies", "Document known gaps and provide accessible alternatives", "Retest after visual or interaction changes"],
+        guardrails: ["Do not treat automated scans as proof of accessibility", "Do not communicate meaning through colour alone", "Do not remove user control over motion or media", "Respect privacy when collecting accessibility preferences"]
+    }
+}
+skill()
