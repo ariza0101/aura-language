@@ -63,7 +63,8 @@
     "file_based_module_imports",
     "relative_module_resolution",
     "module_namespaces",
-    "module_cache_and_cycle_detection"
+    "module_cache_and_cycle_detection",
+    "array_and_string_slicing"
   ],
   "not_implemented_yet": [
     "classes",
@@ -128,7 +129,8 @@
     "examples/roblox/src/ServerScriptService/Services/CollectibleService.server.luau",
     "examples/roblox/src/StarterPlayer/StarterPlayerScripts/Welcome.client.luau",
     "examples/modules/main.aura",
-    "examples/modules/math.aura"
+    "examples/modules/math.aura",
+    "examples/slicing.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -154,7 +156,8 @@
     "python -m aura apps list --search blender --json",
     "python -m aura plugin init /tmp/aura-plugin-smoke --id org.example.plugin --name Plugin",
     "python -m aura connector init /tmp/aura-connector-smoke --id org.example.connector --name Connector",
-    "python -m aura examples/modules/main.aura"
+    "python -m aura examples/modules/main.aura",
+    "python -m aura examples/slicing.aura"
   ],
   "vscode_extension": "editors/vscode-aura",
   "integrations_registry": "aura/integrations.json",
