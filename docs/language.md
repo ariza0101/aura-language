@@ -163,3 +163,17 @@ Slices create a new array or string; they do not modify the original. Bounds and
 
 
 Map literals support identifier-key shorthand: `{name: "Aura"}` uses the string `"name"` when no variable named `name` is bound. If a variable with that name exists, its value is used as the key.
+
+## Exceptions
+
+Use `throw` to raise a value and `try/catch` to handle explicit thrown values or runtime Aura errors.
+
+```aura
+try {
+    throw "save failed"
+} catch problem {
+    print("Could not save: " + problem)
+}
+```
+
+The catch variable exists only inside the catch block. Runtime error messages are strings; explicitly thrown values keep their Aura type. Parser errors cannot be caught because parsing happens before execution.
