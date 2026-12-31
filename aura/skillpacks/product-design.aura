@@ -1,0 +1,11 @@
+# Aura-native skill pack: Product and UX design
+fn skill() {
+    return {
+        id: "product-design",
+        title: "Product and UX design",
+        summary: "Turn user needs into coherent product flows and testable requirements",
+        workflow: ["Identify users, goals, constraints, and success measures", "Map journeys and prioritise the highest-value problems", "Create information architecture and interaction flows", "Prototype alternatives before committing to implementation", "Test usability with appropriate participants or evidence", "Translate decisions into accessible acceptance criteria", "Review outcomes against the original success measures"],
+        guardrails: ["Do not invent user research findings", "Do not collect unnecessary personal data", "Avoid dark patterns and manipulative defaults", "Distinguish prototype behaviour from implemented product behaviour"]
+    }
+}
+skill()
