@@ -640,3 +640,95 @@ print(len(player))
 def test_delete_builtin_validates_map_and_key(source, message):
     with pytest.raises(AuraError, match=re.escape(message)):
         run(source)
+
+
+def test_try_catch_preserves_explicit_thrown_value():
+    output = []
+    run('try { throw "something went wrong" } catch problem { print(problem) }', output.append)
+    assert output == ["something went wrong"]
+
+
+def test_try_catch_converts_runtime_error_to_message_string():
+    output = []
+    run('try { print(missing_name) } catch problem { print(problem) }', output.append)
+    assert output == ["Undefined name 'missing_name'"]
+
+
+def test_try_catch_variable_is_scoped_to_catch_block():
+    with pytest.raises(AuraError, match="Undefined name"):
+        run('try { throw "temporary" } catch problem { print(problem) }\nprint(problem)')
+
+
+def test_nested_try_catch_can_rethrow():
+    output = []
+    run('''
+try {
+    try {
+        throw "inner"
+    } catch inner_error {
+        throw "outer"
+    }
+} catch outer_error {
+    print(outer_error)
+}
+''', output.append)
+    assert output == ["outer"]
+
+
+def test_return_propagates_through_try_catch():
+    output = []
+    run('''
+fn answer() {
+    try {
+        return 42
+    } catch problem {
+        return 0
+    }
+}
+print(answer())
+''', output.append)
+    assert output == ["42"]
+
+
+def test_loop_control_propagates_through_try_catch():
+    output = []
+    run('''
+let count = 0
+while true {
+    try {
+        break
+    } catch problem {
+        count = count + 1
+    }
+}
+print(count)
+''', output.append)
+    assert output == ["0"]
+
+
+def test_try_requires_catch_block():
+    with pytest.raises(AuraError, match="Expected 'catch'"):
+        run("try { print(1) }")
+
+
+def test_throw_requires_a_value():
+    with pytest.raises(AuraError, match="Expected an expression"):
+        run("throw")
+
+
+def test_uncaught_throw_becomes_a_clear_aura_runtime_error():
+    with pytest.raises(AuraError, match="Uncaught throw: boom"):
+        run('throw "boom"')
+
+
+def test_try_catch_handles_throw_from_imported_module(tmp_path):
+    module = tmp_path / "bad.aura"
+    module.write_text('throw "module failed"\\n', encoding="utf-8")
+    main_file = tmp_path / "main.aura"
+    main_file.write_text(
+        'try { import "bad.aura" as bad } catch problem { print(problem) }\\n',
+        encoding="utf-8",
+    )
+    output = []
+    Interpreter(output=output.append).run_file(main_file)
+    assert output == ["module failed"]
