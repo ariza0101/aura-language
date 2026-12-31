@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "aura-connector",
+  "id": "org.aura.example-status",
+  "name": "Example Status Connector",
+  "version": "0.1.0",
+  "api_version": "1",
+  "description": "A sample read-only connector declaration. No network requests are made by Aura's validator.",
+  "permissions": [
+    "network.request",
+    "secrets.access"
+  ],
+  "provider": "example-status-service",
+  "auth": {
+    "type": "host_managed",
+    "scopes": [
+      "status.read"
+    ]
+  },
+  "network_hosts": [
+    "api.example.com"
+  ],
+  "endpoints": [
+    {
+      "id": "get-status",
+      "description": "Read service status.",
+      "method": "GET",
+      "requires_confirmation": false
+    }
+  ]
+}
