@@ -1,0 +1,10 @@
+# Array and string slicing in Aura
+let clips = ["intro", "gameplay", "outro", "credits"]
+print(clips[1:3])
+print(clips[:2])
+print(clips[2:])
+print(clips[::-1])
+
+let title = "AuraLanguage"
+print(title[4:])
+print(title[::2])
