@@ -102,8 +102,9 @@ def validate_manifest(path: str | Path, kind: str) -> list[str]:
             not isinstance(entry_point, str) or not entry_point.strip()
             or Path(entry_point).is_absolute() or PureWindowsPath(entry_point).is_absolute()
             or ".." in PurePosixPath(entry_point).parts or ".." in PureWindowsPath(entry_point).parts
+            or not entry_point.endswith(".aura")
         ):
-            errors.append("entry_point must be a safe relative path inside the plugin directory")
+            errors.append("entry_point must be a safe relative .aura path inside the plugin directory")
         dependencies = data.get("dependencies", [])
         if not _is_string_list(dependencies):
             errors.append("dependencies must be an array of non-empty strings")
@@ -159,6 +160,33 @@ def validate_manifest(path: str | Path, kind: str) -> list[str]:
     return errors
 
 
+def run_plugin(manifest_path: str | Path) -> int:
+    """Execute a trusted Aura-only plugin entry point with the core interpreter."""
+    manifest_file = Path(manifest_path).expanduser().resolve()
+    errors = validate_manifest(manifest_file, "plugin")
+    if errors:
+        for error in errors:
+            print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+    data = json.loads(manifest_file.read_text(encoding="utf-8"))
+    entry = data.get("entry_point")
+    if not isinstance(entry, str) or not entry.endswith(".aura"):
+        print("aura: plugin entry_point must reference an Aura .aura file", file=sys.stderr)
+        return 1
+    root = manifest_file.parent.resolve()
+    entry_path = (root / entry).resolve()
+    if root not in entry_path.parents or not entry_path.is_file():
+        print("aura: plugin entry point must be an existing file inside the plugin directory", file=sys.stderr)
+        return 1
+    try:
+        from . import Interpreter
+        Interpreter().run_file(entry_path)
+    except Exception as exc:
+        print(f"aura: plugin failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _template(kind: str, plugin_id: str, name: str) -> dict[str, Any]:
     base = {
         "schema_version": 1,
@@ -173,7 +201,7 @@ def _template(kind: str, plugin_id: str, name: str) -> dict[str, Any]:
     if kind == "plugin":
         base.update({
             "capabilities": [],
-            "entry_point": "plugin.py",
+            "entry_point": "plugin.aura",
             "dependencies": [],
             "network_hosts": [],
         })
@@ -203,6 +231,15 @@ def _run_init(kind: str, directory: str, plugin_id: str, name: str) -> int:
         print(f"aura: refusing to overwrite existing manifest: {target}", file=sys.stderr)
         return 2
     target.write_text(json.dumps(_template(kind, plugin_id, name), indent=2) + "\n", encoding="utf-8")
+    if kind == "plugin":
+        (target_dir / "plugin.aura").write_text(
+            '# Aura plugin entry point. Plugin source is Aura, not Python.\n'
+            'fn run() {\n'
+            '    print("Hello from an Aura plugin")\n'
+            '}\n'
+            'run()\n',
+            encoding="utf-8",
+        )
     print(f"Created {target}")
     print(f"Validate with: python -m aura {kind} validate {target}")
     return 0
@@ -220,9 +257,14 @@ def main(argv: list[str] | None = None) -> int:
         init.add_argument("--name", required=True)
         validate = commands.add_parser("validate", help=f"Validate a {kind} manifest without executing code")
         validate.add_argument("manifest")
+        if kind == "plugin":
+            execute = commands.add_parser("run", help="Run a trusted Aura-only plugin entry point")
+            execute.add_argument("manifest")
     args = parser.parse_args(argv)
     if args.action == "init":
         return _run_init(args.kind, args.directory, args.id, args.name)
+    if args.kind == "plugin" and args.action == "run":
+        return run_plugin(args.manifest)
     errors = validate_manifest(args.manifest, args.kind)
     if errors:
         for error in errors:
