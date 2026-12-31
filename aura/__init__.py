@@ -90,8 +90,18 @@ class Lexer:
             self.advance()
             while self.i < len(self.source) and self.source[self.i].isdigit():
                 self.advance()
+        if self.i < len(self.source) and self.source[self.i] in "eE":
+            exponent_line, exponent_col = self.line, self.column
+            self.advance()
+            if self.i < len(self.source) and self.source[self.i] in "+-":
+                self.advance()
+            exponent_start = self.i
+            while self.i < len(self.source) and self.source[self.i].isdigit():
+                self.advance()
+            if self.i == exponent_start:
+                raise AuraError(f"[{exponent_line}:{exponent_col}] Expected digits in numeric exponent")
         raw = self.source[start:self.i]
-        self.add("NUMBER", float(raw) if "." in raw else int(raw), line, col)
+        self.add("NUMBER", float(raw) if "." in raw or "e" in raw.lower() else int(raw), line, col)
 
     def identifier(self, line: int, col: int) -> None:
         start = self.i
