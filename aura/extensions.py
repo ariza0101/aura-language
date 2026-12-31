@@ -180,7 +180,7 @@ def _template(kind: str, plugin_id: str, name: str) -> dict[str, Any]:
     else:
         base.update({
             "provider": "example-provider",
-            "auth": {"type": "host_managed", "scopes": []},
+            "auth": {"type": "none", "scopes": []},
             "network_hosts": [],
             "endpoints": [],
         })
