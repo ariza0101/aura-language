@@ -619,3 +619,24 @@ print(any([]))
 def test_array_aggregation_builtins_validate_arguments(source, message):
     with pytest.raises(AuraError, match=re.escape(message)):
         run(source)
+
+
+def test_delete_builtin_removes_existing_map_key_and_reports_result():
+    output = []
+    run("""
+let player = {name: "Ari", score: 12}
+print(delete(player, "score"))
+print(has(player, "score"))
+print(delete(player, "missing"))
+print(len(player))
+""", output.append)
+    assert output == ["true", "false", "false", "1"]
+
+
+@pytest.mark.parametrize("source, message", [
+    ("delete([], 0)", "delete() expects a map"),
+    ('delete({"x": 1}, [])', "delete() map key must be hashable"),
+])
+def test_delete_builtin_validates_map_and_key(source, message):
+    with pytest.raises(AuraError, match=re.escape(message)):
+        run(source)

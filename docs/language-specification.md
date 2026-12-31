@@ -102,7 +102,7 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 ## Collections
 
 - Arrays use zero-based indexes. Negative indexes follow Python list/string indexing in this version.
-- Maps use key/value pairs and support indexed reads and writes.
+- Maps use key/value pairs and support indexed reads and writes; `delete(map, key)` removes a key and reports whether it existed.
 - Nested indexed assignment is supported for arrays and maps.
 - Strings support indexed reads and slicing but not indexed assignment.
 - Arrays and strings support Python-style slicing: [start:end], omitted bounds, and optional [start:end:step]. The end is exclusive; negative bounds and steps are supported; a zero step is an error. Slicing returns a new array or string.
@@ -148,6 +148,7 @@ print(math.pi_approx)
 | `append(array, value)` | Mutates an array and returns it |
 | `pop(array[, index])` | Removes and returns an array item; default index is -1 |
 | `keys(map)`, `values(map)` | Return arrays of map keys or values |
+| `delete(map, key)` | Remove a map entry and return true, or false when absent; reject non-map targets and unhashable keys |
 | `has(collection, item_or_key)` | Checks membership in an array, map, or string |
 | `sum(array)` | Adds numeric array items; rejects booleans and non-numeric values |
 | `all(array)`, `any(array)` | Test whether every or at least one item is truthy; empty arrays return true and false respectively |

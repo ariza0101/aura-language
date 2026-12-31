@@ -31,6 +31,7 @@
     "index_read",
     "indexed_assignment",
     "append_pop_keys_values_has_builtins",
+    "map_key_deletion_builtin",
     "break",
     "continue",
     "functions",
