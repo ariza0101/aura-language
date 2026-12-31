@@ -1064,3 +1064,43 @@ def test_for_in_string_iteration_is_character_based():
     output = []
     run('for character in "Hi!" { print(character) }', output.append)
     assert output == ["H", "i", "!"]
+
+def test_enumerate_returns_index_value_pairs_and_supports_start():
+    output = []
+    run('print(enumerate(["a", "b"], 3))', output.append)
+    assert output == ["[[3, a], [4, b]]"]
+
+
+def test_zip_stops_at_shortest_input():
+    output = []
+    run('print(zip([1, 2, 3], ["a", "b"]))', output.append)
+    assert output == ["[[1, a], [2, b]]"]
+
+
+def test_sorted_and_reversed_do_not_mutate_input():
+    output = []
+    run('''
+let values = [3, 1, 2]
+print(sorted(values))
+print(reversed(values))
+print(values)
+''', output.append)
+    assert output == ["[1, 2, 3]", "[2, 1, 3]", "[3, 1, 2]"]
+
+
+def test_collection_builtins_validate_arguments():
+    with pytest.raises(AuraError, match="enumerate\\(\\) start must be an integer"):
+        run('enumerate([1], "zero")')
+    with pytest.raises(AuraError, match="zip\\(\\) expects"):
+        run('zip([1], 2)')
+    with pytest.raises(AuraError, match="sorted\\(\\) expects an array"):
+        run('sorted("abc")')
+    with pytest.raises(AuraError, match="reversed\\(\\) expects"):
+        run('reversed(42)')
+
+
+def test_collection_builtins_work_in_vm_too():
+    from aura.bytecode import run_source
+    output = []
+    run_source('print(enumerate(["x", "y"]))\\nprint(sorted([3, 1, 2]))', output.append)
+    assert output == ["[[0, x], [1, y]]", "[1, 2, 3]"]
