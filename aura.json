@@ -73,7 +73,8 @@
     "throw_values",
     "aura_native_test_runner",
     "sum_all_any_builtins",
-    "numeric_rounding_builtins"
+    "numeric_rounding_builtins",
+    "map_key_deletion"
   ],
   "not_implemented_yet": [
     "classes",
@@ -146,7 +147,8 @@
     "aura_tests/test_core.aura",
     "aura_tests/test_collections.aura",
     "examples/numeric_helpers.aura",
-    "examples/array_aggregation.aura"
+    "examples/array_aggregation.aura",
+    "examples/map_delete.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -175,7 +177,8 @@
     "python -m aura examples/modules/main.aura",
     "python -m aura examples/slicing.aura",
     "python -m aura check examples/exceptions.aura",
-    "python -m aura test"
+    "python -m aura test",
+    "python -m aura examples/map_delete.aura"
   ],
   "vscode_extension": "editors/vscode-aura",
   "integrations_registry": "aura/integrations.json",
