@@ -1,0 +1,44 @@
+{
+  "name": "aura-language",
+  "displayName": "Aura Language Support",
+  "description": "Syntax highlighting and editor configuration for the Aura programming language.",
+  "version": "0.1.0",
+  "publisher": "aura-language",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "aura",
+    "programming language",
+    "syntax highlighting"
+  ],
+  "activationEvents": [
+    "onLanguage:aura"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "aura",
+        "aliases": [
+          "Aura",
+          "aura"
+        ],
+        "extensions": [
+          ".aura"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "aura",
+        "scopeName": "source.aura",
+        "path": "./syntaxes/aura.tmLanguage.json"
+      }
+    ]
+  }
+}
