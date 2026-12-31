@@ -192,7 +192,7 @@ try {
 
 ## Not implemented yet
 
-Classes, typed exceptions and finally blocks, remote package registries and package signing, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
+Classes, typed exceptions, remote package registries and package signing, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
 
 ## Conformance rule
 
