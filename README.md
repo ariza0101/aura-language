@@ -22,6 +22,27 @@ python -m aura
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
 - Semicolon or newline statement separators, starter built-ins, command-line runner, and interactive shell
 
+## AI coding agents and specialist skills
+
+Give an AI coding agent this repository URL and ask it to read `AGENTS.md`, the formal language specification, and the skill for the task. Aura includes reusable skills for Aura itself, Roblox/Luau, game development, Blender, media editing, visual design, studying, software quality, web apps, and AI tooling.
+
+Install provider-specific instructions and skills into a project:
+
+```bash
+python -m pip install "git+https://github.com/ariza0101/aura-language.git"
+aura agent install . --tools claude
+aura agent install . --tools codex
+aura agent install . --tools github-copilot
+# Or install every supported format:
+aura agent install . --tools all
+```
+
+The installer preserves existing files unless `--force` is specified. Skills guide compatible agents; they do not install AI apps, grant permissions, or activate external integrations. See [AI agent setup](docs/ai-agent-setup.md).
+
+## Roblox development starter
+
+Aura includes a tested-in-CI **static starter project** for Roblox creators under [examples/roblox](examples/roblox/README.md). Roblox runtime scripts use Luau in Roblox Studio, not Aura. The repository includes a Roblox-specific AI skill and a discovery catalogue of Roblox tools, but it does not yet ship a live Studio bridge.
+
 ## The complete vision
 
 - **AI-first development:** a machine-readable language specification, structured diagnostics, Aura Agent Interface, coding-agent evaluation, and tools to inspect, build, test, debug, and preview projects.
@@ -40,6 +61,8 @@ python -m aura
 ## Detailed specifications
 
 - [AI-first language and agent ecosystem](docs/ai-first-ecosystem.md)
+- [AI agent installation and specialist skills](docs/ai-agent-setup.md)
+- [Roblox Luau starter project](examples/roblox/README.md)
 - [Aura agent training and evaluation pack](training/README.md)
 - [Web application platform](docs/web-platform.md)
 - [Games, 3D, animation, and modding](docs/game-3d-animation-modelling.md)
@@ -67,7 +90,7 @@ python -m aura
 - [Media timeline example](examples/media_timeline.aura)
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
-- [Learn Aura: beginner-to-advanced Academy](docs/learn-aura.md)
+- [Learn Aura: beginner-to-advanced Academy](docs/learn-aura.md) (12 runnable lessons)
 - [Apps, plugins, connectors, and SDK architecture](docs/apps-plugins-connectors.md)
 - [Plugin and connector developer guide](docs/plugin-and-connector-development.md)
 - [Plugin manifest JSON Schema](schemas/aura-plugin.schema.json)
