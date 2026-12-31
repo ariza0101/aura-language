@@ -80,9 +80,6 @@ games, videos, Blender scenes, or trained models.
 ## Licensing and project policies
 The repository currently uses the MIT License. Read LICENSE, docs/legal-and-release-policy.md, SECURITY.md, THIRD_PARTY_NOTICES.md, and TRADEMARKS.md before making release, dependency, asset, or security claims. The MIT licence does not grant rights to third-party products/assets or guarantee immunity from legal claims. The Aura name has not been trademark-cleared.
 
-## Licensing and project policies
-The repository currently uses the MIT License. Read LICENSE, docs/legal-and-release-policy.md, SECURITY.md, THIRD_PARTY_NOTICES.md, and TRADEMARKS.md before making release, dependency, asset, or security claims. The MIT licence does not grant rights to third-party products/assets or guarantee immunity from legal claims. The Aura name has not been trademark-cleared.
-
 ## Safety and execution
 The interpreter is not a security sandbox. Do not run untrusted programs as if
 they were isolated. Do not invent APIs for unavailable integrations.
