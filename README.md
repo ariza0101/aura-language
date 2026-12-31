@@ -59,10 +59,25 @@ python -m aura
 - [Media timeline example](examples/media_timeline.aura)
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
+- [Learn Aura: beginner-to-advanced Academy](docs/learn-aura.md)
+- [Apps, plugins, connectors, and SDK architecture](docs/apps-plugins-connectors.md)
 - [AI agent quickstart](docs/ai-agent-quickstart.md)
 - [One-command AI agent installer](docs/agent-installer.md)
 - [Quality and test policy](docs/quality-and-test-policy.md)
 - [Blender integration status](docs/blender-integration-status.md)
+
+## Learn Aura
+
+Start with the [Aura Academy](docs/learn-aura.md), then run the seven beginner lessons in `examples/academy/`.
+
+## Explore apps and integrations
+
+```bash
+python -m aura apps list
+python -m aura apps show blender
+```
+
+The directory distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
 
 ## Use Aura with coding AIs
 
