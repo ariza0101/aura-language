@@ -48,6 +48,7 @@ python -m aura
 - [Live production, photography, simulation, XR, and publishing](docs/live-photo-simulation-xr-publishing.md)
 - [Engineering, manufacturing, music, animation, and learning](docs/engineering-music-animation-and-learning.md)
 - [Games, video editing, clipping, and streaming](docs/games-video-editing-clipping-streaming.md)
+- [Creator studio and media operations](docs/creator-studio-and-media-operations.md)
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
