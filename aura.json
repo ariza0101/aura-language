@@ -124,7 +124,8 @@
     "examples/roblox/src/ReplicatedStorage/Shared/GameConfig.luau",
     "examples/roblox/src/ServerScriptService/Services/Leaderstats.server.luau",
     "examples/roblox/src/ServerScriptService/Services/CollectibleService.server.luau",
-    "examples/roblox/src/StarterPlayer/StarterPlayerScripts/Welcome.client.luau"
+    "examples/roblox/src/StarterPlayer/StarterPlayerScripts/Welcome.client.luau",
+    "examples/slicing.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -149,7 +150,8 @@
     "python -m aura connector validate examples/connectors/status/aura-connector.json",
     "python -m aura apps list --search blender --json",
     "python -m aura plugin init /tmp/aura-plugin-smoke --id org.example.plugin --name Plugin",
-    "python -m aura connector init /tmp/aura-connector-smoke --id org.example.connector --name Connector"
+    "python -m aura connector init /tmp/aura-connector-smoke --id org.example.connector --name Connector",
+    "python -m aura examples/slicing.aura"
   ],
   "vscode_extension": "editors/vscode-aura",
   "integrations_registry": "aura/integrations.json",
@@ -186,4 +188,4 @@
   ],
   "learning_guide": "docs/learn-aura.md",
   "ai_agent_setup": "docs/ai-agent-setup.md"
-}\n
+}
