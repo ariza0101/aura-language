@@ -14,7 +14,22 @@ Ask the agent:
 
 > Read AGENTS.md, aura.json, README.md, and docs/language.md. Tell me which Aura features are implemented and which are planned. Do not guess. Use the current interpreter and tests as the source of truth.
 
-## Supported agent instruction locations\n\n- Codex and compatible agents: `AGENTS.md`\n- Claude Code: `CLAUDE.md`\n- Gemini CLI: `GEMINI.md`\n- GitHub Copilot: `.github/copilot-instructions.md`\n- Cursor: `.cursor/rules/aura.mdc`\n- Aider: `.aider.conf.yml`\n- Roo Code: `.roo/rules/aura.md`\n- Cline: `.clinerules/01-aura.md`\n- Windsurf: `.windsurf/rules/aura.md`\n- Continue: `.continue/rules/aura.md`\n\nThese files provide project context; they do not install Aura into the AI provider itself or guarantee automatic loading in every product or plan.\n\n## 2. Install Aura
+## Supported agent instruction locations
+
+- Codex and compatible agents: `AGENTS.md`
+- Claude Code: `CLAUDE.md`
+- Gemini CLI: `GEMINI.md`
+- GitHub Copilot: `.github/copilot-instructions.md`
+- Cursor: `.cursor/rules/aura.mdc`
+- Aider: `.aider.conf.yml`
+- Roo Code: `.roo/rules/aura.md`
+- Cline: `.clinerules/01-aura.md`
+- Windsurf: `.windsurf/rules/aura.md`
+- Continue: `.continue/rules/aura.md`
+
+These files provide project context; they do not install Aura into the AI provider itself or guarantee automatic loading in every product or plan.
+
+## 2. Install Aura
 
 From a terminal with Python 3.10 or newer:
 
@@ -49,7 +64,9 @@ Start the interactive shell with `python -m aura` or `aura`.
 ```text
 Use the Aura language in this repository, not Python or another language.
 Read docs/language.md first. Only use syntax and built-ins that are implemented.
-Start with examples/collections.aura, examples/game_inventory.aura, and\nexamples/media_timeline.aura. These teach the language and data logic; they are\nnot a game engine or media editor. Create a small Aura program, run it with python -m aura, add a test if you are
+Start with examples/collections.aura, examples/game_inventory.aura, and
+examples/media_timeline.aura. These teach the language and data logic; they are
+not a game engine or media editor. Create a small Aura program, run it with python -m aura, add a test if you are
 changing the language implementation, and fix every failure. Do not claim
 unimplemented features work.
 ```
