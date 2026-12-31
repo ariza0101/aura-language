@@ -1,5 +1,7 @@
 # Aura language reference (0.1 foundation)
 
+For the detailed lexical, grammar, runtime, and compatibility specification, see [the Aura 0.1 language specification](language-specification.md).
+
 ## Comments and statements
 
 A comment begins with `#` and continues to the end of the line. Statements are separated by newlines or semicolons. Blocks use braces. Semicolons are supported as statement separators.
