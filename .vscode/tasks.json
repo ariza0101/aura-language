@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Aura: install development dependencies",
+      "type": "shell",
+      "command": "python -m pip install -e \".[dev]\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Aura: run all tests",
+      "type": "shell",
+      "command": "python -m pytest -q",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Aura: run hello example",
+      "type": "shell",
+      "command": "python -m aura examples/hello.aura",
+      "problemMatcher": []
+    },
+    {
+      "label": "Aura: validate all",
+      "type": "shell",
+      "command": "python -m compileall -q aura tests && python -m pip check && python -m pytest -q && python -m aura --help && python -m aura examples/hello.aura",
+      "problemMatcher": []
+    }
+  ]
+}
