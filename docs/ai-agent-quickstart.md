@@ -45,7 +45,17 @@ cd aura-language
 python -m pip install -e ".[dev]"
 ```
 
-## 3. Run Aura
+## 3. Install instructions into your AI workspace
+
+After installing Aura, run:
+
+```bash
+aura agent install /path/to/your/project
+```
+
+This writes AGENTS.md and supported tool-specific instruction files. Existing files are preserved. Choose selected tools with --tools codex,claude,cursor or list them with aura agent list. Use --force only when you intend to replace existing files. See [the complete installer guide](agent-installer.md).
+
+## 4. Run Aura
 
 ```bash
 python -m aura examples/hello.aura
@@ -59,7 +69,7 @@ aura examples/hello.aura
 
 Start the interactive shell with `python -m aura` or `aura`.
 
-## 4. Ask the AI to write Aura code
+## 5. Ask the AI to write Aura code
 
 ```text
 Use the Aura language in this repository, not Python or another language.
@@ -71,7 +81,7 @@ changing the language implementation, and fix every failure. Do not claim
 unimplemented features work.
 ```
 
-## 5. Ask the AI to implement a feature
+## 6. Ask the AI to implement a feature
 
 ```text
 Follow AGENTS.md. Inspect the current implementation before editing.
@@ -81,16 +91,16 @@ AGENTS.md after the change. Fix failures and report the exact test count,
 commands, and limitations.
 ```
 
-## 6. Use Aura in VS Code
+## 7. Use Aura in VS Code
 
 Open the repository folder in VS Code. Create a Python virtual environment, install `-e ".[dev]"`, and select that environment as the Python interpreter. Recommended extensions are listed in `.vscode/extensions.json`. Use the tasks in the VS Code task runner to install dependencies, run tests, run the example, and validate the project.
 
 The current editor setup provides Python support for the interpreter and Aura source-file workflows. It does not yet provide a dedicated Aura language server, syntax highlighting extension, debugger, or formatter.
 
-## 7. Blender, games, and creative software
+## 8. Blender, games, and creative software
 
 Aura does not yet contain a game engine, Blender API adapter, video editor, or render pipeline. An AI may use Blender or other installed tools separately, but that is not the same as Aura controlling them. Do not mark these integrations complete until an actual adapter and automated integration tests exist.
 
-## 8. Validate changes
+## 9. Validate changes
 
 Use the complete commands in `AGENTS.md`. GitHub Actions also tests the project across Python 3.10, 3.11, 3.12, and 3.13. A green interpreter test suite does not prove unimplemented game, video, 3D, GPU, or AI-training features work.
