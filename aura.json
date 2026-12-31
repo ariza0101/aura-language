@@ -72,7 +72,8 @@
     "try_catch_exception_handling",
     "throw_values",
     "aura_native_test_runner",
-    "sum_all_any_builtins"
+    "sum_all_any_builtins",
+    "numeric_rounding_builtins"
   ],
   "not_implemented_yet": [
     "classes",
