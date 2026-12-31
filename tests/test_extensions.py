@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from aura import main as aura_main
 from aura.extensions import main, validate_manifest
 
 
@@ -75,3 +76,23 @@ def test_apps_search_and_categories(capsys):
     assert "Aseprite" in capsys.readouterr().out
     assert apps_main(["categories"]) == 0
     assert "3d-and-animation" in capsys.readouterr().out
+
+
+def test_top_level_aura_cli_dispatches_plugin_and_connector_commands(tmp_path):
+    plugin_dir = tmp_path / "plug"
+    connector_dir = tmp_path / "connector"
+    assert aura_main(["plugin", "init", str(plugin_dir), "--id", "org.example.plug", "--name", "Plug"]) == 0
+    assert aura_main(["plugin", "validate", str(plugin_dir / "aura-plugin.json")]) == 0
+    assert aura_main(["connector", "init", str(connector_dir), "--id", "org.example.conn", "--name", "Conn"]) == 0
+    assert aura_main(["connector", "validate", str(connector_dir / "aura-connector.json")]) == 0
+
+
+def test_manifest_rejects_invalid_semver_and_host_names(tmp_path):
+    data = json.loads((ROOT / "examples/connectors/status/aura-connector.json").read_text())
+    data["version"] = "not-a-version"
+    data["network_hosts"] = ["https://evil.example/path"]
+    path = tmp_path / "invalid.json"
+    path.write_text(json.dumps(data))
+    errors = validate_manifest(path, "connector")
+    assert any("semantic version" in error for error in errors)
+    assert any("valid host names" in error for error in errors)
