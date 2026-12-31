@@ -599,7 +599,7 @@ def main(argv: list[str] | None = None) -> int:
             if run("40 + 2") != 42:
                 raise AuraError("Arithmetic smoke test returned an unexpected result")
             checks.append("Arithmetic: OK")
-            if run('let items = [1, 2]\\nitems[0] = 9\\nlet data = {"ok": items[0]}\\ndata["next"] = 42\\ndata["next"]') != 42:
+            if run('let items = [1, 2]\nitems[0] = 9\nlet data = {"ok": items[0]}\ndata["next"] = 42\ndata["next"]') != 42:
                 raise AuraError("Collections smoke test returned an unexpected result")
             checks.append("Arrays, maps, and indexed assignment: OK")
         except AuraError as exc:
