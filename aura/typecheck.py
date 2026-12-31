@@ -33,6 +33,7 @@ class StaticTypeChecker:
         self.source_name = source_name
         self.scopes: list[dict[str, TypeInfo]] = [{}]
         self.functions: dict[str, tuple[list[str], TypeInfo]] = {}
+        self.return_types: list[list[TypeInfo]] = []
 
     def error(self, message: str) -> None:
         raise AuraError(
@@ -173,6 +174,16 @@ class StaticTypeChecker:
             return UNKNOWN
         return UNKNOWN
 
+    @staticmethod
+    def _merge_return_types(values: list[TypeInfo]) -> TypeInfo:
+        """Infer a return type only when every explicit return agrees."""
+        if not values:
+            return NIL
+        first = values[0]
+        if all(value == first for value in values[1:]):
+            return first
+        return UNKNOWN
+
     def statements(self, statements: list[Any]) -> TypeInfo:
         result = NIL
         for stmt in statements:
@@ -197,11 +208,14 @@ class StaticTypeChecker:
                 old_scopes, old_functions = self.scopes, self.functions
                 self.scopes = [*old_scopes, {param: UNKNOWN for param in params}]
                 self.functions = dict(old_functions)
+                self.return_types.append([])
                 try:
                     self.statements(body)
+                    inferred = self._merge_return_types(self.return_types[-1])
                 finally:
+                    self.return_types.pop()
                     self.scopes, self.functions = old_scopes, old_functions
-                self.functions[name] = (params, UNKNOWN)
+                self.functions[name] = (params, inferred)
             elif kind == "if":
                 self.expression(stmt[1])
                 for branch in (stmt[2], stmt[3]):
@@ -228,8 +242,10 @@ class StaticTypeChecker:
                 finally:
                     self.scopes.pop()
             elif kind == "return":
-                if stmt[1] is not None:
-                    result = self.expression(stmt[1])
+                value_type = NIL if stmt[1] is None else self.expression(stmt[1])
+                if self.return_types:
+                    self.return_types[-1].append(value_type)
+                result = value_type
             elif kind == "throw":
                 self.expression(stmt[1])
             elif kind == "import":
