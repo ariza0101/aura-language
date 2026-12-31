@@ -1,0 +1,6 @@
+# Lesson 5: functions
+fn to_seconds(minutes) {
+    return minutes * 60
+}
+let duration = to_seconds(4)
+print("Duration in seconds:", duration)
