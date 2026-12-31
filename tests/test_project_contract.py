@@ -51,3 +51,13 @@ def test_vscode_workspace_configuration_is_valid_json():
         ".vscode/launch.json",
     ):
         json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def test_manifest_marks_collections_as_implemented():
+    manifest = json.loads((ROOT / "aura.json").read_text(encoding="utf-8"))
+    implemented = set(manifest["implemented_features"])
+    planned = set(manifest["not_implemented_yet"])
+    assert {"array_literals", "map_literals", "indexed_assignment"} <= implemented
+    assert "array_literal_syntax" not in planned
+    assert "map_literal_syntax" not in planned
+    assert "examples/collections.aura" in manifest["examples"]
