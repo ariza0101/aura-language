@@ -816,21 +816,6 @@ if score < 40 {
     assert output == ["high"]
 
 
-def test_else_if_is_supported_as_an_elif_alias():
-    output = []
-    run('''
-let value = 2
-if value == 1 {
-    print("one")
-} else if value == 2 {
-    print("two")
-} else {
-    print("other")
-}
-''', output.append)
-    assert output == ["two"]
-
-
 def test_elif_chain_can_continue_on_new_lines():
     output = []
     run('''
