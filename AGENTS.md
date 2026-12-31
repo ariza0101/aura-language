@@ -43,6 +43,8 @@ python -m compileall -q aura tests
 python -m pip check
 python -m pytest -q
 python -m aura --help
+python -m aura doctor
+python -m aura --version
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
 aura --help
