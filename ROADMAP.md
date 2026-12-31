@@ -9,8 +9,11 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [x] AI-first, web, game/3D, desktop/OS, and expanded computing specifications
 - [ ] Confirm CI passes and resolve all regressions
 - [ ] Improve diagnostics, source spans, and call traces
-- [x] Array and map literals, indexed reads and writes, and collection built-ins\n- [ ] Indexed assignment, slicing, iteration semantics, and robust value semantics
-- [ ] Modules, imports, formatter, linter, and package foundations
+- [x] Array and map literals, indexed reads and writes, and collection built-ins
+- [x] Indexed assignment and array/string slicing with optional bounds and steps
+- [ ] Iteration semantics and robust value semantics
+- [x] File-based modules and imports with namespaces, caching, and cycle detection
+- [ ] Formatter, linter, and package foundations
 
 ## 1. Language and compiler
 

@@ -19,7 +19,7 @@ python -m aura
 
 The discovery catalogue now tracks **526 external tools across 13 categories**, including **124 game-development tools**, **79 media/audio/image tools**, and a new education-and-learning category. These are discovery records, not 526 working Aura integrations; check each entry's status before relying on it.
 
-- Variables, numbers, strings, booleans, nil, arrays, maps, and indexed reads/writes
+- Variables, numbers, strings, booleans, nil, arrays, maps, indexed reads/writes, and array/string slicing
 - Arithmetic, comparisons, and boolean operators
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
 - File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
@@ -90,6 +90,7 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [Support policy](SUPPORT.md)
 - [Collections example](examples/collections.aura)
 - [Module imports example](examples/modules/main.aura)
+- [Array and string slicing example](examples/slicing.aura)
 - [Game inventory example](examples/game_inventory.aura)
 - [Media timeline example](examples/media_timeline.aura)
 - [Architecture](docs/architecture.md)

@@ -45,10 +45,11 @@ assignment    = identifier, "=", expression
 indexed-target = primary, { call | index }, index ;
 expression    = unary, { binary-operator, unary } ;
 unary         = ( "-", "!" | "not" ), unary | postfix ;
-postfix       = primary, { call | index | member } ;
+postfix       = primary, { call | index | slice | member } ;
 member        = ".", identifier ;
 call          = "(", [ expression, { ",", expression } ], ")" ;
 index         = "[", expression, "]" ;
+slice         = "[", [ expression ], ":", [ expression ], [ ":", [ expression ] ], "]" ;
 primary       = number | string | "true" | "false" | "nil"
               | identifier | array | map | "(", expression, ")" ;
 array         = "[", [ expression, { ",", expression }, [ "," ] ], "]" ;
@@ -103,7 +104,8 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 - Arrays use zero-based indexes. Negative indexes follow Python list/string indexing in this version.
 - Maps use key/value pairs and support indexed reads and writes.
 - Nested indexed assignment is supported for arrays and maps.
-- Strings support indexed reads but not indexed assignment.
+- Strings support indexed reads and slicing but not indexed assignment.
+- Arrays and strings support Python-style slicing: [start:end], omitted bounds, and optional [start:end:step]. The end is exclusive; negative bounds and steps are supported; a zero step is an error. Slicing returns a new array or string.
 - Invalid reads and writes are converted to Aura runtime errors.
 - Map keys must be hashable under the current Python-backed implementation.
 - Array and map literals accept trailing commas and multiline entries.

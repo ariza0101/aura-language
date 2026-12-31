@@ -300,9 +300,20 @@ class Parser:
         while True:
             if self.at("[") and 8 >= minimum:
                 self.take()
-                index = self.expression()
-                self.expect("]", "Expected ']' after index")
-                left = ("index", left, index)
+                start = None if self.at(":", "]") else self.expression()
+                if self.match(":"):
+                    end = None if self.at(":", "]") else self.expression()
+                    step = None
+                    if self.match(":"):
+                        step = None if self.at("]") else self.expression()
+                    self.expect("]", "Expected ']' after slice")
+                    left = ("slice", left, start, end, step)
+                else:
+                    if start is None:
+                        token = self.peek()
+                        raise AuraError(f"[{token.line}:{token.column}] Empty index")
+                    self.expect("]", "Expected ']' after index")
+                    left = ("index", left, start)
                 continue
             if self.at(".") and 8 >= minimum:
                 self.take()
@@ -603,6 +614,19 @@ class Interpreter:
                 return collection[index]
             except (IndexError, KeyError, TypeError) as exc:
                 raise AuraError(f"Invalid index: {exc}") from exc
+        if kind == "slice":
+            collection = self.evaluate(node[1], env)
+            if not isinstance(collection, (list, str)):
+                raise AuraError("Slicing expects an array or string")
+            bounds = [None if part is None else self.evaluate(part, env) for part in node[2:]]
+            if len(bounds) == 3 and type(bounds[2]) is int and bounds[2] == 0:
+                raise AuraError("Invalid slice: step cannot be zero")
+            if any(value is not None and type(value) is not int for value in bounds):
+                raise AuraError("Slice indexes must be integers")
+            try:
+                return collection[slice(*bounds)]
+            except ValueError as exc:
+                raise AuraError(f"Invalid slice: {exc}") from exc
         if kind == "member":
             target = self.evaluate(node[1], env)
             if isinstance(target, dict) and node[2] in target:
@@ -702,6 +726,11 @@ def main(argv: list[str] | None = None) -> int:
             if run('let items = [1, 2]\nitems[0] = 9\nlet data = {"ok": items[0]}\ndata["next"] = 42\ndata["next"]') != 42:
                 raise AuraError("Collections smoke test returned an unexpected result")
             checks.append("Arrays, maps, and indexed assignment: OK")
+            if run("let items = [1, 2, 3, 4]\nitems[1:3]") != [2, 3]:
+                raise AuraError("Array slicing smoke test returned an unexpected result")
+            if run('let word = "AuraLanguage"\nword[4:]') != "Language":
+                raise AuraError("String slicing smoke test returned an unexpected result")
+            checks.append("Array and string slicing: OK")
             from .apps import load_registry
             try:
                 registry = load_registry()
