@@ -49,7 +49,7 @@ print(result)
 
 
 def test_nested_function_returns_do_not_pollute_outer_inference():
-    with pytest.raises(AuraError, match="operator '\\+' cannot combine string and number"):
+    with pytest.raises(AuraError, match="operator '\\+' cannot combine number and string"):
         check_types("""
 fn outer() {
     fn inner() { return "nested" }
