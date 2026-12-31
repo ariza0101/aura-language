@@ -965,3 +965,38 @@ def test_match_requires_at_least_one_case():
 def test_match_wildcard_must_be_last():
     with pytest.raises(AuraError, match="Wildcard case must be the final"):
         run('match 1 { case _ {} case 1 {} }')
+
+
+def test_aura_error_exposes_stable_structured_runtime_diagnostic():
+    with pytest.raises(AuraError) as exc:
+        run("print(missing)")
+    diagnostic = exc.value.to_dict()
+    assert diagnostic == {
+        "code": "AURA3000",
+        "phase": "runtime",
+        "message": "Undefined name 'missing'",
+        "source": None,
+        "line": None,
+        "column": None,
+    }
+
+
+def test_lexer_error_exposes_structured_location_and_phase():
+    with pytest.raises(AuraError) as exc:
+        Lexer("let x = 1\n@").scan()
+    diagnostic = exc.value.to_dict()
+    assert diagnostic["code"] == "AURA1000"
+    assert diagnostic["phase"] == "lexical"
+    assert diagnostic["line"] == 2
+    assert diagnostic["column"] == 1
+    assert "Unexpected character" in diagnostic["message"]
+
+
+def test_parser_error_exposes_structured_syntax_location():
+    with pytest.raises(AuraError) as exc:
+        run("let value =")
+    diagnostic = exc.value.to_dict()
+    assert diagnostic["code"] == "AURA2000"
+    assert diagnostic["phase"] == "syntax"
+    assert diagnostic["line"] == 1
+    assert diagnostic["column"] == 12
