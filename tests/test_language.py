@@ -569,3 +569,7 @@ def test_assert_builtin_reports_failed_conditions(source, message):
 
 def test_assert_builtin_uses_aura_truthiness_for_empty_collections():
     run("assert([])\nassert({})")
+
+def test_assertions_example_runs(capsys):
+    assert main(["examples/assertions.aura"]) == 0
+    assert "All checks passed" in capsys.readouterr().out
