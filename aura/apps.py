@@ -17,14 +17,14 @@ def load_registry() -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot load Aura integrations directory: {exc}") from exc
     if data.get("schema_version") != 1 or not isinstance(data.get("apps"), list):
-        raise ValueError("Unsupported or invalid Aura integrations directory schema")
+        raise ValueError("Unsupported or invalid integrations directory schema")
     seen: set[str] = set()
     for entry in data["apps"]:
         if not isinstance(entry, dict) or not all(
             isinstance(entry.get(key), str) and entry[key]
             for key in ("id", "name", "category", "kind", "status", "summary")
         ):
-            raise ValueError("Every integration entry needs id, name, category, kind, status, and summary")
+            raise ValueError("Every integration needs id, name, category, kind, status, and summary")
         if entry["id"] in seen:
             raise ValueError(f"Duplicate integration id: {entry['id']}")
         seen.add(entry["id"])
@@ -34,13 +34,16 @@ def load_registry() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="aura apps", description="Explore Aura's app, plugin, and connector directory.")
+    parser = argparse.ArgumentParser(prog="aura apps", description="Explore Aura's app and integration directory.")
     sub = parser.add_subparsers(dest="command", required=True)
     listing = sub.add_parser("list", help="List known apps and integrations")
     listing.add_argument("--category", help="Filter by category")
     listing.add_argument("--status", help="Filter by integration status")
+    listing.add_argument("--kind", help="Filter by integration kind")
+    listing.add_argument("--search", help="Search names, IDs, descriptions, and capabilities")
+    sub.add_parser("categories", help="List integration categories")
     show = sub.add_parser("show", help="Show details for one integration")
-    show.add_argument("id", help="Integration id, for example blender or vscode")
+    show.add_argument("id", help="Integration ID, for example blender or vscode")
     args = parser.parse_args(argv)
     try:
         entries = load_registry()["apps"]
@@ -48,15 +51,33 @@ def main(argv: list[str] | None = None) -> int:
         print(f"aura apps: {exc}", file=sys.stderr)
         return 1
 
+    if args.command == "categories":
+        counts: dict[str, int] = {}
+        for entry in entries:
+            counts[entry["category"]] = counts.get(entry["category"], 0) + 1
+        for category, count in sorted(counts.items()):
+            print(f"{category:<24} {count}")
+        print(f"\n{len(counts)} categories; {len(entries)} integrations.")
+        return 0
+
     if args.command == "list":
-        selected = [entry for entry in entries
-                    if (not args.category or entry["category"] == args.category)
-                    and (not args.status or entry["status"] == args.status)]
+        selected = [
+            entry for entry in entries
+            if (not args.category or entry["category"] == args.category)
+            and (not args.status or entry["status"] == args.status)
+            and (not args.kind or entry["kind"] == args.kind)
+            and (
+                not args.search
+                or args.search.casefold() in " ".join([
+                    entry["id"], entry["name"], entry["summary"], *entry["capabilities"]
+                ]).casefold()
+            )
+        ]
         if not selected:
             print("No integrations match those filters.")
             return 0
         for entry in selected:
-            print(f'{entry["id"]:<18} {entry["name"]} [{entry["status"]}]')
+            print(f'{entry["id"]:<24} {entry["name"]} [{entry["status"]}]')
         print(f"\n{len(selected)} integration(s). Use 'aura apps show ID' for details.")
         return 0
 
