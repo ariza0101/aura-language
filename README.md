@@ -55,6 +55,26 @@ python -m aura
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
 
+## Use Aura with coding AIs
+
+Aura includes shared agent instructions for common coding tools: [AGENTS.md](AGENTS.md), [Claude](CLAUDE.md), [Gemini](GEMINI.md), [GitHub Copilot](.github/copilot-instructions.md), and [Cursor](.cursor/rules/aura.mdc). See the [AI agent quickstart](docs/ai-agent-quickstart.md) and machine-readable [aura.json manifest](aura.json).
+
+No repository can force every AI product to read its instructions automatically. If your agent does not load `AGENTS.md`, ask it to read that file first.
+
+Install from GitHub:
+
+```bash
+python -m pip install "git+https://github.com/ariza0101/aura-language.git"
+```
+
+## VS Code
+
+Open this repository folder in VS Code. The `.vscode` folder provides recommended extensions, Python test discovery, and tasks for installing dependencies, running tests, launching the example, and validating the project. This is a Python-based development setup; a dedicated Aura language server, syntax highlighter, and debugger are not yet implemented.
+
+## External creative tools
+
+Aura does not yet integrate with Blender or ship a game engine or video editor. See the [Blender integration status](docs/blender-integration-status.md) before treating Blender workflows as available.
+
 ## Development
 
 ```bash
