@@ -1,0 +1,11 @@
+# Aura-native skill: Build, release, and DevOps engineering
+fn skill() {
+    return {
+        id: "devops",
+        title: "Build, release, and DevOps engineering",
+        summary: "Create repeatable builds and safe delivery pipelines",
+        workflow: ["Pin supported toolchain versions", "Run lint, tests, and packaging checks in CI", "Generate release artefacts with provenance", "Use staged rollout and rollback plans", "Monitor deployment health and incident signals"],
+        guardrails: ["Never print secrets in CI logs", "Do not claim a release until artefacts are verified", "Keep reproducible build inputs documented"]
+    }
+}
+skill()

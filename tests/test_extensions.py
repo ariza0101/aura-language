@@ -24,6 +24,9 @@ def test_plugin_init_creates_valid_manifest_and_refuses_overwrite(tmp_path, caps
     manifest = tmp_path / "aura-plugin.json"
     assert manifest.is_file()
     assert validate_manifest(manifest, "plugin") == []
+    entry = tmp_path / "plugin.aura"
+    assert entry.is_file()
+    assert main(["plugin", "run", str(manifest)]) == 0
     assert main(["plugin", "init", str(tmp_path), "--id", "org.example.demo", "--name", "Demo"]) == 2
     assert "refusing to overwrite" in capsys.readouterr().err
 
@@ -39,12 +42,12 @@ def test_connector_init_creates_valid_manifest(tmp_path):
 
 def test_plugin_manifest_rejects_traversal_and_unknown_permissions(tmp_path):
     data = json.loads((ROOT / "examples/plugins/greeter/aura-plugin.json").read_text())
-    data["entry_point"] = r"..\\outside.py"
+    data["entry_point"] = r"..\\outside.aura"
     data["permissions"] = ["system.root"]
     path = tmp_path / "bad-plugin.json"
     path.write_text(json.dumps(data))
     errors = validate_manifest(path, "plugin")
-    assert any("safe relative path" in error for error in errors)
+    assert any("safe relative .aura path" in error for error in errors)
     assert any("Unknown or disallowed permission" in error for error in errors)
 
 
@@ -96,3 +99,67 @@ def test_manifest_rejects_invalid_semver_and_host_names(tmp_path):
     errors = validate_manifest(path, "connector")
     assert any("semantic version" in error for error in errors)
     assert any("valid host names" in error for error in errors)
+
+
+
+def test_plugin_run_executes_aura_entrypoint(tmp_path, capsys):
+    from aura.extensions import main as extensions_main
+
+    plugin = tmp_path / "native-plugin"
+    plugin.mkdir()
+    manifest = {
+        "schema_version": 1, "kind": "aura-plugin",
+        "id": "org.example.native", "name": "Native Aura Plugin",
+        "version": "0.1.0", "api_version": "1",
+        "description": "Runnable Aura plugin.", "permissions": [],
+        "capabilities": ["example.run"], "entry_point": "main.aura",
+        "dependencies": [], "network_hosts": []
+    }
+    path = plugin / "aura-plugin.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    (plugin / "main.aura").write_text('print("Aura plugin executed")', encoding="utf-8")
+    assert extensions_main(["plugin", "run", str(path)]) == 0
+    assert "Aura plugin executed" in capsys.readouterr().out
+
+
+def test_plugin_run_rejects_python_entrypoint(tmp_path, capsys):
+    plugin = tmp_path / "python-plugin"
+    plugin.mkdir()
+    manifest = {
+        "schema_version": 1, "kind": "aura-plugin",
+        "id": "org.example.python", "name": "Not Aura",
+        "version": "0.1.0", "api_version": "1",
+        "description": "Should be rejected.", "permissions": [],
+        "capabilities": [], "entry_point": "plugin.py",
+        "dependencies": [], "network_hosts": []
+    }
+    path = plugin / "aura-plugin.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert main(["plugin", "run", str(path)]) == 1
+    assert "safe relative .aura path" in capsys.readouterr().err
+
+
+
+def test_builtin_aura_skillpacks_are_valid_and_cover_core_domains(capsys):
+    from aura.skills import main as skills_main, load_skill
+
+    assert skills_main(["list"]) == 0
+    assert "20 Aura-native skill packs" in capsys.readouterr().out
+    for skill_id in ("aura-language", "ai-agents", "plugin-development", "game-development",
+                     "video-editing", "streaming", "three-dimensional", "web-development",
+                     "mobile-development", "security", "testing", "robotics"):
+        item = load_skill(skill_id)
+        assert item["id"] == skill_id
+        assert len(item["workflow"]) == 5
+        assert item["guardrails"]
+    assert skills_main(["show", "plugin-development"]) == 0
+    assert "Aura plugin development" in capsys.readouterr().out
+
+
+def test_skill_cli_json_is_machine_readable(capsys):
+    from aura.skills import main as skills_main
+
+    assert skills_main(["show", "ai-agents", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["id"] == "ai-agents"
+    assert len(data["workflow"]) == 5

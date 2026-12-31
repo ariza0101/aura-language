@@ -1,0 +1,11 @@
+# Aura-native skill: Roblox and Luau development
+fn skill() {
+    return {
+        id: "roblox",
+        title: "Roblox and Luau development",
+        summary: "Create maintainable Roblox projects using the real Roblox runtime",
+        workflow: ["Read the Roblox project structure and Luau API version", "Separate server, client, and shared modules", "Validate every client request on the server", "Test persistence, replication, and failure cases", "Run Luau tooling and inspect Studio behaviour"],
+        guardrails: ["Roblox executes Luau, not Aura", "Never trust client-owned currency or inventory values", "Do not publish without reviewing permissions and assets"]
+    }
+}
+skill()

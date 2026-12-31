@@ -1,0 +1,11 @@
+# Aura-native skill: Data science and machine learning
+fn skill() {
+    return {
+        id: "data-science",
+        title: "Data science and machine learning",
+        summary: "Create reproducible data and ML workflows",
+        workflow: ["Define dataset provenance and target metric", "Validate schema, missing values, and leakage", "Create reproducible train and evaluation splits", "Compare against a simple baseline", "Record model, data, and environment versions"],
+        guardrails: ["Do not fabricate results or benchmarks", "Protect personal and sensitive datasets", "Separate training data from final evaluation data"]
+    }
+}
+skill()

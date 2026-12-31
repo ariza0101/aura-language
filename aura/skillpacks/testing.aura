@@ -1,0 +1,11 @@
+# Aura-native skill: Software testing and quality engineering
+fn skill() {
+    return {
+        id: "testing",
+        title: "Software testing and quality engineering",
+        summary: "Build a layered test strategy for reliable software",
+        workflow: ["Identify requirements and observable behaviours", "Add unit tests for edge cases and errors", "Add integration tests at subsystem boundaries", "Use deterministic fixtures and controlled clocks", "Run regression tests across supported versions"],
+        guardrails: ["Avoid tests that depend on external services without mocks", "Do not weaken assertions to make failures disappear", "Keep test names tied to behaviour"]
+    }
+}
+skill()

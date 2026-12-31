@@ -154,3 +154,6 @@ print(title[4:])   # Language
 ```
 
 Slices create a new array or string; they do not modify the original. Bounds and steps must be integers when supplied. A zero step is invalid. Negative bounds and steps follow Python-style slicing rules.
+
+
+Map literals support identifier-key shorthand: `{name: "Aura"}` uses the string `"name"` when no variable named `name` is bound. If a variable with that name exists, its value is used as the key.

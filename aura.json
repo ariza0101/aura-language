@@ -64,7 +64,11 @@
     "relative_module_resolution",
     "module_namespaces",
     "module_cache_and_cycle_detection",
-    "array_and_string_slicing"
+    "array_and_string_slicing",
+    "aura_only_plugin_entrypoints",
+    "aura_plugin_scaffolding_and_execution",
+    "aura_native_skillpacks",
+    "aura_skill_cli"
   ],
   "not_implemented_yet": [
     "classes",
@@ -130,7 +134,8 @@
     "examples/roblox/src/StarterPlayer/StarterPlayerScripts/Welcome.client.luau",
     "examples/modules/main.aura",
     "examples/modules/math.aura",
-    "examples/slicing.aura"
+    "examples/slicing.aura",
+    "examples/plugins/greeter/plugin.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",

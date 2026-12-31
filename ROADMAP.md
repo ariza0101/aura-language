@@ -14,6 +14,9 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Iteration semantics and robust value semantics
 - [x] File-based modules and imports with namespaces, caching, and cycle detection
 - [ ] Formatter, linter, and package foundations
+- [x] Aura-only plugin source format, scaffolding, validation, and trusted interpreter execution
+- [ ] Permission broker, plugin isolation, package signing, and connector runtime
+- [x] Aura-native skill packs and machine-readable skill CLI
 
 ## 1. Language and compiler
 

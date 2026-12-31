@@ -12,7 +12,7 @@
   "capabilities": [
     "example.greeting"
   ],
-  "entry_point": "plugin.py",
+  "entry_point": "plugin.aura",
   "dependencies": [],
   "network_hosts": []
 }

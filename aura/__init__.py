@@ -601,7 +601,15 @@ class Interpreter:
         if kind == "map":
             result = {}
             for key_node, value_node in node[1]:
-                key = self.evaluate(key_node, env)
+                if key_node[0] == "name":
+                    try:
+                        key = env.get(key_node[1])
+                    except AuraError:
+                        # Identifier keys are convenient string-key shorthand when
+                        # no variable with that name exists in the current scope.
+                        key = key_node[1]
+                else:
+                    key = self.evaluate(key_node, env)
                 try:
                     result[key] = self.evaluate(value_node, env)
                 except TypeError as exc:
@@ -695,6 +703,9 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] == "apps":
         from .apps import main as apps_main
         return apps_main(args[1:])
+    if args and args[0] == "skill":
+        from .skills import main as skills_main
+        return skills_main(args[1:])
     if args and args[0] in ("plugin", "connector"):
         from .extensions import main as extensions_main
         return extensions_main(args)
@@ -703,10 +714,13 @@ def main(argv: list[str] | None = None) -> int:
         print("       python -m aura doctor")
         print("       python -m aura agent install [DIRECTORY] [--tools all]")
         print("       python -m aura agent list")
+        print("       python -m aura skill list")
+        print("       python -m aura skill show SKILL_ID")
         print("       python -m aura apps list [--category CATEGORY] [--status STATUS]")
         print("       python -m aura apps show INTEGRATION_ID")
         print("       python -m aura plugin init DIRECTORY --id ID --name NAME")
         print("       python -m aura plugin validate MANIFEST.json")
+        print("       python -m aura plugin run MANIFEST.json")
         print("       python -m aura connector init DIRECTORY --id ID --name NAME")
         print("       python -m aura connector validate MANIFEST.json")
         print("       python -m aura --version")

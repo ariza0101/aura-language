@@ -1,0 +1,11 @@
+# Aura-native skill: Game and interactive application development
+fn skill() {
+    return {
+        id: "game-development",
+        title: "Game and interactive application development",
+        summary: "Plan and implement game systems, scenes, gameplay, and tools",
+        workflow: ["Define gameplay loop and target platform", "Separate simulation, input, rendering, and persistence", "Model entities and state transitions clearly", "Add deterministic tests for core mechanics", "Profile representative scenes and document limitations"],
+        guardrails: ["Do not claim Aura has a complete game engine", "Keep server-authoritative multiplayer validation", "Use target engine APIs only when actually available"]
+    }
+}
+skill()

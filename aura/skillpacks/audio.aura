@@ -1,0 +1,11 @@
+# Aura-native skill: Audio and sound production
+fn skill() {
+    return {
+        id: "audio",
+        title: "Audio and sound production",
+        summary: "Plan recording, editing, sound design, and mixing workflows",
+        workflow: ["Define sample rate, bit depth, and channel layout", "Organise source recordings and session versions", "Edit non-destructively and manage latency", "Check loudness, peaks, phase, and translation", "Export and verify deliverables"],
+        guardrails: ["Respect sample and music licences", "Do not overwrite original recordings", "Verify playback on more than one target"]
+    }
+}
+skill()

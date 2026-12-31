@@ -105,6 +105,18 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [Quality and test policy](docs/quality-and-test-policy.md)
 - [Blender integration status](docs/blender-integration-status.md)
 
+## Aura-native AI skills
+
+The built-in specialist skill packs are executable Aura source under `aura/skillpacks/`. Discover them with:
+
+```bash
+python -m aura skill list
+python -m aura skill show aura-language
+python -m aura skill show ai-agents --json
+```
+
+These 20 Aura-authored skill packs provide structured workflows and guardrails for people and coding agents. They are guidance data, not live external integrations or permission grants.
+
 ## Learn Aura
 
 Start with the [Aura Academy](docs/learn-aura.md), then run the twelve beginner lessons in `examples/academy/`.
@@ -121,11 +133,13 @@ python -m aura apps list --search blender --json
 # Create and validate integration manifests
 python -m aura plugin init ./my-plugin --id org.example.plugin --name 'My Plugin'
 python -m aura plugin validate ./my-plugin/aura-plugin.json
+python -m aura plugin run ./my-plugin/aura-plugin.json
+python -m aura plugin run ./my-plugin/aura-plugin.json
 python -m aura connector init ./my-connector --id org.example.connector --name 'My Connector'
 python -m aura connector validate ./my-connector/aura-connector.json
 ```
 
-The directory contains 328 entries across 12 categories and distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
+The directory contains 526 entries across 13 categories and distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. Aura plugins now use Aura source entry points and can be run with `aura plugin run`; this is not a permission-enforced sandbox. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
 
 ## Use Aura with coding AIs
 

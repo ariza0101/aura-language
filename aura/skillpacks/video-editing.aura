@@ -1,0 +1,11 @@
+# Aura-native skill: Video editing and post-production
+fn skill() {
+    return {
+        id: "video-editing",
+        title: "Video editing and post-production",
+        summary: "Plan reliable non-destructive video editing workflows",
+        workflow: ["Inventory media, codecs, frame rates, and timecode", "Build an edit decision list and proxy plan", "Keep source media immutable and edits reversible", "Validate audio sync, colour, captions, and exports", "Review output on representative playback targets"],
+        guardrails: ["Do not claim Aura ships a video editor", "Respect media licences and creator permissions", "Verify export settings with real files"]
+    }
+}
+skill()

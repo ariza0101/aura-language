@@ -1,0 +1,11 @@
+# Aura-native skill: Developer and workflow automation
+fn skill() {
+    return {
+        id: "automation",
+        title: "Developer and workflow automation",
+        summary: "Automate repeatable tasks with observable, reversible steps",
+        workflow: ["Define trigger, inputs, and expected outputs", "Use least-privilege access and scoped credentials", "Add idempotency, retries, and timeouts", "Log actions with secret redaction", "Test failure recovery and rollback"],
+        guardrails: ["Require confirmation for destructive actions", "Never store secrets in source or manifests", "Do not hide automation from affected users"]
+    }
+}
+skill()

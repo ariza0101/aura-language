@@ -1,0 +1,11 @@
+# Aura-native skill: Robotics and embedded systems
+fn skill() {
+    return {
+        id: "robotics",
+        title: "Robotics and embedded systems",
+        summary: "Design reliable robotics, sensors, and real-time workflows",
+        workflow: ["Define operating envelope and safety constraints", "Specify sensors, actuators, and communication interfaces", "Simulate before connecting hardware", "Validate timing, faults, and emergency stops", "Test hardware-in-the-loop and document calibration"],
+        guardrails: ["Keep physical safety constraints explicit", "Never assume actuator commands succeeded", "Use fail-safe states and bounded motion"]
+    }
+}
+skill()

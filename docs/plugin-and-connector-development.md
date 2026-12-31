@@ -1,6 +1,6 @@
 # Aura plugin and connector development
 
-This guide describes the manifest contract supported by Aura's current metadata validator. It is a developer preview: Aura can scaffold and validate manifests, but it does not load or execute plugins and does not make connector requests.
+This guide describes Aura's Aura-only plugin preview and metadata-only connector manifests. Aura can scaffold, validate, and run trusted .aura plugin entry points with the core interpreter. It does not execute Python plugin code, install dependencies, enforce declared permissions as a sandbox, or make connector requests.
 
 ## Quick start
 
@@ -9,6 +9,7 @@ Create a plugin manifest:
 ```bash
 python -m aura plugin init ./my-plugin --id org.example.my-plugin --name "My Plugin"
 python -m aura plugin validate ./my-plugin/aura-plugin.json
+python -m aura plugin run ./my-plugin/aura-plugin.json
 ```
 
 Create a connector manifest:
@@ -33,11 +34,15 @@ A plugin manifest uses `kind: "aura-plugin"` and `schema_version: 1`.
 | `description` | What the plugin does |
 | `permissions` | Explicit requested permission names |
 | `capabilities` | Declared feature identifiers |
-| `entry_point` | Optional safe relative path; never executed by validation |
+| `entry_point` | Required safe relative path to an Aura `.aura` source file |
 | `dependencies` | Declared dependency identifiers |
 | `network_hosts` | Explicit host allowlist; requires network permission |
 
-Example: `examples/plugins/greeter/aura-plugin.json`.
+Example: `examples/plugins/greeter/aura-plugin.json` and its Aura source entry point, `plugin.aura`.
+
+### Aura-only plugin execution
+
+The scaffold command creates `plugin.aura` and a manifest pointing to it. Run it with `aura plugin run path/to/aura-plugin.json`. The current runner uses the normal Aura interpreter and built-ins; it does not load Python modules or grant network, filesystem, process, app-launch, or secret access. Plugin source is trusted code, not a sandbox: Aura module imports can read other Aura source files reachable through relative paths. Do not run untrusted plugins. Permission fields are declarations only until a host permission broker exists.
 
 ### Permission vocabulary
 
