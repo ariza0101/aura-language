@@ -131,7 +131,10 @@ def lock_workspace(directory: str | Path = ".") -> Path:
     unique: dict[tuple[str, str], dict] = {}
     for item in records:
         key = (item["id"], item["version"])
-        if key in unique and unique[key]["manifest_sha256"] != item["manifest_sha256"]:
+        if key in unique and (
+            unique[key]["manifest_sha256"] != item["manifest_sha256"]
+            or unique[key]["source_sha256"] != item["source_sha256"]
+        ):
             raise ValueError(f"conflicting package contents for {item['id']} {item['version']}")
         unique[key] = item
     lock = {
