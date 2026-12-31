@@ -178,3 +178,17 @@ try {
 ```
 
 The catch variable exists only inside the catch block. Runtime error messages are strings; explicitly thrown values keep their Aura type. Parser errors cannot be caught because parsing happens before execution.
+
+## Multiple conditions
+
+Use `elif` when checking more than two cases. Aura also accepts `else if`.
+
+```aura
+if score < 40 {
+    print("Keep practising")
+} elif score < 60 {
+    print("Getting there")
+} else {
+    print("Good progress")
+}
+```
