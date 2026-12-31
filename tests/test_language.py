@@ -310,3 +310,21 @@ def test_map_duplicate_key_uses_last_value():
     output = []
     run('let data = {"x": 1, "x": 2}\nprint(data["x"])', output.append)
     assert output == ["2"]
+
+
+def test_type_reports_aura_collection_names():
+    output = []
+    run('print(type([]))\nprint(type({}))', output.append)
+    assert output == ["array", "map"]
+
+
+def test_empty_array_and_map_literals():
+    output = []
+    run('let items = []\nlet data = {}\nprint(len(items))\nprint(len(data))', output.append)
+    assert output == ["0", "0"]
+
+
+def test_map_with_numeric_keys():
+    output = []
+    run('let scores = {1: "one", 2: "two"}\nprint(scores[2])', output.append)
+    assert output == ["two"]
