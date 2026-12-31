@@ -1,0 +1,7 @@
+# Lesson 2: values and variables
+let player = "Ari"
+let score = 12
+let bonus = 8
+let total = score + bonus
+print(player)
+print("Total score:", total)
