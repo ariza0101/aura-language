@@ -1,10 +1,10 @@
 # Aura
 
-Aura is an experimental general-purpose programming language designed with two ambitions: make it approachable for people, and make it precise and tool-friendly for AI coding agents. The long-term vision spans AI-powered applications, polished websites, games, animation, 3D creation, modding, and high-performance native software.
+Aura is an experimental general-purpose programming language with a long-term ambition: a language that people and AI coding agents can use to build many kinds of software, from websites and AI applications to desktop tools, games, 3D experiences, system software, and potentially operating-system components.
 
-> **Current status:** early interpreter foundation. The current release is a small Python-hosted tree-walking interpreter. The compiler, AI agent interface, web framework, game engine, 3D editor, and modding platform described in the roadmap are not implemented yet.
+> **Current status:** early Python-hosted tree-walking interpreter. The native compiler, AI agent interface, web and desktop frameworks, game engine, 3D editor, mobile stack, and operating-system capabilities are roadmap goals, not implemented features.
 
-## Start
+## Try the current foundation
 
 Requires Python 3.10 or newer.
 
@@ -13,42 +13,38 @@ python -m aura examples/hello.aura
 python -m aura
 ```
 
-## Example
-
-```aura
-let name = "Aura"
-print("Hello from " + name + "!")
-
-fn square(value) {
-    return value * value
-}
-
-print(square(9))
-```
-
-## Current foundation
+## Current language foundation
 
 - Variables, numbers, strings, booleans, and nil
 - Arithmetic, comparisons, and boolean operators
 - If/else, while loops, functions, recursion, and closures
 - Starter built-ins, command-line runner, and interactive shell
 
-## The bigger vision
+## The complete vision
 
-- **AI-first language:** formal specs, machine-readable APIs, structured diagnostics, and agent tools to inspect, build, test, debug, and preview projects.
-- **Aura AI:** provider-neutral model APIs, streaming, tool calling, retrieval, local-model adapters, evaluation, and safe agent orchestration.
-- **Web platform:** accessible responsive UI, frontend components, backend APIs, databases, real-time apps, browser testing, and deployment.
-- **Game and 3D platform:** 2D/3D rendering, physics, animation, inverse kinematics, rigging, modelling pipelines, multiplayer, editor tools, and profiling.
-- **Modding and creator tools:** versioned mod APIs, asset pipelines, scripting, permissions, sandboxing, packaging, and Roblox-style creator workflows.
+- **AI-first development:** a machine-readable language specification, structured diagnostics, Aura Agent Interface, coding-agent evaluation, and tools to inspect, build, test, debug, and preview projects.
+- **Aura AI:** hosted and local model adapters, multimodal APIs, streaming, tool calling, retrieval, and safe agent orchestration.
+- **Web and cloud:** complete frontend/backend applications, databases, real-time systems, browser testing, and deployment.
+- **Desktop software:** cross-platform native apps, professional creative tools, developer tools, business software, and system utilities.
+- **Operating systems:** a low-level systems subset, kernel and driver experiments, services, utilities, and desktop environment exploration.
+- **Games and 3D:** rendering, physics, animation, inverse kinematics, asset pipelines, multiplayer, creator tools, and modding.
+- **Mobile:** iOS and Android integrations, responsive apps, sensors, offline storage, and notifications.
+- **Data and science:** numerical computing, analytics, visualisation, machine learning, and simulation.
+- **Robotics and embedded:** device interfaces, real-time profiles, sensors, actuators, and simulation.
 - **Native performance:** bytecode VM, native compiler, optimisation, concurrency, SIMD, GPU integration, and cross-platform builds.
+- **Security and accessibility:** safe defaults, permission systems, dependency integrity, testing, assistive technology, and localisation.
 
-Read the detailed specifications:
+## Detailed specifications
+
 - [AI-first language and agent ecosystem](docs/ai-first-ecosystem.md)
 - [Web application platform](docs/web-platform.md)
 - [Games, 3D, animation, and modding](docs/game-3d-animation-modelling.md)
+- [Desktop software and operating systems](docs/software-and-operating-systems.md)
+- [Expanded computing domains](docs/expanded-computing-domains.md)
+- [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
-- [Roadmap](ROADMAP.md)
+- [Master roadmap](ROADMAP.md)
 
 ## Development
 
@@ -58,7 +54,7 @@ python -m pytest -q
 python -m aura examples/hello.aura
 ```
 
-Aura is being built incrementally. A planned capability is not considered implemented until working code, tests, documentation, and examples exist. Performance and production-readiness claims require reproducible evidence.
+A planned capability is not considered implemented until working code, tests, documentation, and examples exist. Performance and production-readiness claims require reproducible evidence.
 
 ## License
 
