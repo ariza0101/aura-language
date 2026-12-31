@@ -80,25 +80,6 @@ The interpreter is not a security sandbox. Do not run untrusted programs as if
 they were isolated. Do not invent APIs for unavailable integrations.
 """
 
-SKILL_GUIDE = """---
-name: aura-language
-description: Use when writing, learning, reviewing, debugging, or extending Aura programs or the Aura language repository.
----
-
-# Aura language skill
-
-Read AGENTS.md, aura.json, and docs/language.md before coding. Use only implemented Aura syntax. Aura is currently a Python-hosted tree-walking interpreter, not a native compiler, game engine, Blender integration, or video editor.
-
-Install with: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
-Run with: python -m aura path/to/file.aura
-Check with: python -m aura doctor
-Test repository changes with: python -m pytest -q
-
-Start from examples/hello.aura, examples/collections.aura, examples/game_inventory.aura, and examples/media_timeline.aura. The game and media examples demonstrate data logic, not actual game or video editing.
-
-For every change, inspect source and tests, add success and failure tests, update docs and examples, run compileall, pip check, pytest, doctor, and affected examples, fix failures, and report exact results. Never claim roadmap features are implemented.
-"""
-
 AGENT_GUIDE = """# Aura project instructions for AI coding agents
 
 You are working in a project that uses the Aura programming language.
