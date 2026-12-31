@@ -1,6 +1,6 @@
 # Instructions for AI coding agents working in Aura
 
-Read this file first, then `README.md`, `aura.json`, and the relevant sections of `docs/language.md`.
+Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/learn-aura.md`, and `docs/apps-plugins-connectors.md` when relevant.
 
 ## Non-negotiable workflow
 
@@ -44,12 +44,15 @@ python -m pip check
 python -m pytest -q
 python -m aura --help
 python -m aura doctor
+python -m aura apps list
+python -m aura apps show blender
 python -m aura --version
 aura agent list
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
 python -m aura examples/game_inventory.aura
 python -m aura examples/media_timeline.aura
+for lesson in examples/academy/*.aura; do python -m aura "$lesson"; done
 aura --help
 aura examples/hello.aura
 ```
@@ -65,6 +68,13 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 - Keep runtime limits documented; the current interpreter is not a security sandbox.
 - Do not expose arbitrary host capabilities to Aura programs without an explicit design, threat model, permissions, and tests.
 - Avoid changing syntax or public APIs silently; document compatibility impact.
+
+## Learning Aura and app directory
+
+- Teach beginners with `docs/learn-aura.md` and the seven runnable lessons in `examples/academy/`.
+- Inspect app and integration status with `python -m aura apps list` and `python -m aura apps show ID`.
+- Read `docs/apps-plugins-connectors.md` before designing plugins or connectors.
+- Never treat an external application, provider connector, or planned adapter as a working Aura runtime feature.
 
 ## AI and editor interoperability
 
