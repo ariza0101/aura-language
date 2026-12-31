@@ -531,8 +531,10 @@ class Interpreter:
         return math.ceil(Interpreter._numeric_argument("ceil", value))
 
     @staticmethod
-    def _round(value: Any, digits: Any = 0) -> int | float:
+    def _round(value: Any, digits: Any = None) -> int | float:
         number = Interpreter._numeric_argument("round", value)
+        if digits is None:
+            return round(number)
         if isinstance(digits, bool) or not isinstance(digits, int):
             raise AuraError("round() digits must be an integer")
         return round(number, digits)
