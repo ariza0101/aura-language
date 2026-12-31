@@ -60,6 +60,18 @@ python -m aura doctor
 
 After installing the package, use the aura command instead of python -m aura if preferred.
 
+## Aura-native skill packs
+
+Aura includes 20 specialist skill packs authored as executable Aura source files under `aura/skillpacks/`. Discover and inspect them with:
+
+```bash
+aura skill list
+aura skill show aura-language
+aura skill show ai-agents --json
+```
+
+Each skill returns structured workflow and guardrail data from Aura code. These are portable guidance packs, not external tool permissions or live integrations.
+
 ## 6. Ask the AI to write Aura code
 
 ```text
