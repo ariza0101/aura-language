@@ -76,6 +76,7 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 
 - [AI-first language and agent ecosystem](docs/ai-first-ecosystem.md)
 - [AI agent installation and specialist skills](docs/ai-agent-setup.md)
+- [Complete Aura-native AI skill library](docs/ai-skill-library.md)
 - [Roblox Luau starter project](examples/roblox/README.md)
 - [Aura agent training and evaluation pack](training/README.md)
 - [Web application platform](docs/web-platform.md)
@@ -139,7 +140,7 @@ python -m aura skill show aura-language
 python -m aura skill show ai-agents --json
 ```
 
-These 20 Aura-authored skill packs provide structured workflows and guardrails for people and coding agents. They are guidance data, not live external integrations or permission grants.
+These 45 Aura-authored skill packs provide structured workflows and guardrails for people and coding agents. They are guidance data, not live external integrations or permission grants.
 
 ## Learn Aura
 
