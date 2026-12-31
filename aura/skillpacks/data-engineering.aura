@@ -1,0 +1,11 @@
+# Aura-native skill pack: Data engineering
+fn skill() {
+    return {
+        id: "data-engineering",
+        title: "Data engineering",
+        summary: "Build dependable data pipelines and analytical datasets",
+        workflow: ["Identify source systems, ownership, schema, freshness, and quality needs", "Define ingestion, transformation, and output contracts", "Make jobs idempotent and safe to retry", "Validate schemas, nulls, duplicates, and unexpected distributions", "Add lineage, observability, and failure recovery", "Test with synthetic or appropriately anonymized data", "Document scheduling, retention, and replay procedures"],
+        guardrails: ["Do not expose personal or confidential data", "Do not silently discard malformed records", "Avoid unbounded processing and uncontrolled costs", "Verify data permissions before connecting sources"]
+    }
+}
+skill()
