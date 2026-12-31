@@ -88,6 +88,26 @@ for number in range(1, 5) {
 - Using `break` or `continue` outside a loop is an error.
 - The existing one-million-iteration guard applies to both loop forms; it is an accidental-infinite-loop guard, not a sandbox.
 
+## Functional collection operations
+
+Aura provides higher-order operations for arrays. Each callback is an Aura function (or a supported host built-in) and executes in its captured lexical environment.
+
+```aura
+fn double(value) { return value * 2 }
+fn is_even(value) { return value % 2 == 0 }
+fn add(total, value) { return total + value }
+
+let numbers = [1, 2, 3, 4]
+print(map(numbers, double))       # [2, 4, 6, 8]
+print(filter(numbers, is_even))   # [2, 4]
+print(reduce(numbers, 0, add))    # 10
+```
+
+- `map(array, callback)` returns a new array containing each callback result.
+- `filter(array, callback)` returns a new array containing items whose callback result is truthy.
+- `reduce(array, initial, callback)` folds left, calling the callback with the accumulated value and the next item.
+- These operations do not mutate the input array. Empty arrays produce an empty result for `map` and `filter`, and return the initial value for `reduce`.
+
 ## Functions
 
 ```aura

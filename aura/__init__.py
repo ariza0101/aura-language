@@ -500,6 +500,9 @@ class Interpreter:
             "sum": self._sum,
             "all": self._all,
             "any": self._any,
+            "map": self._map,
+            "filter": self._filter,
+            "reduce": self._reduce,
             "upper": lambda value: self._string_operation("upper", value, str.upper),
             "lower": lambda value: self._string_operation("lower", value, str.lower),
             "trim": lambda value: self._string_operation("trim", value, str.strip),
@@ -651,6 +654,53 @@ class Interpreter:
         if not isinstance(values, list):
             raise AuraError("any() expects an array")
         return any(Interpreter.truthy(value) for value in values)
+
+    def _invoke_callback(self, callback: Any, args: list[Any]) -> Any:
+        """Invoke an Aura or host callback from a collection operation."""
+        if isinstance(callback, Function):
+            if len(args) != len(callback.params):
+                raise AuraError(
+                    f"{callback.name}() expects {len(callback.params)} argument(s), got {len(args)}"
+                )
+            local = Environment(callback.closure)
+            for name, value in zip(callback.params, args):
+                local.define(name, value)
+            try:
+                self.execute(callback.body, local)
+            except ReturnSignal as signal:
+                return signal.value
+            except LoopSignal as signal:
+                raise AuraError(
+                    f"{signal.kind} can only be used inside a loop in the same function"
+                ) from signal
+            return None
+        if callable(callback):
+            try:
+                return callback(*args)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise AuraError(f"Collection callback failed: {exc}") from exc
+        raise AuraError("Collection operation expects a function callback")
+
+    def _map(self, values: Any, callback: Any) -> list[Any]:
+        if not isinstance(values, list):
+            raise AuraError("map() expects an array as its first argument")
+        return [self._invoke_callback(callback, [value]) for value in values]
+
+    def _filter(self, values: Any, callback: Any) -> list[Any]:
+        if not isinstance(values, list):
+            raise AuraError("filter() expects an array as its first argument")
+        return [
+            value for value in values
+            if self.truthy(self._invoke_callback(callback, [value]))
+        ]
+
+    def _reduce(self, values: Any, initial: Any, callback: Any) -> Any:
+        if not isinstance(values, list):
+            raise AuraError("reduce() expects an array as its first argument")
+        result = initial
+        for value in values:
+            result = self._invoke_callback(callback, [result, value])
+        return result
 
     def run(self, source: str, source_path: str | Path | None = None) -> Any:
         previous_path = self.current_path

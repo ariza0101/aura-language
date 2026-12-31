@@ -642,6 +642,49 @@ def test_delete_builtin_validates_map_and_key(source, message):
         run(source)
 
 
+def test_map_filter_and_reduce_work_with_aura_callbacks():
+    output = []
+    run("""
+fn double(value) { return value * 2 }
+fn is_even(value) { return value % 2 == 0 }
+fn add(total, value) { return total + value }
+let numbers = [1, 2, 3, 4]
+print(map(numbers, double))
+print(filter(numbers, is_even))
+print(reduce(numbers, 0, add))
+""", output.append)
+    assert output == ["[2, 4, 6, 8]", "[2, 4]", "10"]
+
+
+def test_functional_collection_builtins_handle_empty_arrays():
+    output = []
+    run("""
+fn double(value) { return value * 2 }
+fn keep(value) { return true }
+fn add(total, value) { return total + value }
+print(map([], double))
+print(filter([], keep))
+print(reduce([], 17, add))
+""", output.append)
+    assert output == ["[]", "[]", "17"]
+
+
+@pytest.mark.parametrize("source, message", [
+    ("map(1, 2)", "map() expects an array"),
+    ("filter({}, 2)", "filter() expects an array"),
+    ("reduce(1, 0, 2)", "reduce() expects an array"),
+    ("map([1], 2)", "expects a function callback"),
+])
+def test_functional_collection_builtins_validate_inputs(source, message):
+    with pytest.raises(AuraError, match=re.escape(message)):
+        run(source)
+
+
+def test_functional_collection_callback_errors_are_aura_errors():
+    with pytest.raises(AuraError, match="expects 2 argument"):
+        run("fn pair(a, b) { return a + b }\nmap([1], pair)")
+
+
 def test_try_catch_preserves_explicit_thrown_value():
     output = []
     run('try { throw "something went wrong" } catch problem { print(problem) }', output.append)
