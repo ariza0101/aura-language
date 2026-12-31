@@ -6,7 +6,7 @@ description: Write, explain, test, and maintain programs in the Aura programming
 # Aura language skill
 
 ## Learn the actual language before coding
-Read the repository's docs/language.md and aura.json. Check examples/collections.aura,
+Read the repository's docs/language.md, docs/language-specification.md, aura.json, and tests/test_language.py. The formal specification documents the exact 0.1 semantics. Check examples/collections.aura,
 examples/game_inventory.aura, and examples/media_timeline.aura. The checked-in
 interpreter and tests are authoritative; roadmap documents are not implementation.
 
@@ -37,7 +37,7 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini project. Do not skip running the examples.
 
 ## Apps and integrations
-Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 200+ entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
+Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 328-entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
 
 ## Small valid example
 ```aura
@@ -76,6 +76,9 @@ language server, game engine, Blender integration, video editor, and AI model
 training are not implemented by this runtime. Game-inventory and media-timeline
 examples demonstrate ordinary data logic only. Do not claim they create or edit
 games, videos, Blender scenes, or trained models.
+
+## Licensing and project policies
+The repository currently uses the MIT License. Read LICENSE, docs/legal-and-release-policy.md, SECURITY.md, THIRD_PARTY_NOTICES.md, and TRADEMARKS.md before making release, dependency, asset, or security claims. The MIT licence does not grant rights to third-party products/assets or guarantee immunity from legal claims. The Aura name has not been trademark-cleared.
 
 ## Safety and execution
 The interpreter is not a security sandbox. Do not run untrusted programs as if
