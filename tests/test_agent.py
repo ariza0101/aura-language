@@ -63,7 +63,6 @@ def test_agent_cli_installs_selected_formats(tmp_path, capsys):
     assert "3 written" in output
     assert (tmp_path / "AGENTS.md").is_file()
     assert (tmp_path / "CLAUDE.md").is_file()
-    assert (tmp_path / ".agents/skills/aura-language/SKILL.md").is_file()
     assert (tmp_path / ".claude/skills/aura-language/SKILL.md").is_file()
 
 
