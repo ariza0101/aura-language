@@ -751,6 +751,12 @@ class Interpreter:
                 raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
             except AuraThrown as signal:
                 raise AuraError(f"Uncaught throw: {self._stringify(signal.value)}") from signal
+        except AuraError as error:
+            # Preserve in-memory diagnostics as source=None for API compatibility,
+            # but attach the canonical file path whenever execution came from disk.
+            if source_path is not None and error.source is None:
+                error.source = str(Path(source_path).expanduser().resolve())
+            raise
         finally:
             self.current_path = previous_path
 
