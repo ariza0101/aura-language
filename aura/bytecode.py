@@ -107,6 +107,8 @@ class Compiler:
                 self.statement(child)
             self.emit("EXIT_SCOPE")
             loop["continue"] = len(self.code)
+            for jump in loop.get("continues", []):
+                self.patch(jump, loop["continue"])
             self.emit("JUMP", start)
             end = len(self.code)
             self.patch(next_item, end)
@@ -146,7 +148,10 @@ class Compiler:
             self.emit("BUILD_LIST", len(node[1]))
         elif kind == "map":
             for key, value in node[1]:
-                self.expression(key)
+                if key[0] == "name":
+                    self.emit("CONST", _IdentifierKey(key[1]))
+                else:
+                    self.expression(key)
                 self.expression(value)
             self.emit("BUILD_MAP", len(node[1]))
         elif kind == "index":
