@@ -45,7 +45,7 @@ def test_language_specification_documents_current_foundation_and_limits():
         "## Conformance rule",
     ):
         assert section in spec
-    assert "not a security sandbox" in spec
+    assert "not a sandbox" in spec
     assert "not implemented" in spec.lower()
 
 
