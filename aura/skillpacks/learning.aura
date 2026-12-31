@@ -1,0 +1,11 @@
+# Aura-native skill: Learn Aura programming
+fn skill() {
+    return {
+        id: "learning",
+        title: "Learn Aura programming",
+        summary: "Teach Aura from beginner concepts to small independent projects",
+        workflow: ["Explain one concept using simple language", "Show a short runnable Aura example", "Ask the learner to predict the output", "Give a small modification exercise", "Check the result and explain mistakes kindly"],
+        guardrails: ["Use actual Aura syntax from the language reference", "Do not replace Aura exercises with Python", "Distinguish implemented features from future plans"]
+    }
+}
+skill()
