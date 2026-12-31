@@ -404,3 +404,52 @@ print(clips[0]["name"])
 print(clips[1]["meta"]["fps"])
 ''', output.append)
     assert output == ["intro", "60"]
+
+
+def test_array_slicing_with_start_end_and_step():
+    output = []
+    run("""
+let items = [0, 1, 2, 3, 4, 5]
+print(items[1:4])
+print(items[:3])
+print(items[3:])
+print(items[::2])
+print(items[1:5:2])
+""", output.append)
+    assert output == ["[1, 2, 3]", "[0, 1, 2]", "[3, 4, 5]", "[0, 2, 4]", "[1, 3]"]
+
+
+def test_array_slicing_supports_negative_bounds_and_reverse():
+    output = []
+    run("""
+let items = [0, 1, 2, 3, 4]
+print(items[-3:-1])
+print(items[::-1])
+""", output.append)
+    assert output == ["[2, 3]", "[4, 3, 2, 1, 0]"]
+
+
+def test_string_slicing():
+    output = []
+    run('print("AuraLanguage"[4:])\nprint("abcdef"[::2])', output.append)
+    assert output == ["Language", "ace"]
+
+
+def test_slice_bounds_must_be_integers():
+    with pytest.raises(AuraError, match="Slice indexes must be integers"):
+        run('let items = [1, 2, 3]\nprint(items["1":])')
+
+
+def test_slice_step_cannot_be_zero():
+    with pytest.raises(AuraError, match="Invalid slice"):
+        run("let items = [1, 2, 3]\nprint(items[::0])")
+
+
+def test_only_arrays_and_strings_can_be_sliced():
+    with pytest.raises(AuraError, match="Slicing expects an array or string"):
+        run('let data = {"x": 1}\nprint(data[0:1])')
+
+
+def test_empty_index_is_rejected():
+    with pytest.raises(AuraError, match="Empty index"):
+        run("let items = [1, 2]\nprint(items[])")
