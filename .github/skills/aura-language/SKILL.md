@@ -1,0 +1,85 @@
+---
+name: aura-language
+description: Write, explain, test, and maintain programs in the Aura programming language. Use when a task mentions Aura, .aura files, or this Aura repository.
+---
+
+# Aura language skill
+
+## Learn the actual language before coding
+Read the repository's docs/language.md, docs/language-specification.md, aura.json, and tests/test_language.py. The formal specification documents the exact 0.1 semantics. Check examples/collections.aura,
+examples/game_inventory.aura, and examples/media_timeline.aura. The checked-in
+interpreter and tests are authoritative; roadmap documents are not implementation.
+
+## Runtime
+Aura currently runs on a Python 3.10+ tree-walking interpreter.
+
+- Run a file: python -m aura path/to/file.aura
+- Browse integrations: python -m aura apps list
+- Inspect an integration: python -m aura apps show blender
+- Learn Aura: read docs/learn-aura.md and run examples/academy/01-hello.aura through 07-mini-project.aura
+- Check runtime: python -m aura doctor
+- Interactive shell: python -m aura
+- Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
+- Run repository tests: python -m pytest -q
+
+## Implemented language basics
+- Values: integers, floats, strings, booleans, nil, arrays, and maps.
+- Variables: let name = expression; reassign existing names with name = expression.
+- Operators: + - * / %, comparisons, and/or/not/!.
+- Control flow: if/else, while, for name in iterable, break, continue.
+- Functions: fn name(parameters) { ... }, return, recursion, and closures.
+- Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
+- Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment.
+- Built-ins: print, input, len, type, str, int, float, range, abs, min, max,
+  sqrt, append, pop, keys, values, and has.
+
+## Learn Aura step by step
+Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini project. Do not skip running the examples.
+
+## Apps and integrations
+Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 328-entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
+
+## Small valid example
+```aura
+let inventory = ["key", "potion"]
+append(inventory, "torch")
+let player = {"name": "Ari", "score": 12}
+player["score"] = player["score"] + 1
+
+for item in inventory {
+    print(item)
+}
+print(player["name"], player["score"])
+```
+
+## Syntax rules
+- Comments begin with #.
+- Statements are separated by a newline or semicolon.
+- Blocks use braces.
+- Arrays use square brackets; maps use key: value pairs inside braces.
+- Functions use fn, not Python's def.
+- Variables are introduced with let; assignment updates an existing variable.
+- Use only syntax that the current language reference and tests demonstrate.
+
+## Engineering requirements
+1. Inspect implementation and tests before editing.
+2. Make one coherent, complete change at a time.
+3. Add tests for normal behavior, invalid input, edge cases, and regressions.
+4. Add a runnable .aura example and update docs for user-facing syntax.
+5. Run compileall, pip check, the full pytest suite, CLI help, doctor, and relevant examples.
+6. Fix failures; never skip tests or claim unrun tests passed.
+7. Clearly distinguish implemented behavior from roadmap goals.
+
+## Not implemented
+Classes, module imports, static type checking, a bytecode VM, native compiler,
+language server, game engine, Blender integration, video editor, and AI model
+training are not implemented by this runtime. Game-inventory and media-timeline
+examples demonstrate ordinary data logic only. Do not claim they create or edit
+games, videos, Blender scenes, or trained models.
+
+## Licensing and project policies
+The repository currently uses the MIT License. Read LICENSE, docs/legal-and-release-policy.md, SECURITY.md, THIRD_PARTY_NOTICES.md, and TRADEMARKS.md before making release, dependency, asset, or security claims. The MIT licence does not grant rights to third-party products/assets or guarantee immunity from legal claims. The Aura name has not been trademark-cleared.
+
+## Safety and execution
+The interpreter is not a security sandbox. Do not run untrusted programs as if
+they were isolated. Do not invent APIs for unavailable integrations.
