@@ -39,4 +39,4 @@ jobs:
       - name: Verify installation directly from GitHub
         run: |
           python -m pip install --target /tmp/aura-git-install "git+https://github.com/ariza0101/aura-language.git"
-          PYTHONPATH=/tmp/aura-git-install python -c "from aura import run; run('print(\\"Aura Git install OK\\")')"
+          PYTHONPATH=/tmp/aura-git-install python -c 'from aura import run; assert run("40 + 2") == 42'
