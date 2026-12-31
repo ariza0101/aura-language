@@ -108,7 +108,7 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 
 ## Specialist skills
 
-Use the narrowest matching skill: `aura-language`, `aura-roblox`, `game-development`, `blender-3d`, `media-production`, `visual-design`, `study-learning`, `software-quality`, `web-app-development`, or `ai-tooling`. Skills are instructions, not installed applications, connectors, permissions, or a security boundary.
+First run `python -m aura skill list` (or `aura skill list`) and inspect the closest Aura-native skill with `aura skill show SKILL_ID --json`. The 45 reusable Aura-authored packs live in `aura/skillpacks/` and are documented in `docs/ai-skill-library.md`. Then use the narrowest matching provider skill: `aura-language`, `aura-roblox`, `game-development`, `blender-3d`, `media-production`, `visual-design`, `study-learning`, `software-quality`, `web-app-development`, or `ai-tooling`. Skills are instructions, not installed applications, connectors, permissions, or a security boundary.
 
 ## Secret and privacy protection
 
