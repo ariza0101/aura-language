@@ -76,13 +76,13 @@ Install Aura from GitHub:
 python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 ```
 
-Install project instructions for supported AI coding tools:
+Install project instructions and reusable Aura language skills for supported AI coding tools:
 
 ```bash
 aura agent install /path/to/your/project
 ```
 
-This creates shared AGENTS.md and tool-specific instruction files while preserving existing files. It does not install AI apps or force providers to load instructions. See [the agent installer guide](docs/agent-installer.md).
+This creates shared AGENTS.md, tool-specific instruction files, and reusable SKILL.md guides while preserving existing files. It does not install AI apps or force providers to load instructions. See [the agent installer guide](docs/agent-installer.md).
 
 ## VS Code
 
