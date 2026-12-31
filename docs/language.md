@@ -1,0 +1,66 @@
+# Aura language reference (0.1 foundation)
+
+## Comments and statements
+
+A comment begins with `#` and continues to the end of the line. Statements are separated by newlines or semicolons. Blocks use braces.
+
+## Values
+
+The current interpreter supports integer and floating-point numbers, strings, booleans (`true`, `false`), and `nil`.
+
+## Variables
+
+```aura
+let score = 10
+score = score + 5
+print(score)
+```
+
+`let` creates a variable. Assignment changes an existing variable; assigning an unknown name is an error.
+
+## Expressions
+
+Arithmetic operators: `+`, `-`, `*`, `/`, `%`. Comparisons: `==`, `!=`, `<`, `<=`, `>`, `>=`. Boolean operators: `and`, `or`, and `!`.
+
+Operator precedence, from low to high: `or`, `and`, equality, comparison, addition/subtraction, multiplication/division/remainder, unary operators, and function calls.
+
+## Conditions and loops
+
+```aura
+if score >= 10 {
+    print("pass")
+} else {
+    print("try again")
+}
+
+let i = 0
+while i < 3 {
+    print(i)
+    i = i + 1
+}
+```
+
+## Functions
+
+```aura
+fn add(a, b) {
+    return a + b
+}
+print(add(2, 3))
+```
+
+Functions capture the environment in which they are declared. Parameters are local to each call. A function without `return` produces `nil`.
+
+## Built-ins
+
+- `print(...values)` — print values separated by spaces
+- `input(prompt)` — read a line
+- `len(value)` — length of a string or list
+- `type(value)` — a simple type name
+- `str(value)`, `int(value)`, `float(value)` — conversions
+- `range(stop)` or `range(start, stop[, step])` — create a list of integers
+- `abs(value)`, `min(...)`, `max(...)`, `sqrt(value)`
+
+## Limits
+
+This release is a tree-walking interpreter. It has no module system, classes, collections syntax, native compiler, static type checker, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
