@@ -1,0 +1,11 @@
+# Lesson 3: decisions
+let score = 72
+if score >= 80 {
+    print("Great work")
+} else {
+    if score >= 50 {
+        print("You passed")
+    } else {
+        print("Keep practising")
+    }
+}
