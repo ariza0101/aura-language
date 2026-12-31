@@ -106,7 +106,9 @@ Functions capture the environment in which they are declared. Parameters are loc
 - `str(value)`, `int(value)`, `float(value)` — conversions
 - `range(stop)` or `range(start, stop[, step])` — create a list of integers
 - `abs(value)`, `min(...)`, `max(...)`, `sqrt(value)`
+- `append(array, value)`, `pop(array)` — add or remove an array item
+- `keys(map)`, `values(map)`, `has(collection, key_or_value)` — inspect maps or check membership
 
 ## Limits
 
-This release is a tree-walking interpreter. It has no module system, classes, indexed assignment, native compiler, static type checker, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
+This release is a tree-walking interpreter. It has no module system, classes, bytecode VM, native compiler, static type checker, language server, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
