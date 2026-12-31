@@ -22,18 +22,20 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Interactive shell: python -m aura
 - Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 - Run repository tests: python -m pytest -q
+- Parse without executing: python -m aura check path/to/file.aura
+- Run Aura tests: python -m aura test
 
 ## Implemented language basics
 - Values: integers, floats, strings, booleans, nil, arrays, and maps.
 - Variables: let name = expression; reassign existing names with name = expression.
 - Operators: + - * / %, comparisons, and/or/not/!.
-- Control flow: if/else, while, for name in iterable, break, continue.
+- Control flow: if/else, while, for name in iterable, break, continue, try/catch, and throw.
 - Functions: fn name(parameters) { ... }, return, recursion, and closures.
 - Modules: `import "relative.aura" as alias`; module namespaces support member access such as `alias.value`.
 - Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
 - Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment, and `delete(map, key)` for removal.
 - Built-ins: print, input, len, type, str, int, float, range, abs, min, max,
-  sqrt, append, pop, keys, values, has, and delete.
+  assert, floor, ceil, round, sum, all, any, sqrt, append, pop, keys, values, has, and delete.
 
 ## Module system
 Imports must use quoted `.aura` paths relative to the importing file. Each module has an isolated environment; its top-level user names are exposed through the alias. Module functions retain their module scope. Imports are cached per interpreter and circular imports are rejected. Absolute paths are rejected, but relative parent-directory segments are allowed. Imports execute source code and are not a sandbox. Use the CLI or `Interpreter.run_file`; in-memory `run(source)` has no import location.
