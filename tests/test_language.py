@@ -374,3 +374,18 @@ def test_cli_doctor_checks_runtime_and_collections(capsys):
 def test_cli_version(capsys):
     assert main(["--version"]) == 0
     assert "Aura 0.1.0" in capsys.readouterr().out
+
+
+def test_game_inventory_example_runs(capsys):
+    assert main(["examples/game_inventory.aura"]) == 0
+    output = capsys.readouterr().out
+    assert "Added item count: 3" in output
+    assert "potion type: consumable" in output
+    assert "torch type: unregistered" in output
+
+
+def test_media_timeline_example_runs(capsys):
+    assert main(["examples/media_timeline.aura"]) == 0
+    output = capsys.readouterr().out
+    assert "Project: Aura Demo Reel" in output
+    assert "Timeline seconds: 19" in output
