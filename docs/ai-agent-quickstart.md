@@ -14,12 +14,13 @@ Ask the agent:
 
 > Read AGENTS.md, aura.json, README.md, and docs/language.md. Explain which Aura features are implemented and which are planned. Do not guess. Use the interpreter and tests as the source of truth.
 
-## 2. Install Aura
+## 2. Install Aura and agent instructions
 
 Requires Python 3.10 or newer:
 
 ```bash
 python -m pip install "git+https://github.com/ariza0101/aura-language.git"
+aura agent install /path/to/your/project
 ```
 
 ## 3. Install AI instructions into a project
