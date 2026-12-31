@@ -797,3 +797,57 @@ def test_finally_runs_before_uncaught_runtime_error_propagates():
 def test_try_requires_catch_or_finally():
     with pytest.raises(AuraError, match="Expected 'catch' or 'finally'"):
         run("try { print(1) }")
+
+
+def test_elif_selects_first_matching_branch():
+    output = []
+    run('''
+let score = 72
+if score < 40 {
+    print("low")
+} elif score < 60 {
+    print("medium")
+} elif score < 80 {
+    print("high")
+} else {
+    print("top")
+}
+''', output.append)
+    assert output == ["high"]
+
+
+def test_else_if_is_supported_as_an_elif_alias():
+    output = []
+    run('''
+let value = 2
+if value == 1 {
+    print("one")
+} else if value == 2 {
+    print("two")
+} else {
+    print("other")
+}
+''', output.append)
+    assert output == ["two"]
+
+
+def test_elif_chain_can_continue_on_new_lines():
+    output = []
+    run('''
+if false {
+    print("first")
+}
+elif false {
+    print("second")
+}
+elif true {
+    print("third")
+}
+''', output.append)
+    assert output == ["third"]
+
+
+def test_if_without_matching_branch_or_else_runs_nothing():
+    output = []
+    run('if false { print("not run") } elif false { print("also not run") }', output.append)
+    assert output == []
