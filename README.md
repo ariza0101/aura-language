@@ -50,6 +50,7 @@ python -m aura
 - [Games, video editing, clipping, and streaming](docs/games-video-editing-clipping-streaming.md)
 - [Creator studio and media operations](docs/creator-studio-and-media-operations.md)
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
+- [Media, games, film, AI training, and QA](docs/media-game-film-ai-training-and-qa.md)
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
