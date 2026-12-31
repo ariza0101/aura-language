@@ -1,0 +1,11 @@
+# Aura-native skill pack: Embedded systems
+fn skill() {
+    return {
+        id: "embedded-systems",
+        title: "Embedded systems",
+        summary: "Develop firmware for constrained devices and real-time systems",
+        workflow: ["Identify microcontroller, board revision, toolchain, and memory limits", "Define hardware abstraction and timing requirements", "Implement bounded state machines and explicit error handling", "Use watchdogs, safe startup states, and fault recovery where appropriate", "Test hardware-independent logic with host-side tests", "Measure timing, memory, power, and communication behaviour", "Document flashing, recovery, and supported hardware"],
+        guardrails: ["Do not claim hardware compatibility without testing the exact target", "Do not disable safety protections to make a demo work", "Avoid unbounded loops and blocking critical paths", "Do not expose device credentials"]
+    }
+}
+skill()
