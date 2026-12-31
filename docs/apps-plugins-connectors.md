@@ -9,17 +9,23 @@ python -m aura apps list
 python -m aura apps list --category ai-coding-agents
 python -m aura apps list --status instruction-support
 python -m aura apps show blender
+python -m aura apps show godot
+python -m aura apps show unity
+python -m aura apps show unreal-engine
 python -m aura apps show vscode
-python -m aura apps list --search blender
-python -m aura apps list --category video-and-audio
+python -m aura apps list --search "game engine"
+python -m aura apps list --search "render"
+python -m aura apps list --search "AI training"
 python -m aura apps categories
-python -m aura apps list --search blender --json
-python -m aura apps show blender --json
 ```
 
 After installing Aura, use `aura apps ...`.
 
-The registry lives in `aura/integrations.json` and is included in the installed Python package. It records each entry's type, category, status, capabilities, limitations, and documentation pointer. The catalogue currently contains 209 entries spanning developer tools, AI coding agents, games, 3D and animation, video and audio, design, and cloud/data services. Use `--search`, `--category`, `--kind`, and `--status` to filter it.
+The registry lives in `aura/integrations.json` and is included in the installed Python package. It currently contains **328 entries across 12 categories**, including game engines and game creation, 3D/animation/rendering, developer environments and DevOps, AI/model development, testing/security, media production, design, cloud/data, and mobile development.
+
+The expanded directory includes additional engines and frameworks such as Stride, Open 3D Engine, Bevy, Fyrox, Defold, Cocos Creator, GameMaker, CRYENGINE, Flax, MonoGame, libGDX, Phaser, Babylon.js, Three.js, raylib, LÖVE, and Pygame. It also tracks Blender-adjacent and 3D pipeline tools, CAD, rendering, motion capture, IDEs, build systems, containers, cloud platforms, databases, API tools, local model runtimes, ML frameworks, fine-tuning tools, agent frameworks, browser testing, security scanners, video editors, compositing, streaming, and media processing.
+
+Use `--search`, `--category`, `--kind`, and `--status` to filter it.
 
 ## Status meanings
 
@@ -30,20 +36,22 @@ The registry lives in `aura/integrations.json` and is included in the installed 
 - **external-tool-only** — the application can be used independently, but Aura has no bridge.
 - **planned-adapter** — an integration is a design target, not working code.
 
-A catalog entry is not an installer, plugin, connector, SDK, or proof of compatibility.
+A catalog entry is not an installer, plugin, connector, SDK, or proof of compatibility. Most of the newly added entries are intentionally marked `planned-adapter` or `external-tool-only`; they do not imply working Aura integrations.
 
 ## App directory highlights
 
 | App / service | Current Aura status | What that means |
 |---|---|---|
-| VS Code | workspace-extension | .aura file registration, TextMate syntax highlighting, comments, brackets, and indentation via editors/vscode-aura |
+| VS Code | workspace-extension | .aura registration, TextMate highlighting, comments, brackets, and indentation |
 | GitHub | external-connector | Use a connected GitHub tool separately |
 | Claude Code | instruction-support | CLAUDE.md and Aura skill generation |
 | Codex / AGENTS agents | instruction-support | AGENTS.md and reusable skill |
 | Copilot / Cursor / Gemini | instruction-support | Tool-specific project instructions |
-| Blender | external-tool-only | Use Blender separately; no Aura bridge yet |
-| Godot / Unity / Unreal | planned-adapter | No game-engine adapter yet |
+| Blender | external-tool-only | Use Blender separately; no Aura bpy bridge yet |
+| Godot / Unity / Unreal | planned-adapter | No engine adapters yet |
+| Bevy / Stride / O3DE / GameMaker | planned-adapter | Catalogued targets; no native adapters yet |
 | DaVinci Resolve / OBS | planned-adapter | No video or streaming connector yet |
+| Ollama / PyTorch / Hugging Face | external-tool-only | External AI/model tools; no Aura runtime integration yet |
 | Figma | external-connector | Requires a separately connected provider integration |
 
 The VS Code extension currently does not include a language server, semantic diagnostics, autocomplete, formatter, debugger, or refactoring. See [its setup guide](../editors/vscode-aura/README.md). Run `aura apps list` for the complete directory and `aura apps show ID` for details.
@@ -59,7 +67,17 @@ python -m aura connector init ./my-connector --id org.example.connector --name '
 python -m aura connector validate ./my-connector/aura-connector.json
 ```
 
-See the [plugin and connector development specification](plugin-and-connector-development.md) and example manifests in `examples/plugins/` and `examples/connectors/`. The validator checks metadata, permissions, relative entry-point paths, host declarations, embedded credentials, and confirmation requirements for write operations. JSON Schemas are published under `schemas/`. The app CLI supports JSON output for agents. Neither validates actual runtime behavior: no code is loaded, dependencies installed, or services contacted.
+See the [plugin and connector development specification](plugin-and-connector-development.md) and example manifests in `examples/plugins/` and `examples/connectors/`. The validator checks metadata, permissions, relative entry-point paths, host declarations, embedded credentials, and confirmation requirements for write operations. JSON Schemas are published under `schemas/`. Neither validates actual runtime behavior: no code is loaded, dependencies installed, or services contacted.
+
+## Agent training and evaluation pack
+
+Aura now includes a versioned task corpus at [training/agent_tasks.jsonl](../training/agent_tasks.jsonl), with prompts for language fundamentals, game logic, media workflows, integrations, AI-agent evaluation, debugging, refactoring, and testing. Run:
+
+```bash
+python scripts/run_agent_benchmark.py
+```
+
+The runner validates the task data and smoke-runs each unique reference example. This is a reproducible teaching/evaluation foundation, **not model-weight training and not a score of an AI model's ability**. See [the training pack guide](../training/README.md).
 
 ## Plugin architecture: proposed design
 
@@ -126,4 +144,4 @@ Each adapter must have a real app version, a minimal end-to-end example, failure
 
 ## Current limitations
 
-The app catalogue, search/filter CLI, manifest scaffolding, and metadata validator are implemented. Aura does not yet have a plugin marketplace, plugin loader, connector runtime, MCP client, app installer, universal AI API, or native Blender/game/video integration. AI providers decide whether and how they load project instructions and external connectors.
+The app catalogue, search/filter CLI, manifest scaffolding, metadata validator, and benchmark corpus are implemented. Aura does not yet have a plugin marketplace, plugin loader, connector runtime, MCP client, app installer, universal AI API, or native Blender/game/video integration. AI providers decide whether and how they load project instructions and external connectors.
