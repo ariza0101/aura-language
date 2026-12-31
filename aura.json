@@ -45,7 +45,10 @@
     "reusable_agent_skills",
     "vscode_aura_file_registration",
     "vscode_textmate_syntax_highlighting",
-    "vscode_language_configuration"
+    "vscode_language_configuration",
+    "apps_and_integrations_directory_cli",
+    "machine_readable_integrations_registry",
+    "beginner_aura_academy_lessons"
   ],
   "not_implemented_yet": [
     "classes",
@@ -80,7 +83,14 @@
     "examples/hello.aura",
     "examples/collections.aura",
     "examples/game_inventory.aura",
-    "examples/media_timeline.aura"
+    "examples/media_timeline.aura",
+    "examples/academy/01-hello.aura",
+    "examples/academy/02-values.aura",
+    "examples/academy/03-decisions.aura",
+    "examples/academy/04-loops.aura",
+    "examples/academy/05-functions.aura",
+    "examples/academy/06-collections.aura",
+    "examples/academy/07-mini-project.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -92,11 +102,14 @@
     "python -m aura examples/collections.aura",
     "python -m aura agent list",
     "python -m aura agent install /tmp/aura-agent-smoke --tools all",
+    "python -m aura apps list",
+    "python -m aura apps show blender",
     "python -m aura doctor",
     "python -m aura --version",
     "python -m aura examples/game_inventory.aura",
     "python -m aura examples/media_timeline.aura",
     "aura agent list"
   ],
-  "vscode_extension": "editors/vscode-aura"
+  "vscode_extension": "editors/vscode-aura",
+  "integrations_registry": "aura/integrations.json"
 }
