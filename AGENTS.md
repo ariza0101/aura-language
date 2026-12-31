@@ -1,6 +1,6 @@
 # Instructions for AI coding agents working in Aura
 
-Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/language-specification.md`, `docs/learn-aura.md`, `docs/ai-agent-setup.md`, and `docs/apps-plugins-connectors.md` when relevant. Load the matching specialist skill from `.agents/skills/`, `.claude/skills/`, or `.github/skills/` before domain work. For licensing, contributions, security, or releases, read `docs/legal-and-release-policy.md`, `LICENSE`, and the relevant root policy files.
+Read this file first, then `README.md`, `aura.json`, `docs/language.md` and `docs/language-specification.md`, `docs/language-specification.md`, `docs/learn-aura.md`, `docs/ai-agent-setup.md`, and `docs/apps-plugins-connectors.md` when relevant. Load the matching specialist skill from `.agents/skills/`, `.claude/skills/`, or `.github/skills/` before domain work. For licensing, contributions, security, or releases, read `docs/legal-and-release-policy.md`, `LICENSE`, and the relevant root policy files.
 
 ## Non-negotiable workflow
 
@@ -54,6 +54,7 @@ python -m aura --version
 aura agent list
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
+python -m aura examples/modules/main.aura
 python -m aura examples/game_inventory.aura
 python -m aura examples/media_timeline.aura
 for lesson in examples/academy/*.aura; do python -m aura "$lesson"; done
