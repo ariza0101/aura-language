@@ -134,6 +134,8 @@ ALIASES = {"codex": "agents", "chatgpt": "agents", "github-copilot": "copilot"}
 
 
 def _content(tool: str) -> str:
+    if tool in ("agents-skill", "claude-skill"):
+        return SKILL_GUIDE
     if tool == "agents":
         return AGENT_GUIDE
     if tool == "aider":
