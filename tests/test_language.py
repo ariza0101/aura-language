@@ -496,3 +496,21 @@ print(data["name"])
 print(data["runtime"])
 """, output.append)
     assert output == ["Aura", "value"]
+
+
+@pytest.mark.parametrize("source, expected", [
+    ("print(1e3)", "1000.0"),
+    ("print(1.25e2)", "125.0"),
+    ("print(2E-2)", "0.02"),
+    ("print(3e+1)", "30.0"),
+])
+def test_scientific_notation_numeric_literals(source, expected):
+    output = []
+    run(source, output.append)
+    assert output == [expected]
+
+
+@pytest.mark.parametrize("source", ["1e", "1e+", "2.5E-"])
+def test_scientific_notation_requires_exponent_digits(source):
+    with pytest.raises(AuraError, match="Expected digits in numeric exponent"):
+        Lexer(source).scan()

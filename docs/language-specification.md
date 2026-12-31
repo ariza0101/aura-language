@@ -14,7 +14,7 @@ This document records the behaviour implemented by the current interpreter. It i
 
 - Identifiers begin with a Unicode alphabetic character or underscore; later characters may be alphanumeric or underscore.
 - Keywords: `let fn return if else while for in break continue true false nil and or not import as`.
-- Integers and decimal floating-point literals are supported. Exponent notation is not implemented.
+- Integers, decimal floating-point literals, and scientific notation (for example, `1.25e3`, `2E-2`) are supported. Exponents require at least one digit after the optional sign.
 - Single- and double-quoted strings are supported.
 - String escapes: `\\n`, `\\r`, `\\t`, `\\\\`, `\\"`, and `\\'`. Unknown escapes currently insert the escaped character without the backslash.
 - `#` begins a comment through the end of the line.
