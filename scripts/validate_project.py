@@ -37,12 +37,7 @@ def validate() -> list[str]:
         if not (ROOT / target).is_file():
             errors.append(f"Missing Aura example: {target}")
 
-    instruction_files = (
-        "AGENTS.md", "CLAUDE.md", "GEMINI.md",
-        ".github/copilot-instructions.md", ".cursor/rules/aura.mdc",
-        ".aider.conf.yml", ".roo/rules/aura.md", ".clinerules/01-aura.md",
-        ".windsurf/rules/aura.md", ".continue/rules/aura.md", "llms.txt",
-    )
+    instruction_files = manifest.get("agent_instruction_files", [])
     for target in instruction_files:
         if not (ROOT / target).is_file():
             errors.append(f"Missing AI instruction file: {target}")
