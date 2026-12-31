@@ -27,7 +27,7 @@ python -m aura
 - **Web and cloud:** complete frontend/backend applications, databases, real-time systems, browser testing, and deployment.
 - **Desktop software:** cross-platform native apps, professional creative tools, developer tools, business software, and system utilities.
 - **Operating systems:** a low-level systems subset, kernel and driver experiments, services, utilities, and desktop environment exploration.
-- **Creative production:** professional video, photo, audio, motion graphics, compositing, 3D, animation, CAD, media pipelines, and AI-assisted non-destructive editing.
+- **Creative production:** professional video, photo, audio, motion graphics, compositing, 3D, animation, CAD, media pipelines, screenwriting, storyboards, film production, virtual production, VFX, sound, colour, finishing, and AI-assisted non-destructive editing.
 - **Games and 3D:** rendering, physics, animation, inverse kinematics, asset pipelines, multiplayer, creator tools, and modding.
 - **Mobile:** iOS and Android integrations, responsive apps, sensors, offline storage, and notifications.
 - **Data and science:** numerical computing, analytics, visualisation, machine learning, and simulation.
@@ -43,6 +43,7 @@ python -m aura
 - [Desktop software and operating systems](docs/software-and-operating-systems.md)
 - [Expanded computing domains](docs/expanded-computing-domains.md)
 - [Creative editing and production suite](docs/creative-editing-and-production-suite.md)
+- [Film, television, and cinematic production](docs/film-and-tv-production.md)
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
