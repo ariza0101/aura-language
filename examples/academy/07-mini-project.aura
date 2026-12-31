@@ -1,0 +1,15 @@
+# Lesson 7: mini project — game score summary
+fn final_score(base, bonus) {
+    return base + bonus
+}
+let players = [
+    {"name": "Ari", "base": 40, "bonus": 10},
+    {"name": "Sam", "base": 35, "bonus": 15}
+]
+let total = 0
+for player in players {
+    let score = final_score(player["base"], player["bonus"])
+    print(player["name"], "scored", score)
+    total = total + score
+}
+print("Combined score:", total)
