@@ -93,3 +93,12 @@ def test_package_lock_rejects_symlinked_source_file(tmp_path):
     outside.write_text('print("outside")\n', encoding="utf-8")
     (tmp_path / "linked.aura").symlink_to(outside)
     assert main(["lock", str(tmp_path)]) == 1
+
+def test_package_lock_source_digest_is_stable_across_repeated_locks(tmp_path):
+    assert main(["init", str(tmp_path), "--id", "org.example.stable", "--name", "Stable"]) == 0
+    assert main(["lock", str(tmp_path)]) == 0
+    lock_path = tmp_path / "aura.lock.json"
+    first = json.loads(lock_path.read_text(encoding="utf-8"))["packages"][0]["source_sha256"]
+    assert main(["lock", str(tmp_path)]) == 0
+    second = json.loads(lock_path.read_text(encoding="utf-8"))["packages"][0]["source_sha256"]
+    assert first == second
