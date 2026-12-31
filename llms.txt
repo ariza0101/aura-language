@@ -1,0 +1,40 @@
+# Aura
+
+> Aura is an experimental general-purpose programming language with a Python-hosted tree-walking interpreter.
+
+## Current status
+
+The working language currently includes variables, numbers, strings, booleans, nil, arithmetic, comparisons, conditions, while and for-in loops, break/continue, functions, recursion, closures, arrays, maps, indexed reads/writes, collection built-ins, a CLI, and a REPL.
+
+Aura is not currently a native compiler, bytecode VM, game engine, Blender integration, video editor, GPU runtime, or AI model trainer. Those are roadmap goals.
+
+## Canonical instructions
+
+- [AGENTS.md](AGENTS.md): instructions for AI coding agents
+- [aura.json](aura.json): machine-readable project and feature manifest
+- [docs/language.md](docs/language.md): current language reference
+- [docs/ai-agent-quickstart.md](docs/ai-agent-quickstart.md): use Aura with coding AIs
+- [docs/quality-and-test-policy.md](docs/quality-and-test-policy.md): quality gates
+
+## Install and run
+
+Requires Python 3.10 or newer.
+
+```bash
+python -m pip install "git+https://github.com/ariza0101/aura-language.git"
+aura examples/hello.aura
+```
+
+## Validate changes
+
+```bash
+python -m compileall -q aura tests
+python -m pip check
+python -m pytest -q
+python -m aura examples/hello.aura
+python -m aura examples/collections.aura
+```
+
+## Documentation
+
+See [README.md](README.md) and [ROADMAP.md](ROADMAP.md). Roadmap documents are plans, not implementation evidence.
