@@ -8,13 +8,15 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [x] Initial language reference, tests, and example program
 - [x] AI-first, web, game/3D, desktop/OS, and expanded computing specifications
 - [x] Confirm CI passes on the latest main commit and resolve all regressions
-- [ ] Improve diagnostics, source spans, and call traces
+- [x] Structured diagnostics with stable codes/phases and lexical/parser line-column locations
+- [ ] End-to-end source spans and runtime function call traces
 - [x] Array and map literals, indexed reads and writes, and collection built-ins
 - [x] Indexed assignment and array/string slicing with optional bounds and steps
-- [ ] Iteration semantics and robust value semantics
+- [x] Deterministic `for-in` iteration over a start-of-loop snapshot
+- [ ] Fully specified cross-backend value semantics and equality rules
 - [x] File-based modules and imports with namespaces, caching, and cycle detection
 - [x] Parse-only syntax checker (`aura check`); does not execute source
-- [ ] Formatter and linter
+- [x] Syntax-validating, indentation-only formatter and configurable source linter
 - [x] Local-first package manager with source-tree lock hashes and safe local installation
 - [x] Parse-only syntax checking and expanded string standard library
 - [x] Runtime assertion built-in for executable checks
@@ -28,10 +30,12 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 
 ## 1. Language and compiler
 
-- [ ] Formal grammar and semantic specification
-- [ ] Stable core type/value model and optional static typing
+- [x] Versioned 0.1 grammar and implemented-semantics specification
+- [x] Conservative, opt-in static type inference for provable local contradictions
+- [ ] Stable language-wide type/value model and sound gradual typing
 - [ ] Generics, traits, interfaces, and algebraic data types
-- [ ] Bytecode instruction set and portable virtual machine
+- [x] Initial bytecode instruction set and verified stack VM for its explicitly supported syntax subset
+- [ ] Full interpreter/VM feature parity, portable bytecode format, and compatibility guarantees
 - [ ] Memory-safe runtime and explicit unsafe systems subset
 - [ ] Native compiler and optimising backend
 - [ ] Debug information, profiler, sanitizers, and fuzzing
@@ -40,10 +44,12 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 
 ## 2. AI-first development
 
-- [ ] Machine-readable language manifest, grammar, APIs, and structured diagnostics
+- [x] Machine-readable `aura.json` manifest, documented grammar, and JSON syntax/type diagnostics
+- [ ] Complete machine-readable API and diagnostic schema with source spans
 - [ ] Aura Agent Interface for inspect, search, build, test, run, debug, and preview
 - [ ] Language server, editor intelligence, refactoring, and code navigation
-- [ ] Agent benchmark corpus and automated coding-agent evaluation
+- [x] Versioned agent task corpus and CI-executed evaluation benchmark
+- [ ] Broader multi-model, multi-run evaluation with published baselines
 - [ ] Scene, asset, animation, UI, and profiler inspection APIs
 - [ ] Permissioned tool access, audit logs, and approval gates
 
