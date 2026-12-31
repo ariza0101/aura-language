@@ -21,5 +21,8 @@ aura = "aura:main"
 [tool.setuptools]
 packages = ["aura"]
 
+[tool.setuptools.package-data]
+aura = ["integrations.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
