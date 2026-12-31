@@ -137,7 +137,7 @@ def _native_skill_content(skill_id: str) -> str:
 
 for _skill_file in sorted(Path(__file__).with_name("skillpacks").glob("*.aura")):
     _skill_id = _skill_file.stem
-    if _skill_id not in DOMAIN_SKILLS:
+    if _skill_id not in DOMAIN_SKILLS and _skill_id != "aura-language":
         DOMAIN_SKILLS[_skill_id] = _native_skill_content(_skill_id)
 
 
