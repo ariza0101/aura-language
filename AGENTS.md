@@ -1,6 +1,6 @@
 # Instructions for AI coding agents working in Aura
 
-Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/learn-aura.md`, and `docs/apps-plugins-connectors.md` when relevant.
+Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/language-specification.md`, `docs/learn-aura.md`, and `docs/apps-plugins-connectors.md` when relevant. For licensing, contributions, security, or releases, read `docs/legal-and-release-policy.md`, `LICENSE`, and the relevant root policy files.
 
 ## Non-negotiable workflow
 
@@ -15,7 +15,7 @@ Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/l
 
 ## Current implementation reality
 
-Aura is currently an early Python-hosted tree-walking interpreter. The current syntax and built-ins are documented in `docs/language.md`. It is not yet a native compiler, bytecode VM, sandbox, game engine, video editor, 3D editor, AI model trainer, operating system, or replacement for VS Code, Blender, Unreal, Unity, DaVinci Resolve, or other established applications.
+Aura is currently an early Python-hosted tree-walking interpreter. The current syntax and built-ins are documented in `docs/language.md` and specified in `docs/language-specification.md`. Read both before writing or changing Aura code. It is not yet a native compiler, bytecode VM, sandbox, game engine, video editor, 3D editor, AI model trainer, operating system, or replacement for VS Code, Blender, Unreal, Unity, DaVinci Resolve, or other established applications.
 
 Never pretend an unimplemented roadmap item works. If a task depends on a missing capability, explain the gap and either implement a real minimal vertical slice or clearly mark the work as planned.
 
@@ -72,6 +72,14 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 - Keep runtime limits documented; the current interpreter is not a security sandbox.
 - Do not expose arbitrary host capabilities to Aura programs without an explicit design, threat model, permissions, and tests.
 - Avoid changing syntax or public APIs silently; document compatibility impact.
+
+## Project legal and security policies
+
+- The repository currently uses the MIT licence in `LICENSE`; do not claim that it eliminates all legal risk.
+- Read `docs/legal-and-release-policy.md` before changing licences, adding dependencies/assets, or preparing a release.
+- Preserve third-party notices and verify licences for code, datasets, fonts, media, models, and assets.
+- Read `SECURITY.md` before handling vulnerability reports. Never put exploit details or secrets in public issues.
+- The Aura name has not been trademark-cleared; do not claim exclusive ownership or registration.
 
 ## Learning Aura and app directory
 
