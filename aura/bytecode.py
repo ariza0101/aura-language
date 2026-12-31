@@ -487,10 +487,20 @@ class _IdentifierKey:
     name: str
 
 
+def _attach_source(error: AuraError, source_name: str) -> AuraError:
+    """Attach a file identity to a diagnostic without changing in-memory APIs."""
+    if source_name != "<source>" and error.source is None:
+        error.source = str(Path(source_name).expanduser().resolve())
+    return error
+
+
 def compile_source(source: str, source_name: str = "<source>") -> Bytecode:
     """Parse and compile Aura source without executing it."""
-    statements = Parser(Lexer(source).scan()).program()
-    return Compiler(source_name).compile(statements)
+    try:
+        statements = Parser(Lexer(source).scan()).program()
+        return Compiler(source_name).compile(statements)
+    except AuraError as error:
+        raise _attach_source(error, source_name)
 
 
 def run_source(source: str, output=print, input_fn=input, source_name="<source>") -> Any:
@@ -500,4 +510,7 @@ def run_source(source: str, output=print, input_fn=input, source_name="<source>"
             compile_source(source, source_name)
         )
     except AuraThrown as signal:
-        raise AuraError(f"Uncaught throw: {Interpreter._stringify(signal.value)}") from signal
+        error = AuraError(f"Uncaught throw: {Interpreter._stringify(signal.value)}")
+        raise _attach_source(error, source_name) from signal
+    except AuraError as error:
+        raise _attach_source(error, source_name)
