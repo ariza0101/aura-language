@@ -32,16 +32,16 @@ def _brace_delta(line: str) -> tuple[int, int]:
                 escaped = False
             elif char == chr(92):
                 escaped = True
-            elif char == chr(92):
+            elif char == quote:
                 quote = None
             continue
         if char == "#":
             break
         if char in ("'", '"'):
             quote = char
-            elif char == chr(92):
+        elif char == "{":
             depth += 1
-            elif char == chr(92):
+        elif char == "}":
             depth -= 1
     return leading, depth
 
