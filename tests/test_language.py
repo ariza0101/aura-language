@@ -389,3 +389,16 @@ def test_media_timeline_example_runs(capsys):
     output = capsys.readouterr().out
     assert "Project: Aura Demo Reel" in output
     assert "Timeline seconds: 19" in output
+
+
+def test_multiline_array_and_nested_map_literals():
+    output = []
+    run('''
+let clips = [
+    {"name": "intro", "meta": {"fps": 30}},
+    {"name": "outro", "meta": {"fps": 60}},
+]
+print(clips[0]["name"])
+print(clips[1]["meta"]["fps"])
+''', output.append)
+    assert output == ["intro", "60"]
