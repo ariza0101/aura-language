@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import sys
 from typing import Any
 
@@ -26,6 +26,15 @@ SECRET_KEYS = {
 
 def _is_string_list(value: Any) -> bool:
     return isinstance(value, list) and all(isinstance(item, str) and item for item in value)
+
+
+def _is_host_list(value: Any) -> bool:
+    return _is_string_list(value) and all(
+        re.fullmatch(r"[A-Za-z0-9.-]+(?::[0-9]{1,5})?", host)
+        and not host.startswith(".") and not host.endswith(".")
+        and ".." not in host
+        for host in value
+    )
 
 
 def _check_common(data: dict[str, Any], kind: str) -> list[str]:
@@ -91,15 +100,16 @@ def validate_manifest(path: str | Path, kind: str) -> list[str]:
         entry_point = data.get("entry_point")
         if entry_point is not None and (
             not isinstance(entry_point, str) or not entry_point.strip()
-            or Path(entry_point).is_absolute() or ".." in Path(entry_point).parts
+            or Path(entry_point).is_absolute() or PureWindowsPath(entry_point).is_absolute()
+            or ".." in PurePosixPath(entry_point).parts or ".." in PureWindowsPath(entry_point).parts
         ):
             errors.append("entry_point must be a safe relative path inside the plugin directory")
         dependencies = data.get("dependencies", [])
         if not _is_string_list(dependencies):
             errors.append("dependencies must be an array of non-empty strings")
         hosts = data.get("network_hosts", [])
-        if not _is_string_list(hosts):
-            errors.append("network_hosts must be an array of host names")
+        if not _is_host_list(hosts):
+            errors.append("network_hosts must be an array of valid host names")
         elif hosts and "network.request" not in permissions:
             errors.append("network_hosts requires the network.request permission")
     else:
@@ -113,11 +123,13 @@ def validate_manifest(path: str | Path, kind: str) -> list[str]:
             auth_type = auth.get("type")
             if auth_type not in {"none", "host_managed", "oauth2", "api_key"}:
                 errors.append("auth.type must be none, host_managed, oauth2, or api_key")
+            elif auth_type != "none" and "secrets.access" not in permissions:
+                errors.append("authenticated connectors must declare secrets.access for host-managed credentials")
             if "scopes" in auth and not _is_string_list(auth["scopes"]):
                 errors.append("auth.scopes must be an array of non-empty strings")
         hosts = data.get("network_hosts", [])
-        if not _is_string_list(hosts):
-            errors.append("network_hosts must be an array of host names")
+        if not _is_host_list(hosts):
+            errors.append("network_hosts must be an array of valid host names")
         elif hosts and "network.request" not in permissions:
             errors.append("network_hosts requires the network.request permission")
         endpoints = data.get("endpoints", [])
