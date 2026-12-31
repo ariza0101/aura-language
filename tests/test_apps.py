@@ -83,3 +83,12 @@ def test_apps_kind_filter(capsys):
     output = capsys.readouterr().out
     assert "claude" in output
     assert "blender" not in output
+
+
+def test_registry_schema_and_machine_readable_metadata():
+    plugin_schema = json.loads((ROOT / "schemas/aura-plugin.schema.json").read_text(encoding="utf-8"))
+    connector_schema = json.loads((ROOT / "schemas/aura-connector.schema.json").read_text(encoding="utf-8"))
+    assert plugin_schema["properties"]["kind"]["const"] == "aura-plugin"
+    assert connector_schema["properties"]["kind"]["const"] == "aura-connector"
+    assert "permissions" in plugin_schema["required"]
+    assert "endpoints" in connector_schema["required"]
