@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Aura: run hello example",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aura",
+      "args": ["examples/hello.aura"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Aura: run pytest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}
