@@ -1,0 +1,73 @@
+"""Tests for safe Aura plugin and connector manifest tooling."""
+import json
+from pathlib import Path
+
+from aura.extensions import main, validate_manifest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_example_plugin_manifest_validates():
+    path = ROOT / "examples/plugins/greeter/aura-plugin.json"
+    assert validate_manifest(path, "plugin") == []
+
+
+def test_example_connector_manifest_validates():
+    path = ROOT / "examples/connectors/status/aura-connector.json"
+    assert validate_manifest(path, "connector") == []
+
+
+def test_plugin_init_creates_valid_manifest_and_refuses_overwrite(tmp_path, capsys):
+    assert main(["plugin", "init", str(tmp_path), "--id", "org.example.demo", "--name", "Demo"]) == 0
+    manifest = tmp_path / "aura-plugin.json"
+    assert manifest.is_file()
+    assert validate_manifest(manifest, "plugin") == []
+    assert main(["plugin", "init", str(tmp_path), "--id", "org.example.demo", "--name", "Demo"]) == 2
+    assert "refusing to overwrite" in capsys.readouterr().err
+
+
+def test_connector_init_creates_valid_manifest(tmp_path):
+    assert main(["connector", "init", str(tmp_path), "--id", "org.example.api", "--name", "API"]) == 0
+    assert validate_manifest(tmp_path / "aura-connector.json", "connector") == []
+
+
+def test_plugin_manifest_rejects_traversal_and_unknown_permissions(tmp_path):
+    data = json.loads((ROOT / "examples/plugins/greeter/aura-plugin.json").read_text())
+    data["entry_point"] = r"..\\outside.py"
+    data["permissions"] = ["system.root"]
+    path = tmp_path / "bad-plugin.json"
+    path.write_text(json.dumps(data))
+    errors = validate_manifest(path, "plugin")
+    assert any("safe relative path" in error for error in errors)
+    assert any("Unknown or disallowed permission" in error for error in errors)
+
+
+def test_connector_manifest_rejects_embedded_secrets_and_unconfirmed_writes(tmp_path):
+    data = json.loads((ROOT / "examples/connectors/status/aura-connector.json").read_text())
+    data["api_key"] = "do-not-store-this"
+    data["endpoints"].append({
+        "id": "delete-data", "description": "Delete data",
+        "method": "DELETE", "requires_confirmation": False
+    })
+    path = tmp_path / "bad-connector.json"
+    path.write_text(json.dumps(data))
+    errors = validate_manifest(path, "connector")
+    assert any("Do not store credentials" in error for error in errors)
+    assert any("must require confirmation" in error for error in errors)
+
+
+def test_connector_requires_network_permission_for_hosts(tmp_path):
+    data = json.loads((ROOT / "examples/connectors/status/aura-connector.json").read_text())
+    data["permissions"] = ["secrets.access"]
+    path = tmp_path / "missing-network-permission.json"
+    path.write_text(json.dumps(data))
+    assert any("network.request" in error for error in validate_manifest(path, "connector"))
+
+
+def test_apps_search_and_categories(capsys):
+    from aura.apps import main as apps_main
+    assert apps_main(["list", "--search", "pixel art"]) == 0
+    assert "Aseprite" in capsys.readouterr().out
+    assert apps_main(["categories"]) == 0
+    assert "3d-and-animation" in capsys.readouterr().out
