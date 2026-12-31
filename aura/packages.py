@@ -75,8 +75,13 @@ def _manifest(root: Path) -> tuple[dict, Path]:
     return data, path
 
 
-def _resolve(root: Path, stack: tuple[Path, ...] = ()) -> list[dict]:
+def _resolve(
+    root: Path, stack: tuple[Path, ...] = (), workspace_root: Path | None = None
+) -> list[dict]:
     root = root.resolve()
+    workspace_root = root if workspace_root is None else workspace_root.resolve()
+    if workspace_root not in root.parents and root != workspace_root:
+        raise ValueError("dependency path resolves outside the workspace")
     if root in stack:
         chain = " -> ".join(item.name for item in (*stack, root))
         raise ValueError(f"local package dependency cycle: {chain}")
@@ -86,17 +91,19 @@ def _resolve(root: Path, stack: tuple[Path, ...] = ()) -> list[dict]:
         "version": data["version"],
         "manifest": str(manifest_path.relative_to(root)),
         "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
-        "source": str(root),
+        "source": str(root.relative_to(workspace_root)),
     }
     records = [record]
     for package_id, relative in sorted(data.get("dependencies", {}).items()):
         dependency_root = (root / relative).resolve()
+        if root not in dependency_root.parents:
+            raise ValueError(f"dependency {package_id} resolves outside its package directory")
         if not dependency_root.is_dir():
             raise ValueError(f"dependency {package_id} directory does not exist: {relative}")
         dependency, _ = _manifest(dependency_root)
         if dependency["id"] != package_id:
             raise ValueError(f"dependency key {package_id} does not match package id {dependency['id']}")
-        records.extend(_resolve(dependency_root, (*stack, root)))
+        records.extend(_resolve(dependency_root, (*stack, root), workspace_root))
     return records
 
 
@@ -124,7 +131,7 @@ def install_local(directory: str | Path = ".") -> int:
     records = _resolve(root)[1:]
     target_root = root / ".aura" / "packages"
     for item in records:
-        source = Path(item["source"]).resolve()
+        source = (root / item["source"]).resolve()
         target = target_root / item["id"] / item["version"]
         if target.exists():
             shutil.rmtree(target)
