@@ -19,6 +19,7 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [x] Parse-only syntax checking and expanded string standard library
 - [x] Runtime assertion built-in for executable checks
 - [x] Basic try/catch, finally, and explicit throw semantics
+- [x] Multi-branch if/elif/else conditionals
 - [x] Aura-native test runner with isolated test files and CI smoke coverage
 - [x] Aura-only plugin source format, scaffolding, validation, and trusted interpreter execution
 - [ ] Permission broker, plugin isolation, package signing, and connector runtime
