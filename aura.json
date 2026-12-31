@@ -54,7 +54,12 @@
     "video_editor",
     "ai_model_training"
   ],
-  "agent_instructions": "AGENTS.md",\n  "agent_instruction_files": [\n    "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",\n    ".cursor/rules/aura.mdc", ".aider.conf.yml", ".roo/rules/aura.md",\n    ".clinerules/01-aura.md", ".windsurf/rules/aura.md", ".continue/rules/aura.md", "llms.txt"\n  ],
+  "agent_instructions": "AGENTS.md",
+  "agent_instruction_files": [
+    "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
+    ".cursor/rules/aura.mdc", ".aider.conf.yml", ".roo/rules/aura.md",
+    ".clinerules/01-aura.md", ".windsurf/rules/aura.md", ".continue/rules/aura.md", "llms.txt"
+  ],
   "language_reference": "docs/language.md",
   "examples": ["examples/hello.aura"],
   "validation": [
