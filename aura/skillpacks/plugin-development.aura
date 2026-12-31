@@ -1,0 +1,11 @@
+# Aura-native skill: Aura plugin development
+fn skill() {
+    return {
+        id: "plugin-development",
+        title: "Aura plugin development",
+        summary: "Create Aura-only plugin packages and manifests",
+        workflow: ["Create a plugin with aura plugin init", "Implement the entry point in plugin.aura", "Declare only necessary capabilities and permissions", "Validate the manifest and run trusted Aura source", "Add tests, version notes, and usage documentation"],
+        guardrails: ["Do not write plugin entry points in Python", "Do not run untrusted plugins", "Manifest permissions are declarations, not enforced grants"]
+    }
+}
+skill()
