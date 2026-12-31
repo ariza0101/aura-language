@@ -91,6 +91,8 @@ def test_aura_native_skillpacks_are_packaged_and_documented():
     root = Path(__file__).resolve().parents[1]
     manifest = json.loads((root / "aura.json").read_text(encoding="utf-8"))
     skill_files = list((root / "aura" / "skillpacks").glob("*.aura"))
-    assert len(skill_files) == 20
+    assert len(skill_files) == 45
     assert "aura_native_skillpacks" in manifest["implemented_features"]
     assert "aura skill list" in (root / "README.md").read_text(encoding="utf-8")
+    assert (root / "docs" / "ai-skill-library.md").is_file()
+    assert "45 Aura-authored" in (root / "docs" / "ai-skill-library.md").read_text(encoding="utf-8")
