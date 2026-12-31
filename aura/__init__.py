@@ -450,6 +450,8 @@ class Interpreter:
                     self.execute(callee.body, local)
                 except ReturnSignal as signal:
                     return signal.value
+                except LoopSignal as signal:
+                    raise AuraError(f"{signal.kind} can only be used inside a loop in the same function") from signal
                 return None
             if callable(callee):
                 try:
