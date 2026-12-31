@@ -13,7 +13,7 @@ This document records the behaviour implemented by the current interpreter. It i
 ## Lexical rules
 
 - Identifiers begin with a Unicode alphabetic character or underscore; later characters may be alphanumeric or underscore.
-- Keywords: `let fn return if else while for in break continue true false nil and or not`.
+- Keywords: `let fn return if else while for in break continue true false nil and or not import as`.
 - Integers and decimal floating-point literals are supported. Exponent notation is not implemented.
 - Single- and double-quoted strings are supported.
 - String escapes: `\\n`, `\\r`, `\\t`, `\\\\`, `\\"`, and `\\'`. Unknown escapes currently insert the escaped character without the backslash.
@@ -29,7 +29,7 @@ The grammar below describes the supported surface syntax. Newline handling is co
 program       = { separator }, { statement, { separator } } ;
 separator     = newline | ";" ;
 statement     = let-stmt | fn-stmt | return-stmt | if-stmt
-              | while-stmt | for-stmt | "break" | "continue"
+              | while-stmt | for-stmt | import-stmt | "break" | "continue"
               | assignment | expression ;
 let-stmt      = "let", identifier, "=", expression ;
 fn-stmt       = "fn", identifier, "(", [ parameters ], ")", block ;
@@ -38,13 +38,15 @@ return-stmt   = "return", [ expression ] ;
 if-stmt       = "if", expression, block, [ "else", block ] ;
 while-stmt    = "while", expression, block ;
 for-stmt      = "for", identifier, "in", expression, block ;
+import-stmt   = "import", string, "as", identifier ;
 block         = "{", { separator }, { statement, { separator } }, "}" ;
 assignment    = identifier, "=", expression
               | indexed-target, "=", expression ;
 indexed-target = primary, { call | index }, index ;
 expression    = unary, { binary-operator, unary } ;
 unary         = ( "-", "!" | "not" ), unary | postfix ;
-postfix       = primary, { call | index } ;
+postfix       = primary, { call | index | member } ;
+member        = ".", identifier ;
 call          = "(", [ expression, { ",", expression } ], ")" ;
 index         = "[", expression, "]" ;
 primary       = number | string | "true" | "false" | "nil"
@@ -58,7 +60,7 @@ map           = "{", [ expression, ":", expression,
 
 From highest to lowest:
 
-1. Calls and indexing.
+1. Calls, indexing, and member access.
 2. Unary `-`, `!`, `not`.
 3. `*`, `/`, `%`.
 4. `+`, `-`.
@@ -106,6 +108,26 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 - Map keys must be hashable under the current Python-backed implementation.
 - Array and map literals accept trailing commas and multiline entries.
 
+## Modules
+
+Aura 0.2 adds file-based module imports:
+
+```aura
+import "math.aura" as math
+print(math.square(9))
+print(math.pi_approx)
+```
+
+- Module paths must be quoted, end in `.aura`, and be relative to the file containing the import.
+- Absolute paths are rejected. Relative paths may use `..`; imports are not a filesystem sandbox.
+- A module runs in its own environment with the standard built-ins available.
+- All top-level user-defined names are exposed through the imported module namespace. Built-ins are not exported.
+- Module functions retain their module environment through lexical closures.
+- Modules are cached by their resolved file path for the lifetime of an `Interpreter` instance.
+- Circular imports are detected and reported.
+- Importing from an in-memory `run(source)` call is rejected because there is no source-file location. Use `Interpreter.run_file(path)` or the CLI.
+- Importing executes the module's source code. Only import trusted files; Aura is not a sandbox.
+
 ## Built-ins
 
 | Built-in | Current behaviour |
@@ -130,9 +152,9 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 - `while` and `for` loops have a one-million-iteration guard. This is an accidental-infinite-loop guard, not a time, memory, or security sandbox.
 - Host-language implementation details still leak through some conversions, comparisons, and built-ins.
 
-## Explicitly not part of 0.1
+## Explicitly not part of 0.2
 
-Classes, modules/imports, exceptions in Aura syntax, package management, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
+Classes, exceptions in Aura syntax, package management, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
 
 ## Conformance rule
 
