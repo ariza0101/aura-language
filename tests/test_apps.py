@@ -60,3 +60,10 @@ def test_cli_reports_vscode_extension_capabilities(capsys):
     output = capsys.readouterr().out
     assert "workspace-extension" in output
     assert "No language server" in output
+
+
+def test_doctor_checks_the_packaged_integration_registry(capsys):
+    from aura import main as aura_main
+
+    assert aura_main(["doctor"]) == 0
+    assert "Integration registry: OK" in capsys.readouterr().out
