@@ -186,3 +186,17 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Rigging, facial animation, motion capture, retargeting, and simulation integrations
 - [ ] Procedural geometry, environments, reusable node systems, and asset pipelines
 - [ ] Regression tests for image, audio, geometry, animation, rendering, performance, and compatibility
+
+
+## 16. Live production, photography, simulation, XR, and publishing
+
+- [ ] Aura Live: multicamera switching, streaming, replay, live graphics, captions, and recording safeguards
+- [ ] Aura Capture and Aura Photo: RAW workflows, tethered capture integrations, cataloguing, batch processing, and print proofing
+- [ ] Aura Sim: advanced physics, fluids, smoke, fire, destruction, crowds, terrain, and procedural environments
+- [ ] Aura Mocap: motion/performance capture ingest, retargeting, cleanup, facial capture, and take libraries
+- [ ] Aura XR: VR/AR authoring, 360 media, spatial audio, device integrations, and performance validation
+- [ ] Aura Publish: page layout, vector design, typography, long documents, preflight, and print-ready output
+- [ ] Aura Product: product visualisation, configurable variants, turntables, and digital-twin workflows
+- [ ] Aura Review: secure browser-based review, frame-accurate notes, version comparison, and approvals
+- [ ] Aura Hub: permissioned plugin ecosystem, asset/preset libraries, signing, compatibility, and rollback
+- [ ] Validate capture, streaming, simulation, colour, print, XR, accessibility, security, and recovery workflows
