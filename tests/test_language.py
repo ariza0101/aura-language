@@ -592,6 +592,7 @@ print(round(2.5))\nprint(round(2.5, 0))
     ('ceil("4")', "ceil() expects a number"),
     ("round(1.2, 1.5)", "round() digits must be an integer"),
     ("round(false)", "round() expects a number"),
+    ("round(2.5, nil)", "round() digits must be an integer"),
 ])
 def test_numeric_rounding_builtins_validate_arguments(source, message):
     with pytest.raises(AuraError, match=re.escape(message)):
