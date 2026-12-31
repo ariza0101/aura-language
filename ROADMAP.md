@@ -7,14 +7,17 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [x] Initial lexer, parser, tree-walking interpreter, functions, closures, CLI, and REPL
 - [x] Initial language reference, tests, and example program
 - [x] AI-first, web, game/3D, desktop/OS, and expanded computing specifications
-- [ ] Confirm CI passes and resolve all regressions
+- [ ] Confirm CI passes on the latest main commit and resolve all regressions
 - [ ] Improve diagnostics, source spans, and call traces
 - [x] Array and map literals, indexed reads and writes, and collection built-ins
 - [x] Indexed assignment and array/string slicing with optional bounds and steps
 - [ ] Iteration semantics and robust value semantics
 - [x] File-based modules and imports with namespaces, caching, and cycle detection
 - [x] Parse-only syntax checker (`aura check`); does not execute source
-- [ ] Formatter, linter, and remaining package foundations
+- [ ] Formatter and linter
+- [x] Local-first package manager with source-tree lock hashes and safe local installation
+- [x] Parse-only syntax checking and expanded string standard library
+- [x] Runtime assertion built-in for executable checks
 - [x] Aura-only plugin source format, scaffolding, validation, and trusted interpreter execution
 - [ ] Permission broker, plugin isolation, package signing, and connector runtime
 - [x] Aura-native skill packs and machine-readable skill CLI

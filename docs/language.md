@@ -122,6 +122,8 @@ See the [module example](../examples/modules/main.aura) and the [formal module s
 
 ## Built-ins
 
+`assert(condition[, message])` checks a condition using Aura truthiness and raises an Aura error when it is false.
+
 - `print(...values)` — print values separated by spaces
 - `input(prompt)` — read a line
 - `len(value)` — length of a string or list

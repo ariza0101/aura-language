@@ -1,0 +1,5 @@
+# Assertions make assumptions executable and fail with a useful message.
+let player_score = 120
+assert(player_score >= 0, "player score cannot be negative")
+assert(2 + 2 == 4)
+print("All checks passed")

@@ -549,3 +549,27 @@ print(contains("AuraLang", "raL"))
 def test_string_standard_library_validates_arguments(source, message):
     with pytest.raises(AuraError, match=re.escape(message)):
         run(source)
+
+
+def test_assert_builtin_accepts_true_conditions_and_returns_nil():
+    output = []
+    run('print(assert(2 + 2 == 4))', output.append)
+    assert output == ["nil"]
+
+
+@pytest.mark.parametrize("source, message", [
+    ("assert(false)", "Assertion failed"),
+    ('assert(2 + 2 == 5, "math mismatch")', "math mismatch"),
+    ("assert(0)", "Assertion failed"),
+])
+def test_assert_builtin_reports_failed_conditions(source, message):
+    with pytest.raises(AuraError, match=re.escape(message)):
+        run(source)
+
+
+def test_assert_builtin_uses_aura_truthiness_for_empty_collections():
+    run("assert([])\nassert({})")
+
+def test_assertions_example_runs(capsys):
+    assert main(["examples/assertions.aura"]) == 0
+    assert "All checks passed" in capsys.readouterr().out

@@ -135,6 +135,7 @@ print(math.pi_approx)
 | Built-in | Current behaviour |
 |---|---|
 | `print(...values)` | Prints space-separated Aura-formatted values |
+| `assert(condition[, message])` | Returns nil when the condition is truthy; otherwise raises an Aura error using the optional message |
 | `input(prompt)` | Reads a line from the host input function |
 | `len(value)` | Length of strings, arrays, or maps |
 | `type(value)` | Returns a simple Aura type label |
