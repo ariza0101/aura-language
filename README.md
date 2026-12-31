@@ -121,11 +121,12 @@ python -m aura apps list --search blender --json
 # Create and validate integration manifests
 python -m aura plugin init ./my-plugin --id org.example.plugin --name 'My Plugin'
 python -m aura plugin validate ./my-plugin/aura-plugin.json
+python -m aura plugin run ./my-plugin/aura-plugin.json
 python -m aura connector init ./my-connector --id org.example.connector --name 'My Connector'
 python -m aura connector validate ./my-connector/aura-connector.json
 ```
 
-The directory contains 328 entries across 12 categories and distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
+The directory contains 526 entries across 13 categories and distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. Aura plugins now use Aura source entry points and can be run with `aura plugin run`; this is not a permission-enforced sandbox. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
 
 ## Use Aura with coding AIs
 
