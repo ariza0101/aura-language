@@ -56,3 +56,30 @@ def test_security_and_third_party_policies_do_not_claim_legal_immunity():
     assert "not a security sandbox" in security
     assert "does not guarantee" in legal
     assert "licence" in notices.lower()
+
+
+def test_manifest_registers_all_provider_skill_bundles():
+    manifest = json.loads((ROOT / "aura.json").read_text(encoding="utf-8"))
+    skills = set(manifest["agent_skills"])
+    assert {"aura-language", "aura-roblox", "game-development", "blender-3d",
+            "media-production", "visual-design", "study-learning",
+            "software-quality", "web-app-development", "ai-tooling"} <= skills
+    for directory in manifest["agent_skill_directories"].values():
+        for skill in skills:
+            assert (ROOT / directory / skill / "SKILL.md").is_file()
+
+
+def test_gitignore_excludes_local_secrets():
+    rules = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert ".env" in rules
+    assert ".env.*" in rules
+    assert "!.env.example" in rules
+    assert "secrets/" in rules
+    assert "*.key" in rules
+
+
+def test_learning_guide_and_roblox_examples_are_linked():
+    guide = (ROOT / "docs/learn-aura.md").read_text(encoding="utf-8")
+    assert "12-leaderboard.aura" in guide
+    assert "Roblox games use **Luau**" in guide
+    assert (ROOT / "examples/roblox/README.md").is_file()
