@@ -65,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
         description="Parse Aura files or standard input without executing them.",
     )
     parser.add_argument(
+        "--types", action="store_true",
+        help="also run conservative static type inference without execution",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="emit one machine-readable JSON report for all inputs",
