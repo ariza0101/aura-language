@@ -25,6 +25,11 @@ If you installed Aura as a package, use `aura` instead of `python -m aura`.
 | 5. Reusable code | functions, parameters, return | `05-functions.aura` |
 | 6. Collections | arrays, maps, indexing, built-ins | `06-collections.aura` |
 | 7. Mini project | combine functions, loops, and collections | `07-mini-project.aura` |
+| 8. Quest tracker | model game quests and rewards with maps | `08-quest-tracker.aura` |
+| 9. Study quiz | compare answers using arrays and functions | `09-study-quiz.aura` |
+| 10. Media timeline | total clip durations from project metadata | `10-media-timeline.aura` |
+| 11. Project planner | track tasks and completion | `11-project-planner.aura` |
+| 12. Leaderboard | calculate and display scores | `12-leaderboard.aura` |
 
 Run each lesson:
 
@@ -97,6 +102,46 @@ Open `07-mini-project.aura`. It combines a list, a map, a function, and a loop t
 
 **Challenge:** add another player and report who has the highest score.
 
+## Lessons 8–12 — practical mini projects
+
+These projects use only the current Aura language. They model data and logic; they do not directly control Roblox Studio, edit a video, create artwork, or connect to external apps.
+
+- **Quest tracker:** arrays of maps, conditions, and reward totals.
+- **Study quiz:** a separate list of attempted answers, a reusable comparison function, and a score.
+- **Media timeline:** clip metadata and duration totals. It is not a video editor.
+- **Project planner:** task status and completion counts.
+- **Leaderboard:** functions, maps, and score calculations.
+
+Run every lesson automatically:
+
+```bash
+for lesson in examples/academy/*.aura; do
+  python -m aura "$lesson"
+done
+```
+
+## Learn Aura for real projects
+
+### Aura language track
+Study the [formal language specification](language-specification.md), then inspect the lexer, parser, interpreter, tests, and examples. For every feature, learn its syntax, runtime behaviour, edge cases, and current limitations. Do not assume syntax from Python, JavaScript, or another language works in Aura.
+
+### Roblox development track
+Roblox games use **Luau in Roblox Studio**; Aura is not a Roblox scripting language. Start with [the Roblox starter project](../examples/roblox/README.md), learn server/client script placement, RemoteEvent validation, data persistence, profiling, and Rojo. The `aura-roblox` AI skill provides a workflow and tool references. The starter files are Luau examples and are not executed by the Aura interpreter.
+
+### Game-engine track
+Learn the engine you actually target: GDScript for Godot, C# for Unity, C++/Blueprints for Unreal, Rust for Bevy, or Luau for Roblox. Aura can model game data and logic with its current interpreter, but it is not yet an engine or native engine scripting runtime.
+
+### Blender and 3D track
+Use Blender's documented `bpy` API inside Blender's Python environment. Aura currently has no built-in Blender bridge. Learn modelling, transforms, materials, collections, rigs, animation, Geometry Nodes, rendering, and export pipelines in Blender itself.
+
+### Video, audio, and design track
+Use the appropriate external app for the deliverable: CapCut/Premiere/DaVinci for editing, After Effects/Fusion for motion graphics and compositing, FFmpeg for reproducible media processing, OBS for recording/streaming, and Canva/Photoshop/Figma/Krita for design. Aura can currently represent project metadata and planning logic, not edit or render the media itself.
+
+### Study and documentation track
+The `study-learning` skill guides explanations, guided practice, quizzes, flashcards, and revision material. The `software-quality` skill covers testing and release work. The `web-app-development` skill covers application architecture. Use original examples and verify claims against trustworthy sources.
+
+For AI-agent setup and all specialist skills, see [the AI agent setup guide](ai-agent-setup.md).
+
 ## Debugging routine
 
 When a program fails:
@@ -122,4 +167,4 @@ After the beginner path, study the full [language reference](language.md), inspe
 
 ## What you cannot learn yet
 
-The current runtime does not implement classes, imports/modules, a bytecode VM, a native compiler, a game engine, Blender control, video editing, or AI model training. Those are future engineering projects, not hidden syntax. The apps directory labels external tools and planned adapters honestly.
+The current runtime does not implement classes, imports/modules, a bytecode VM, a native compiler, a game engine, Blender control, video editing, or AI model training. Those are future engineering projects, not hidden syntax. Roblox scripts use Luau, not Aura. The apps directory and AI skills help you work with external tools but do not claim that Aura controls them.
