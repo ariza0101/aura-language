@@ -130,7 +130,7 @@ ADAPTERS: dict[str, str] = {
     "continue": ".continue/rules/aura.md",
     "llms": "llms.txt",
 }
-ALIASES = {"codex": "agents", "chatgpt": "agents", "github-copilot": "copilot"}
+ALIASES = {"codex": ("agents", "agents-skill"), "chatgpt": ("agents", "agents-skill"), "claude": ("claude", "claude-skill"), "github-copilot": ("copilot",)}
 
 
 def _content(tool: str) -> str:
@@ -170,14 +170,15 @@ def install(target: Path, requested: list[str], force: bool = False) -> tuple[li
 
     selected: list[str] = []
     for name in requested:
-        canonical = ALIASES.get(name, name)
-        if canonical == "all":
+        if name == "all":
             selected = list(ADAPTERS)
             break
-        if canonical not in ADAPTERS:
-            raise ValueError(f"Unknown agent '{name}'. Choose: all, " + ", ".join(ADAPTERS))
-        if canonical not in selected:
-            selected.append(canonical)
+        expanded = ALIASES.get(name, (name,))
+        for canonical in expanded:
+            if canonical not in ADAPTERS:
+                raise ValueError(f"Unknown agent '{name}'. Choose: all, " + ", ".join(ADAPTERS))
+            if canonical not in selected:
+                selected.append(canonical)
 
     written: list[str] = []
     skipped: list[str] = []
