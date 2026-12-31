@@ -120,18 +120,18 @@ DOMAIN_SKILLS: dict[str, str] = {"aura-roblox":"---\nname: aura-roblox\ndescript
 # that support the standard skill-directory convention.
 def _native_skill_content(skill_id: str) -> str:
     item = load_skill(skill_id)
-    workflow = "\\n".join(
+    workflow = "\n".join(
         f"{index}. {step}" for index, step in enumerate(item["workflow"], 1)
     )
-    guardrails = "\\n".join(f"- {rule}" for rule in item["guardrails"])
+    guardrails = "\n".join(f"- {rule}" for rule in item["guardrails"])
     return (
-        f"---\\nname: {item['id']}\\ndescription: {item['summary']}. Use when a task matches {item['title'].lower()}.\\n---\\n\\n"
-        f"# {item['title']}\\n\\n{item['summary']}.\\n\\n"
-        f"## Workflow\\n{workflow}\\n\\n"
-        f"## Guardrails\\n{guardrails}\\n\\n"
-        "## Verification\\n"
+        f"---\nname: {item['id']}\ndescription: {item['summary']}. Use when a task matches {item['title'].lower()}.\n---\n\n"
+        f"# {item['title']}\n\n{item['summary']}.\n\n"
+        f"## Workflow\n{workflow}\n\n"
+        f"## Guardrails\n{guardrails}\n\n"
+        "## Verification\n"
         "Inspect the actual project and available tools before acting. Follow current official documentation for external products. "
-        "Run relevant tests and report exactly what was verified. Do not claim planned Aura features or unavailable integrations are implemented.\\n"
+        "Run relevant tests and report exactly what was verified. Do not claim planned Aura features or unavailable integrations are implemented.\n"
     )
 
 
