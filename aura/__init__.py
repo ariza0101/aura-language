@@ -8,12 +8,46 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 from pathlib import Path
+import re
 import sys
 from typing import Any, Callable
 
 
 class AuraError(Exception):
-    """An Aura source or runtime error."""
+    """An Aura error with a stable machine-readable diagnostic envelope.
+
+    The human-readable message remains compatible with the 0.1 interpreter.
+    Location is populated when the existing lexer/parser message includes it.
+    """
+
+    def __init__(self, message: str, *, code: str | None = None,
+                 phase: str | None = None, line: int | None = None,
+                 column: int | None = None, source: str | None = None):
+        super().__init__(message)
+        match = re.match(r"^\\[(\\d+):(\\d+)\\] ", message)
+        if match:
+            line = line if line is not None else int(match.group(1))
+            column = column if column is not None else int(match.group(2))
+        self.phase = phase or ("syntax" if match else "runtime")
+        self.code = code or {
+            "lexical": "AURA1000",
+            "syntax": "AURA2000",
+            "runtime": "AURA3000",
+        }.get(self.phase, "AURA0000")
+        self.line = line
+        self.column = column
+        self.source = source
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a stable, JSON-serialisable diagnostic representation."""
+        return {
+            "code": self.code,
+            "phase": self.phase,
+            "message": str(self),
+            "source": self.source,
+            "line": self.line,
+            "column": self.column,
+        }
 
 
 @dataclass(frozen=True)
@@ -78,7 +112,7 @@ class Lexer:
                     if ch != " ":
                         self.add(ch, ch, line, col)
                 else:
-                    raise AuraError(f"[{line}:{col}] Unexpected character {ch!r}")
+                    raise AuraError(f"[{line}:{col}] Unexpected character {ch!r}", phase="lexical")
         self.add("EOF", None, self.line, self.column)
         return self.tokens
 
@@ -99,7 +133,7 @@ class Lexer:
             while self.i < len(self.source) and self.source[self.i].isdigit():
                 self.advance()
             if self.i == exponent_start:
-                raise AuraError(f"[{exponent_line}:{exponent_col}] Expected digits in numeric exponent")
+                raise AuraError(f"[{exponent_line}:{exponent_col}] Expected digits in numeric exponent", phase="lexical")
         raw = self.source[start:self.i]
         self.add("NUMBER", float(raw) if "." in raw or "e" in raw.lower() else int(raw), line, col)
 
@@ -117,7 +151,7 @@ class Lexer:
         while self.i < len(self.source) and self.source[self.i] != quote:
             ch = self.advance()
             if ch == "\n":
-                raise AuraError(f"[{line}:{col}] Newline in string literal")
+                raise AuraError(f"[{line}:{col}] Newline in string literal", phase="lexical")
             if ch == "\\":
                 if self.i >= len(self.source):
                     break
@@ -126,7 +160,7 @@ class Lexer:
             else:
                 chars.append(ch)
         if self.i >= len(self.source):
-            raise AuraError(f"[{line}:{col}] Unterminated string")
+            raise AuraError(f"[{line}:{col}] Unterminated string", phase="lexical")
         self.advance()
         self.add("STRING", "".join(chars), line, col)
 
