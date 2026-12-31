@@ -725,6 +725,10 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
         print("       python -m aura doctor")
+        print("       python -m aura package init DIRECTORY --id ID --name NAME")
+        print("       python -m aura package validate [MANIFEST.json]")
+        print("       python -m aura package lock [DIRECTORY]")
+        print("       python -m aura package install [DIRECTORY] (local paths only)")
         print("       python -m aura agent install [DIRECTORY] [--tools all]")
         print("       python -m aura agent list")
         print("       python -m aura skill list")
