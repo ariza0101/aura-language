@@ -1,6 +1,6 @@
 import pytest
 
-from aura import AuraError, run
+from aura import AuraError, Interpreter, Lexer, run
 
 
 def test_print_and_variables():
@@ -114,3 +114,109 @@ def test_loop_control_and_return_are_rejected_outside_valid_context(source, mess
 def test_for_in_rejects_non_iterable_values():
     with pytest.raises(AuraError, match="requires an iterable"):
         run("for item in 42 { print(item) }")
+
+
+def test_multiline_if_else_keeps_block_separators():
+    output = []
+    source = """
+fn classify(value) {
+    if value > 0 {
+        return "positive"
+    } else {
+        return "not positive"
+    }
+}
+print(classify(3))
+print(classify(0))
+"""
+    run(source, output.append)
+    assert output == ["positive", "not positive"]
+
+
+def test_for_loop_continue_and_break():
+    output = []
+    run("""
+for value in range(0, 8) {
+    if value == 2 { continue }
+    if value == 5 { break }
+    print(value)
+}
+""", output.append)
+    assert output == ["0", "1", "3", "4"]
+
+
+def test_loop_control_cannot_escape_a_function():
+    with pytest.raises(AuraError, match="same function"):
+        run("""
+fn stop() { break }
+let n = 0
+while n < 2 {
+    stop()
+    n = n + 1
+}
+""")
+
+
+def test_nested_loop_break_only_exits_inner_loop():
+    output = []
+    run("""
+for outer in range(1, 3) {
+    for inner in range(1, 4) {
+        if inner == 2 { break }
+        print(outer * 10 + inner)
+    }
+}
+""", output.append)
+    assert output == ["11", "21"]
+
+
+def test_for_loop_variable_does_not_leak():
+    with pytest.raises(AuraError, match="Undefined name"):
+        run('for item in "a" { print(item) }\nprint(item)')
+
+
+def test_boolean_operators_short_circuit():
+    output = []
+    run("""
+fn emit() { print("called") return true }
+let a = false and emit()
+let b = true or emit()
+""", output.append)
+    assert output == []
+
+
+def test_builtin_input_and_type_conversion():
+    interpreter = Interpreter(output=lambda _: None, input_fn=lambda prompt: "42")
+    result = interpreter.run('let answer = int(input("Number: "))\nprint(type(answer))')
+    assert result is None
+
+
+def test_lexer_reports_unexpected_character_location():
+    with pytest.raises(AuraError, match=r"\[2:1\] Unexpected character"):
+        Lexer("let x = 1\n@").scan()
+
+
+def test_lexer_rejects_unterminated_string():
+    with pytest.raises(AuraError, match="Unterminated string"):
+        Lexer('print("unfinished)').scan()
+
+
+def test_runtime_reports_division_by_zero():
+    with pytest.raises(AuraError, match="Invalid operation '/'"):
+        run("print(10 / 0)")
+
+
+def test_runtime_reports_invalid_operand_types():
+    with pytest.raises(AuraError, match="Invalid operation"):
+        run('print("hello" - 2)')
+
+
+def test_duplicate_function_parameters_are_rejected():
+    with pytest.raises(AuraError, match="Duplicate function parameter"):
+        run("fn bad(x, x) { return x }")
+
+
+def test_repl_interpreter_keeps_state_between_runs():
+    interpreter = Interpreter(output=lambda _: None)
+    interpreter.run("let value = 40")
+    assert interpreter.run("value + 2") == 42
