@@ -707,6 +707,9 @@ def run(source: str, output: Callable[[str], None] = print) -> Any:
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "check":
+        from .check import main as check_main
+        return check_main(args[1:])
     if args and args[0] == "package":
         from .packages import main as packages_main
         return packages_main(args[1:])
@@ -724,6 +727,7 @@ def main(argv: list[str] | None = None) -> int:
         return extensions_main(args)
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
+        print("       python -m aura check FILE.aura [FILE.aura ...] (parse only; no execution)")
         print("       python -m aura doctor")
         print("       python -m aura package init DIRECTORY --id ID --name NAME")
         print("       python -m aura package validate [MANIFEST.json]")
