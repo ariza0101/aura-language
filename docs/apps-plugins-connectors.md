@@ -10,11 +10,14 @@ python -m aura apps list --category ai-coding-agents
 python -m aura apps list --status instruction-support
 python -m aura apps show blender
 python -m aura apps show vscode
+python -m aura apps list --search blender
+python -m aura apps list --category video-and-audio
+python -m aura apps categories
 ```
 
 After installing Aura, use `aura apps ...`.
 
-The registry lives in `aura/integrations.json` and is included in the installed Python package. It records each entry's type, category, status, capabilities, limitations, and documentation pointer.
+The registry lives in `aura/integrations.json` and is included in the installed Python package. It records each entry's type, category, status, capabilities, limitations, and documentation pointer. The catalogue currently contains 141 entries spanning developer tools, AI coding agents, games, 3D and animation, video and audio, design, and cloud/data services. Use `--search`, `--category`, `--kind`, and `--status` to filter it.
 
 ## Status meanings
 
@@ -42,6 +45,19 @@ A catalog entry is not an installer, plugin, connector, SDK, or proof of compati
 | Figma | external-connector | Requires a separately connected provider integration |
 
 The VS Code extension currently does not include a language server, semantic diagnostics, autocomplete, formatter, debugger, or refactoring. See [its setup guide](../editors/vscode-aura/README.md). Run `aura apps list` for the complete directory and `aura apps show ID` for details.
+
+## Plugin authoring tools available now
+
+Aura can scaffold and validate plugin and connector manifests without executing third-party code:
+
+```bash
+python -m aura plugin init ./my-plugin --id org.example.plugin --name 'My Plugin'
+python -m aura plugin validate ./my-plugin/aura-plugin.json
+python -m aura connector init ./my-connector --id org.example.connector --name 'My Connector'
+python -m aura connector validate ./my-connector/aura-connector.json
+```
+
+See the [plugin and connector development specification](plugin-and-connector-development.md) and example manifests in `examples/plugins/` and `examples/connectors/`. The validator checks metadata, permissions, relative entry-point paths, host declarations, embedded credentials, and confirmation requirements for write operations. It does not load code, install dependencies, or contact services.
 
 ## Plugin architecture: proposed design
 
@@ -108,4 +124,4 @@ Each adapter must have a real app version, a minimal end-to-end example, failure
 
 ## Current limitations
 
-The registry CLI is implemented, but Aura does not yet have a plugin marketplace, plugin loader, connector runtime, MCP client, app installer, universal AI API, or Blender/game/video integration. AI providers decide whether and how they load project instructions and external connectors.
+The app catalogue, search/filter CLI, manifest scaffolding, and metadata validator are implemented. Aura does not yet have a plugin marketplace, plugin loader, connector runtime, MCP client, app installer, universal AI API, or native Blender/game/video integration. AI providers decide whether and how they load project instructions and external connectors.
