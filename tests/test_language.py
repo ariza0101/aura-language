@@ -484,3 +484,15 @@ print(copied[0])
 def test_slice_rejects_boolean_bounds():
     with pytest.raises(AuraError, match="Slice indexes must be integers"):
         run("let items = [1, 2, 3]\nprint(items[true:])")
+
+
+
+def test_map_identifier_keys_are_string_shorthand_and_variables_still_work():
+    output = []
+    run("""
+let dynamic_key = "runtime"
+let data = {name: "Aura", version: 1, dynamic_key: "value"}
+print(data["name"])
+print(data["runtime"])
+""", output.append)
+    assert output == ["Aura", "value"]
