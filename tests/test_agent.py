@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from aura import main as aura_main
-from aura.agent import ADAPTERS, install, main as agent_main
+from aura.agent import ADAPTERS, DOMAIN_SKILLS, install, main as agent_main
 
 
 def test_install_all_agent_instruction_formats(tmp_path):
@@ -36,7 +36,11 @@ def test_installer_force_replaces_existing_file(tmp_path):
 def test_installer_supports_agent_aliases(tmp_path):
     written, skipped = install(tmp_path, ["codex", "github-copilot", "chatgpt"])
     assert skipped == []
-    assert written == ["AGENTS.md", ".agents/skills/aura-language/SKILL.md", ".github/copilot-instructions.md"]
+    assert "AGENTS.md" in written
+    assert ".github/copilot-instructions.md" in written
+    assert all(f".agents/skills/{name}/SKILL.md" in written for name in DOMAIN_SKILLS)
+    assert all(f".github/skills/{name}/SKILL.md" in written for name in DOMAIN_SKILLS)
+    assert len(written) == 2 * (2 + len(DOMAIN_SKILLS))
 
 
 def test_installer_rejects_unknown_agent(tmp_path):
@@ -60,7 +64,7 @@ def test_agent_cli_lists_supported_formats(capsys):
 def test_agent_cli_installs_selected_formats(tmp_path, capsys):
     assert agent_main(["install", str(tmp_path), "--tools", "codex,claude"]) == 0
     output = capsys.readouterr().out
-    assert "4 written" in output
+    assert f"{2 * (2 + len(DOMAIN_SKILLS))} written" in output
     assert (tmp_path / "AGENTS.md").is_file()
     assert (tmp_path / "CLAUDE.md").is_file()
     assert (tmp_path / ".agents/skills/aura-language/SKILL.md").is_file()
