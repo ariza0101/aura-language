@@ -14,6 +14,9 @@ interpreter and tests are authoritative; roadmap documents are not implementatio
 Aura currently runs on a Python 3.10+ tree-walking interpreter.
 
 - Run a file: python -m aura path/to/file.aura
+- Browse integrations: python -m aura apps list
+- Inspect an integration: python -m aura apps show blender
+- Learn Aura: read docs/learn-aura.md and run examples/academy/01-hello.aura through 07-mini-project.aura
 - Check runtime: python -m aura doctor
 - Interactive shell: python -m aura
 - Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
@@ -29,6 +32,12 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment.
 - Built-ins: print, input, len, type, str, int, float, range, abs, min, max,
   sqrt, append, pop, keys, values, and has.
+
+## Learn Aura step by step
+Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini project. Do not skip running the examples.
+
+## Apps and integrations
+Use `python -m aura apps list` and `python -m aura apps show ID` to inspect the packaged directory. Read docs/apps-plugins-connectors.md. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
 
 ## Small valid example
 ```aura
