@@ -16,7 +16,7 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Run a file: python -m aura path/to/file.aura
 - Browse integrations: python -m aura apps list
 - Inspect an integration: python -m aura apps show blender
-- Learn Aura: read docs/learn-aura.md and run examples/academy/01-hello.aura through 07-mini-project.aura
+- Learn Aura: read docs/learn-aura.md and run examples/academy/01-hello.aura through 12-leaderboard.aura
 - Check runtime: python -m aura doctor
 - Interactive shell: python -m aura
 - Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
@@ -34,10 +34,16 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
   sqrt, append, pop, keys, values, and has.
 
 ## Learn Aura step by step
-Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini project. Do not skip running the examples.
+Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini projects through 12-leaderboard.aura. Do not skip running the examples.
 
 ## Apps and integrations
-Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 328-entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
+Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 526-entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
+
+## Specialist skills
+Use the relevant installed skill before domain work: aura-roblox, game-development, blender-3d, media-production, visual-design, study-learning, software-quality, web-app-development, and ai-tooling. Roblox runtime scripts must be Luau in Roblox Studio; Aura is not a Roblox scripting language. Use the real target application's API and versioned docs for Blender, game engines, CapCut, Premiere, After Effects, DaVinci Resolve, Canva, Photoshop, and other external tools. A catalogue entry is discovery metadata, not a working connector.
+
+## Privacy and secret protection
+Never commit .env files, API keys, tokens, passwords, cookies, private keys, or personal data. Do not paste secrets into prompts, source files, fixtures, or logs. Use environment variables or a secure secret manager, redact sensitive output, and ask before uploading private code/assets to external services. Instructions are not a security boundary.
 
 ## Small valid example
 ```aura
