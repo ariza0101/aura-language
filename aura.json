@@ -69,7 +69,9 @@
   "language_reference": "docs/language.md",
   "examples": [
     "examples/hello.aura",
-    "examples/collections.aura"
+    "examples/collections.aura",
+    "examples/game_inventory.aura",
+    "examples/media_timeline.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -79,6 +81,8 @@
     "python -m aura examples/hello.aura",
     "python -m aura examples/collections.aura",
     "python -m aura doctor",
-    "python -m aura --version"
+    "python -m aura --version",
+    "python -m aura examples/game_inventory.aura",
+    "python -m aura examples/media_timeline.aura"
   ]
 }
