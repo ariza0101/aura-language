@@ -33,6 +33,10 @@ def validate() -> list[str]:
         if isinstance(target, str) and not (ROOT / target).is_file():
             errors.append(f"aura.json points to missing {key}: {target}")
 
+    vscode_extension = manifest.get("vscode_extension")
+    if vscode_extension and not (ROOT / vscode_extension / "package.json").is_file():
+        errors.append(f"Missing VS Code extension package: {vscode_extension}")
+
     for target in manifest.get("examples", []):
         if not (ROOT / target).is_file():
             errors.append(f"Missing Aura example: {target}")
