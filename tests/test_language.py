@@ -66,7 +66,7 @@ def test_wrong_argument_count_is_reported():
 
 def test_comments_and_escaped_strings():
     output = []
-    run('print("line\\nnext") # comment\n', output.append)
+    run('print("line\nnext") # comment\n', output.append)
     assert output == ["line\nnext"]
 
 
@@ -723,10 +723,10 @@ def test_uncaught_throw_becomes_a_clear_aura_runtime_error():
 
 def test_try_catch_handles_throw_from_imported_module(tmp_path):
     module = tmp_path / "bad.aura"
-    module.write_text('throw "module failed"\\n', encoding="utf-8")
+    module.write_text('throw "module failed"\n', encoding="utf-8")
     main_file = tmp_path / "main.aura"
     main_file.write_text(
-        'try { import "bad.aura" as bad } catch problem { print(problem) }\\n',
+        'try { import "bad.aura" as bad } catch problem { print(problem) }\n',
         encoding="utf-8",
     )
     output = []
