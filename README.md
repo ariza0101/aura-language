@@ -62,6 +62,8 @@ python -m aura
 - [Learn Aura: beginner-to-advanced Academy](docs/learn-aura.md)
 - [Apps, plugins, connectors, and SDK architecture](docs/apps-plugins-connectors.md)
 - [Plugin and connector developer guide](docs/plugin-and-connector-development.md)
+- [Plugin manifest JSON Schema](schemas/aura-plugin.schema.json)
+- [Connector manifest JSON Schema](schemas/aura-connector.schema.json)
 - [AI agent quickstart](docs/ai-agent-quickstart.md)
 - [One-command AI agent installer](docs/agent-installer.md)
 - [Quality and test policy](docs/quality-and-test-policy.md)
@@ -78,6 +80,7 @@ python -m aura apps list
 python -m aura apps show blender
 python -m aura apps list --search video
 python -m aura apps categories
+python -m aura apps list --search blender --json
 
 # Create and validate integration manifests
 python -m aura plugin init ./my-plugin --id org.example.plugin --name 'My Plugin'
