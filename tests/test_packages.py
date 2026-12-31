@@ -58,3 +58,18 @@ def test_package_cli_is_dispatched_by_aura(tmp_path):
     from aura import main as aura_main
     assert aura_main(["package", "init", str(tmp_path), "--id", "org.example.cli", "--name", "CLI"]) == 0
     assert aura_main(["package", "validate", str(tmp_path / "aura-package.json")]) == 0
+
+
+def test_package_lock_rejects_symlinked_dependency_escape(tmp_path):
+    root = tmp_path / "workspace"
+    dep_outside = tmp_path / "outside"
+    root.mkdir()
+    assert main(["init", str(root), "--id", "org.example.root", "--name", "Root"]) == 0
+    assert main(["init", str(dep_outside), "--id", "org.example.dep", "--name", "Dependency"]) == 0
+    (root / "vendor").mkdir()
+    (root / "vendor" / "dep").symlink_to(dep_outside, target_is_directory=True)
+    manifest = root / "aura-package.json"
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    data["dependencies"] = {"org.example.dep": "vendor/dep"}
+    manifest.write_text(json.dumps(data), encoding="utf-8")
+    assert main(["lock", str(root)]) == 1
