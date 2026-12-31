@@ -253,26 +253,34 @@ class Parser:
             left = ("name", token.value)
         elif token.kind == "[":
             items = []
+            self.separators()
             if not self.at("]"):
                 items.append(self.expression())
+                self.separators()
                 while self.match(","):
+                    self.separators()
                     if self.at("]"):
                         break
                     items.append(self.expression())
+                    self.separators()
             self.expect("]")
             left = ("list", items)
         elif token.kind == "{":
             entries = []
+            self.separators()
             if not self.at("}"):
                 while True:
                     key = self.expression()
                     self.expect(":", "Expected ':' between map key and value")
                     value = self.expression()
                     entries.append((key, value))
+                    self.separators()
                     if not self.match(","):
                         break
+                    self.separators()
                     if self.at("}"):
                         break
+            self.separators()
             self.expect("}")
             left = ("map", entries)
         elif token.kind == "OP" and token.value in ("-", "!", "not"):
