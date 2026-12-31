@@ -582,9 +582,9 @@ print(floor(-3.1))
 print(ceil(3.1))
 print(ceil(-3.9))
 print(round(3.14159, 2))
-print(round(2.5))
+print(round(2.5))\nprint(round(2.5, 0))
 """, output.append)
-    assert output == ["3", "-4", "4", "-3", "3.14", "2"]
+    assert output == ["3", "-4", "4", "-3", "3.14", "2", "2.0"]
 
 
 @pytest.mark.parametrize("source, message", [
