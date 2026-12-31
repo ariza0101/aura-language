@@ -1,0 +1,10 @@
+# Lesson 6: arrays and maps
+let inventory = ["sword", "shield"]
+append(inventory, "potion")
+let player = {"name": "Ari", "score": 10}
+player["score"] = player["score"] + 5
+for item in inventory {
+    print("Item:", item)
+}
+print("Player:", player["name"])
+print("Score:", player["score"])
