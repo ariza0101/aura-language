@@ -200,3 +200,20 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Aura Review: secure browser-based review, frame-accurate notes, version comparison, and approvals
 - [ ] Aura Hub: permissioned plugin ecosystem, asset/preset libraries, signing, compatibility, and rollback
 - [ ] Validate capture, streaming, simulation, colour, print, XR, accessibility, security, and recovery workflows
+
+
+## 17. Engineering, manufacturing, music, animation, and learning
+
+- [ ] Aura Architect: parametric architecture, BIM, building documentation, coordination, and schedules
+- [ ] Aura Engineer: mechanical, electrical, product design, assemblies, schematics, and engineering drawings
+- [ ] Aura SimLab: FEA/CFD integrations, mechanism analysis, optimisation, and validated result visualisation
+- [ ] Aura Fabricate: 3D printing, mesh repair, slicing integrations, CNC, laser cutting, and nesting
+- [ ] Aura Music: DAW, MIDI, instruments, notation, recording, mixing, and mastering
+- [ ] Aura Podcast: multitrack voice, transcript-linked editing, cleanup, captions, and publishing workflows
+- [ ] Aura Animate 2D: illustration, frame animation, character rigs, lip sync, and stop motion
+- [ ] Aura Storyworld: branching narratives, interactive cinematics, and real-time experiences
+- [ ] Aura Geo: GIS, maps, terrain, point clouds, and coordinate-aware 3D worlds
+- [ ] Aura Learn: accessible interactive lessons, training simulations, and educational media
+- [ ] Aura Brand: design systems, packaging, brand assets, and campaign production
+- [ ] Aura Flow: cross-application workflow automation, project graphs, and auditable job orchestration
+- [ ] Validate formats, geometry, engineering reference cases, audio, animation, GIS, accessibility, and recovery
