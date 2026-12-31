@@ -34,6 +34,14 @@ jobs:
         run: aura --help
       - name: Run Aura doctor
         run: aura doctor
+      - name: Test agent installer CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/aura-agent-smoke"
+          aura agent install "$RUNNER_TEMP/aura-agent-smoke" --tools all
+          test -f "$RUNNER_TEMP/aura-agent-smoke/AGENTS.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/CLAUDE.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.github/copilot-instructions.md"
+          aura agent list
       - name: Check Aura version
         run: aura --version
       - name: Run example program through module CLI
