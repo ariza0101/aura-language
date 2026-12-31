@@ -2,7 +2,7 @@
 
 ## Comments and statements
 
-A comment begins with `#` and continues to the end of the line. Statements are separated by newlines or semicolons. Blocks use braces.
+A comment begins with `#` and continues to the end of the line. Statements are separated by newlines or semicolons. Blocks use braces. Semicolons are supported as statement separators.
 
 ## Values
 
@@ -39,6 +39,27 @@ while i < 3 {
     i = i + 1
 }
 ```
+
+## Iteration and loop control
+
+Use `for name in iterable` to visit each item in a string or iterable value such as the list returned by `range`.
+
+```aura
+for number in range(1, 5) {
+    if number == 2 {
+        continue
+    }
+    if number == 4 {
+        break
+    }
+    print(number)
+}
+```
+
+- `break` exits the nearest active loop.
+- `continue` skips to the next iteration of the nearest active loop.
+- Using `break` or `continue` outside a loop is an error.
+- The existing one-million-iteration guard applies to both loop forms; it is an accidental-infinite-loop guard, not a sandbox.
 
 ## Functions
 
