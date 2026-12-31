@@ -40,6 +40,8 @@ def validate() -> list[str]:
     instruction_files = (
         "AGENTS.md", "CLAUDE.md", "GEMINI.md",
         ".github/copilot-instructions.md", ".cursor/rules/aura.mdc",
+        ".aider.conf.yml", ".roo/rules/aura.md", ".clinerules/01-aura.md",
+        ".windsurf/rules/aura.md", ".continue/rules/aura.md", "llms.txt",
     )
     for target in instruction_files:
         if not (ROOT / target).is_file():
