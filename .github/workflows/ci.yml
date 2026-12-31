@@ -91,6 +91,8 @@ jobs:
         run: aura examples/game_inventory.aura
       - name: Run media timeline example
         run: aura examples/media_timeline.aura
+      - name: Run slicing example
+        run: aura examples/slicing.aura
       - name: Run all Aura Academy lessons
         run: |
           for lesson in examples/academy/*.aura; do
