@@ -12,6 +12,7 @@ Requires Python 3.10 or newer.
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
 python -m aura doctor
+python -m aura check examples/hello.aura
 python -m aura
 ```
 
@@ -23,7 +24,7 @@ The discovery catalogue now tracks **526 external tools across 13 categories**, 
 - Arithmetic, comparisons, and boolean operators
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
 - File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
-- Semicolon or newline statement separators, starter built-ins, command-line runner, and interactive shell
+- Semicolon or newline statement separators, numeric/collection/string built-ins, command-line runner, interactive shell, and parse-only `aura check`
 
 ## AI coding agents and specialist skills
 
@@ -107,6 +108,19 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [One-command AI agent installer](docs/agent-installer.md)
 - [Quality and test policy](docs/quality-and-test-policy.md)
 - [Blender integration status](docs/blender-integration-status.md)
+
+## Aura packages
+
+Aura includes a local-first package manager foundation for creating, validating, locking, and installing local path dependencies:
+
+```bash
+python -m aura package init ./my-library --id org.example.library --name "My Library"
+python -m aura package validate ./my-library/aura-package.json
+python -m aura package lock .
+python -m aura package install .
+```
+
+The lockfile records package versions, manifest hashes, and deterministic source-tree hashes. Symlinked package sources are rejected. Remote registries, downloads, signing, and automatic module-path integration are not implemented yet. See [the package manager guide](docs/package-manager.md).
 
 ## Aura-native AI skills
 
