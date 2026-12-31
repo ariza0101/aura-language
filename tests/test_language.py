@@ -465,7 +465,7 @@ def test_slicing_example_runs(capsys):
         "[outro, credits]",
         "[credits, outro, gameplay, intro]",
         "Language",
-        "rLnaue",
+        "ArLnug",
     ]
 
 
