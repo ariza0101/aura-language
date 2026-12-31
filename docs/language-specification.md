@@ -141,6 +141,14 @@ A match statement evaluates its subject once and checks case expressions from to
 
 Use `elif` for additional conditions after an `if` block. `else if` is also accepted as an equivalent spelling.
 
+## Functional collection operations
+
+- `map(array, callback)` invokes the callback once per item and returns a new array of results.
+- `filter(array, callback)` invokes the callback once per item and returns a new array containing items whose callback result is truthy.
+- `reduce(array, initial, callback)` folds from left to right, passing the accumulator and current item to the callback.
+- All three operations require an array as their first argument. Aura function callbacks use lexical closures and must accept the documented number of arguments.
+- These operations do not mutate their input. Empty `map` and `filter` calls return empty arrays; empty `reduce` returns its initial value.
+
 ## Exceptions
 
 Aura supports explicit thrown values and catching runtime errors:
@@ -187,6 +195,7 @@ try {
 | `has(collection, item_or_key)` | Checks membership in an array, map, or string |
 | `sum(array)` | Adds numeric array items; rejects booleans and non-numeric values |
 | `all(array)`, `any(array)` | Test whether every or at least one item is truthy; empty arrays return true and false respectively |
+| `map(array, callback)`, `filter(array, callback)`, `reduce(array, initial, callback)` | Transform, select, or fold arrays using Aura or supported host callbacks; inputs are not mutated |
 | `upper(value)`, `lower(value)`, `trim(value)` | Uppercase, lowercase, or trim a string |
 | `split(value[, separator])`, `join(separator, array)` | Split a string into an array or join an array of strings |
 | `replace(value, old, new)` | Replace all occurrences of a substring |
