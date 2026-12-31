@@ -154,3 +154,20 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] AI-assisted editing with human review, non-destructive operations, provenance, and licensing safeguards
 - [ ] Hardware-accelerated media pipelines, colour management, codec validation, and real-media test corpus
 - [ ] Collaborative review, versioning, media relinking, cloud rendering, and production delivery workflows
+
+
+## 14. Film, television, and cinematic production
+
+- [ ] Aura Story: screenplay editor, story development, script versions, and production bibles
+- [ ] Aura Board: storyboards, shot lists, previs, and animatics
+- [ ] Aura Production: script breakdowns, budgets, schedules, call sheets, locations, and crew workflows
+- [ ] Aura Dailies: on-set media ingest, checksum verification, proxies, camera reports, and review
+- [ ] Aura Stage: virtual production, real-time environments, camera tracking, and LED-stage integrations
+- [ ] Aura Edit: professional editorial, multicam, conform, turnovers, and timeline interchange
+- [ ] Aura VFX: compositing, tracking, rotoscoping integrations, paint, simulations, and shot management
+- [ ] Aura Animate: character, creature, motion-capture, and cinematic animation workflows
+- [ ] Aura Sound: production sound, ADR, Foley, dialogue, music, mixing, and stems
+- [ ] Aura Colour: managed colour workflows, grading, HDR/SDR, scopes, and finishing
+- [ ] Aura Deliver: QC, cinema/broadcast/streaming packages, captions, masters, and archive
+- [ ] Secure collaboration, rights/consent tracking, AI provenance, and production approvals
+- [ ] Validate interoperability, timecode, sync, colour, audio, deliverables, and real-world production workflows
