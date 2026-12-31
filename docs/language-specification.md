@@ -1,0 +1,145 @@
+# Aura language specification — 0.1 foundation
+
+This document records the behaviour implemented by the current interpreter. It is a versioned description of the existing language, not a promise that future versions will preserve every detail. The executable implementation and conformance tests are authoritative when a discrepancy is found; update this document and tests together.
+
+## Execution model
+
+- Runtime: Python 3.10+.
+- Pipeline: source text → lexer tokens → recursive-descent/precedence-climbing parser → internal syntax tree → tree-walking interpreter.
+- An `Interpreter` instance owns a global environment. Reusing the instance preserves global variables between calls to `run`.
+- The public `run(source, output=print)` helper creates a new interpreter for each call.
+- This implementation is experimental and is not a sandbox. Do not execute untrusted source.
+
+## Lexical rules
+
+- Identifiers begin with a Unicode alphabetic character or underscore; later characters may be alphanumeric or underscore.
+- Keywords: `let fn return if else while for in break continue true false nil and or not`.
+- Integers and decimal floating-point literals are supported. Exponent notation is not implemented.
+- Single- and double-quoted strings are supported.
+- String escapes: `\\n`, `\\r`, `\\t`, `\\\\`, `\\"`, and `\\'`. Unknown escapes currently insert the escaped character without the backslash.
+- `#` begins a comment through the end of the line.
+- Newlines and semicolons separate statements. Newlines are also accepted around entries in array and map literals.
+- Blocks use braces.
+
+## Grammar (EBNF)
+
+The grammar below describes the supported surface syntax. Newline handling is context-sensitive in the current parser; this grammar is intentionally a readable summary, not a parser-generator input.
+
+```ebnf
+program       = { separator }, { statement, { separator } } ;
+separator     = newline | ";" ;
+statement     = let-stmt | fn-stmt | return-stmt | if-stmt
+              | while-stmt | for-stmt | "break" | "continue"
+              | assignment | expression ;
+let-stmt      = "let", identifier, "=", expression ;
+fn-stmt       = "fn", identifier, "(", [ parameters ], ")", block ;
+parameters    = identifier, { ",", identifier } ;
+return-stmt   = "return", [ expression ] ;
+if-stmt       = "if", expression, block, [ "else", block ] ;
+while-stmt    = "while", expression, block ;
+for-stmt      = "for", identifier, "in", expression, block ;
+block         = "{", { separator }, { statement, { separator } }, "}" ;
+assignment    = identifier, "=", expression
+              | postfix-index, "=", expression ;
+expression    = unary, { binary-operator, unary } ;
+unary         = ( "-", "!" | "not" ), unary | postfix ;
+postfix       = primary, { call | index } ;
+call          = "(", [ expression, { ",", expression } ], ")" ;
+index         = "[", expression, "]" ;
+primary       = number | string | "true" | "false" | "nil"
+              | identifier | array | map | "(", expression, ")" ;
+array         = "[", [ expression, { ",", expression }, [ "," ] ], "]" ;
+map           = "{", [ expression, ":", expression,
+                { ",", expression, ":", expression }, [ "," ] ], "}" ;
+```
+
+## Operator precedence
+
+From highest to lowest:
+
+1. Calls and indexing.
+2. Unary `-`, `!`, `not`.
+3. `*`, `/`, `%`.
+4. `+`, `-`.
+5. `<`, `<=`, `>`, `>=`.
+6. `==`, `!=`.
+7. `and`.
+8. `or`.
+
+Binary operators are parsed left-associatively. Assignment is a statement, not an expression.
+
+## Values and semantics
+
+| Aura type | Current runtime representation | Notes |
+|---|---|---|
+| number | Python `int` or `float` | No separate integer-width or overflow contract |
+| string | Python `str` | Indexing returns a one-character string |
+| boolean | Python `bool` | Literals are `true` and `false` |
+| nil | Python `None` | A function without a return produces nil |
+| array | Python `list` | Mutable, zero-based, may contain mixed values |
+| map | Python `dict` | Mutable; keys must be hashable |
+
+Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Other values, including empty arrays and empty maps, are currently truthy.
+
+`and` and `or` short-circuit and currently return booleans. Equality and ordering follow the underlying Python value operations where supported; this is an implementation detail that needs a future language-level definition before a stable 1.0 release.
+
+## Variables, scopes, and functions
+
+- `let name = value` defines or replaces a name in the current environment.
+- `name = value` updates the nearest existing binding. Assigning an undefined name is an error.
+- Conditional and loop bodies execute in child environments.
+- Each `for` iteration receives a child environment containing that iteration's loop variable; the loop variable does not leak into the parent scope.
+- Functions use lexical closures: a function retains the environment in which it was declared.
+- Parameters are local to a call. Duplicate parameter names are rejected.
+- Argument expressions are evaluated before invocation. User-defined functions require an exact argument count.
+- `return` exits the current function; a missing return value is nil.
+- `break` and `continue` apply to the nearest active loop in the same function. They cannot escape across a function boundary.
+
+## Collections
+
+- Arrays use zero-based indexes. Negative indexes follow Python list/string indexing in this version.
+- Maps use key/value pairs and support indexed reads and writes.
+- Nested indexed assignment is supported for arrays and maps.
+- Strings support indexed reads but not indexed assignment.
+- Invalid reads and writes are converted to Aura runtime errors.
+- Map keys must be hashable under the current Python-backed implementation.
+- Array and map literals accept trailing commas and multiline entries.
+
+## Built-ins
+
+| Built-in | Current behaviour |
+|---|---|
+| `print(...values)` | Prints space-separated Aura-formatted values |
+| `input(prompt)` | Reads a line from the host input function |
+| `len(value)` | Length of strings, arrays, or maps |
+| `type(value)` | Returns a simple Aura type label |
+| `str(value)` | Aura-formatted string conversion |
+| `int(value)`, `float(value)` | Host numeric conversions |
+| `range(stop)`, `range(start, stop[, step])` | Returns an array of integers |
+| `abs(value)`, `min(...)`, `max(...)`, `sqrt(value)` | Numeric helpers |
+| `append(array, value)` | Mutates an array and returns it |
+| `pop(array[, index])` | Removes and returns an array item; default index is -1 |
+| `keys(map)`, `values(map)` | Return arrays of map keys or values |
+| `has(collection, item_or_key)` | Checks membership in an array, map, or string |
+
+## Errors and limits
+
+- Lexer and parser errors include line and column for many syntax errors.
+- Runtime errors use `AuraError`; diagnostics do not yet have stable machine-readable codes or full source spans.
+- `while` and `for` loops have a one-million-iteration guard. This is an accidental-infinite-loop guard, not a time, memory, or security sandbox.
+- Host-language implementation details still leak through some conversions, comparisons, and built-ins.
+
+## Explicitly not part of 0.1
+
+Classes, modules/imports, exceptions in Aura syntax, package management, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
+
+## Conformance rule
+
+Every language change must update:
+1. The implementation.
+2. Positive, negative, boundary, and regression tests.
+3. This specification and the beginner reference where relevant.
+4. A runnable `.aura` example for user-facing features.
+5. The agent skill and machine-readable manifest when capabilities change.
+
+Do not promote an item to stable until semantics are specified, cross-version tests pass, compatibility is considered, and the release gates in [the master roadmap](../ROADMAP.md) are satisfied.
