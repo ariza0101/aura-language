@@ -1,6 +1,6 @@
 # Install Aura instructions for AI coding agents
 
-Aura provides one command that writes shared project instructions into a workspace. It supports common instruction-file conventions used by Codex/AGENTS-compatible tools, Claude Code, Gemini CLI, GitHub Copilot, Cursor, Aider, Roo Code, Cline, Windsurf, and Continue.
+Aura provides one command that writes shared project instructions and reusable Aura language skills into a workspace. It supports common instruction-file conventions used by Codex/AGENTS-compatible tools, Claude Code, Gemini CLI, GitHub Copilot, Cursor, Aider, Roo Code, Cline, Windsurf, and Continue.
 
 This is a workspace bootstrapper, not a plugin installer. It cannot install an AI application, change provider settings, grant terminal permissions, or force a provider to load files. Each AI product controls those capabilities.
 
@@ -47,8 +47,8 @@ Review the generated files before using them. The installer never contacts an AI
 
 | Tool convention | Generated file |
 |---|---|
-| Codex and AGENTS-compatible agents; ChatGPT coding agents that read AGENTS.md | AGENTS.md |
-| Claude Code | CLAUDE.md |
+| Codex and AGENTS-compatible agents; ChatGPT coding agents that read AGENTS.md | AGENTS.md and .agents/skills/aura-language/SKILL.md |
+| Claude Code | CLAUDE.md and .claude/skills/aura-language/SKILL.md |
 | Gemini CLI | GEMINI.md |
 | GitHub Copilot | .github/copilot-instructions.md |
 | Cursor | .cursor/rules/aura.mdc |
@@ -59,7 +59,7 @@ Review the generated files before using them. The installer never contacts an AI
 | Continue | .continue/rules/aura.md |
 | LLM discovery | llms.txt |
 
-The generated AGENTS.md is the canonical instruction document. Tool-specific files point agents back to it so the project has one shared engineering policy.
+The generated AGENTS.md is the canonical instruction document. The reusable SKILL.md files teach Aura's implemented syntax, runtime commands, examples, testing workflow, and limitations. Tool-specific files point agents back to the shared policy so the project has one engineering standard.
 
 ## Teach an agent Aura
 
