@@ -1,6 +1,6 @@
 # Instructions for AI coding agents working in Aura
 
-Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/language-specification.md`, `docs/learn-aura.md`, and `docs/apps-plugins-connectors.md` when relevant. For licensing, contributions, security, or releases, read `docs/legal-and-release-policy.md`, `LICENSE`, and the relevant root policy files.
+Read this file first, then `README.md`, `aura.json`, `docs/language.md`, `docs/language-specification.md`, `docs/learn-aura.md`, `docs/ai-agent-setup.md`, and `docs/apps-plugins-connectors.md` when relevant. Load the matching specialist skill from `.agents/skills/`, `.claude/skills/`, or `.github/skills/` before domain work. For licensing, contributions, security, or releases, read `docs/legal-and-release-policy.md`, `LICENSE`, and the relevant root policy files.
 
 ## Non-negotiable workflow
 
@@ -83,7 +83,7 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 
 ## Learning Aura and app directory
 
-- Teach beginners with `docs/learn-aura.md` and the seven runnable lessons in `examples/academy/`.
+- Teach beginners with `docs/learn-aura.md` and the twelve runnable lessons in `examples/academy/`.
 - Inspect app and integration status with `python -m aura apps list` and `python -m aura apps show ID`.
 - Read `docs/apps-plugins-connectors.md` and `docs/plugin-and-connector-development.md` before designing plugins or connectors.
 - Validate metadata with `python -m aura plugin validate FILE` and `python -m aura connector validate FILE`.
@@ -93,10 +93,29 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 
 ## AI and editor interoperability
 
-- Prefer standard project conventions: `AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.aider.conf.yml`, `.roo/rules/`, `.clinerules/`, `.windsurf/rules/`, and `.continue/rules/`, `.agents/skills/`, and `.claude/skills/`.
+- Prefer standard project conventions: `AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.aider.conf.yml`, `.roo/rules/`, `.clinerules/`, `.windsurf/rules/`, and `.continue/rules/`, `.agents/skills/`, `.claude/skills/`, and `.github/skills/`.
 - Do not assume every AI product automatically reads every instruction file. Tell users how to attach or point their agent at `AGENTS.md`.
 - Use the official language reference and examples rather than guessing syntax.
 - When a tool cannot run Aura directly, use the Python package/CLI and report the exact limitation.
+
+## Roblox development
+
+- Roblox runtime scripts must use Luau in Roblox Studio; Roblox does not execute Aura programs.
+- Read `.agents/skills/aura-roblox/SKILL.md` (or the equivalent provider skill) and `examples/roblox/README.md` before Roblox work.
+- Keep server-authoritative state on the server. Validate remote input, rate-limit sensitive actions, and never trust client-provided rewards or permissions.
+- The Roblox starter is a Luau sample with static CI checks; it is not a live Studio bridge and is not executed by Aura.
+
+## Specialist skills
+
+Use the narrowest matching skill: `aura-language`, `aura-roblox`, `game-development`, `blender-3d`, `media-production`, `visual-design`, `study-learning`, `software-quality`, `web-app-development`, or `ai-tooling`. Skills are instructions, not installed applications, connectors, permissions, or a security boundary.
+
+## Secret and privacy protection
+
+- Never commit `.env`, API keys, passwords, tokens, cookies, private keys, or personal data.
+- Do not paste credentials into prompts, source files, examples, tests, or logs.
+- Use environment variables or an approved secret manager; redact sensitive output.
+- Do not upload private source, media, school work, or client data to external AI services without permission.
+- If a secret is committed, revoke/rotate it; removing the visible line does not remove it from Git history.
 
 ## Game, Blender, video, and creative workflows
 
