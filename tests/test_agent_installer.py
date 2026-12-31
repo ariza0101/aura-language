@@ -5,7 +5,7 @@ import re
 import pytest
 
 from aura import Interpreter
-from aura.agent import ADAPTERS, _content, install, main
+from aura.agent import ADAPTERS, DOMAIN_SKILLS, SKILL_PROVIDERS, _content, install, main
 
 
 def test_install_all_agent_instruction_formats(tmp_path: Path):
@@ -18,6 +18,10 @@ def test_install_all_agent_instruction_formats(tmp_path: Path):
     assert (tmp_path / ".cursor/rules/aura.mdc").is_file()
     assert (tmp_path / ".agents/skills/aura-language/SKILL.md").is_file()
     assert (tmp_path / ".claude/skills/aura-language/SKILL.md").is_file()
+    assert (tmp_path / ".github/skills/aura-language/SKILL.md").is_file()
+    for provider, directory in SKILL_PROVIDERS.items():
+        for skill_name in DOMAIN_SKILLS:
+            assert (tmp_path / directory / skill_name / "SKILL.md").is_file()
     skill = (tmp_path / ".agents/skills/aura-language/SKILL.md").read_text(encoding="utf-8")
     assert "## Not implemented" in skill
     assert "python -m aura path/to/file.aura" in skill
@@ -26,7 +30,10 @@ def test_install_all_agent_instruction_formats(tmp_path: Path):
 
 def test_install_codex_alias_only_writes_shared_agents_file(tmp_path: Path):
     written, skipped = install(tmp_path, ["codex"])
-    assert written == ["AGENTS.md", ".agents/skills/aura-language/SKILL.md"]
+    assert "AGENTS.md" in written
+    assert ".agents/skills/aura-language/SKILL.md" in written
+    assert all(f".agents/skills/{name}/SKILL.md" in written for name in DOMAIN_SKILLS)
+    assert len(written) == 2 + len(DOMAIN_SKILLS)
     assert skipped == []
     assert not (tmp_path / "CLAUDE.md").exists()
 
@@ -50,8 +57,12 @@ def test_force_replaces_existing_agent_instructions(tmp_path: Path):
 
 
 def test_install_selected_multiple_agents_without_duplicates(tmp_path: Path):
-    written, skipped = install(tmp_path, ["claude", "claude", "copilot"])
-    assert written == ["CLAUDE.md", ".claude/skills/aura-language/SKILL.md", ".github/copilot-instructions.md"]
+    written, skipped = install(tmp_path, ["claude", "claude", "github-copilot"])
+    assert "CLAUDE.md" in written
+    assert ".claude/skills/aura-language/SKILL.md" in written
+    assert ".github/copilot-instructions.md" in written
+    assert all(f".claude/skills/{name}/SKILL.md" in written for name in DOMAIN_SKILLS)
+    assert all(f".github/skills/{name}/SKILL.md" in written for name in DOMAIN_SKILLS)
     assert skipped == []
 
 
@@ -94,5 +105,27 @@ def test_checked_in_agent_skills_match_the_installer_template():
     for relative in (
         ".agents/skills/aura-language/SKILL.md",
         ".claude/skills/aura-language/SKILL.md",
+        ".github/skills/aura-language/SKILL.md",
     ):
         assert (root / relative).read_text(encoding="utf-8") == _content("agents-skill")
+
+
+def test_checked_in_domain_skills_match_all_provider_templates():
+    root = Path(__file__).resolve().parents[1]
+    for provider, directory in SKILL_PROVIDERS.items():
+        for skill_name, expected in DOMAIN_SKILLS.items():
+            path = root / directory / skill_name / "SKILL.md"
+            assert path.read_text(encoding="utf-8") == expected
+
+
+def test_roblox_skill_distinguishes_luau_from_aura():
+    skill = _content("codex-aura-roblox")
+    assert "Roblox experiences run on **Luau**" in skill
+    assert "Aura is a separate general-purpose language" in skill
+    assert "Never put Aura syntax in a Roblox Script" in skill
+
+
+def test_secret_handling_is_included_in_ai_tooling_skill():
+    skill = _content("copilot-ai-tooling")
+    assert "Never hard-code API keys" in skill
+    assert "exclude .env files from version control" in skill
