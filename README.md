@@ -105,6 +105,18 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [Quality and test policy](docs/quality-and-test-policy.md)
 - [Blender integration status](docs/blender-integration-status.md)
 
+## Aura-native AI skills
+
+The built-in specialist skill packs are executable Aura source under `aura/skillpacks/`. Discover them with:
+
+```bash
+python -m aura skill list
+python -m aura skill show aura-language
+python -m aura skill show ai-agents --json
+```
+
+These 20 Aura-authored skill packs provide structured workflows and guardrails for people and coding agents. They are guidance data, not live external integrations or permission grants.
+
 ## Learn Aura
 
 Start with the [Aura Academy](docs/learn-aura.md), then run the twelve beginner lessons in `examples/academy/`.
@@ -121,6 +133,7 @@ python -m aura apps list --search blender --json
 # Create and validate integration manifests
 python -m aura plugin init ./my-plugin --id org.example.plugin --name 'My Plugin'
 python -m aura plugin validate ./my-plugin/aura-plugin.json
+python -m aura plugin run ./my-plugin/aura-plugin.json
 python -m aura plugin run ./my-plugin/aura-plugin.json
 python -m aura connector init ./my-connector --id org.example.connector --name 'My Connector'
 python -m aura connector validate ./my-connector/aura-connector.json
