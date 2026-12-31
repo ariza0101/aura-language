@@ -3,39 +3,49 @@
   "description": "Aura's integration directory. Catalog entries describe compatibility and roadmap status; they do not install apps or activate connectors.",
   "apps": [
     {
-      "id": "vscode",
-      "name": "Visual Studio Code",
-      "category": "developer-tools",
-      "kind": "editor",
-      "status": "workspace-extension",
-      "summary": "The repository includes a local VS Code extension at editors/vscode-aura with .aura file registration, TextMate syntax highlighting, comment toggling, bracket matching, auto-closing pairs, and basic indentation.",
+      "id": "aseprite",
+      "name": "Aseprite",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Aseprite is an external pixel art and animation application or service that could be used alongside Aura.",
       "capabilities": [
-        "Python development",
-        "test tasks",
-        "repository navigation"
+        "pixel art and animation"
       ],
       "limitations": [
-        "No language server, semantic diagnostics, autocomplete engine, formatter, debugger, or refactoring support yet.",
-        "The extension is not yet published in the VS Code Marketplace; launch it locally with the Extension Development Host or package it as a VSIX."
+        "No native Aura Aseprite adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "editors/vscode-aura/README.md"
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "github",
-      "name": "GitHub",
-      "category": "developer-tools",
-      "kind": "connector",
-      "status": "external-connector",
-      "summary": "Host Aura repositories, issues, pull requests, and CI workflows. A connected AI agent may use its own GitHub connector.",
+      "id": "3ds-max",
+      "name": "Autodesk 3ds Max",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Autodesk 3ds Max is an external 3D modelling and visualization application or service that could be used alongside Aura.",
       "capabilities": [
-        "source hosting",
-        "issues and pull requests",
-        "GitHub Actions CI"
+        "3D modelling and visualization"
       ],
       "limitations": [
-        "Aura runtime does not itself authenticate to GitHub or call GitHub APIs."
+        "No native Aura Autodesk 3ds Max adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/ai-agent-quickstart.md"
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "maya",
+      "name": "Autodesk Maya",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Autodesk Maya is an external 3D modelling and animation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "3D modelling and animation"
+      ],
+      "limitations": [
+        "No native Aura Autodesk Maya adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
       "id": "blender",
@@ -55,6 +65,1573 @@
       "docs": "docs/blender-integration-status.md"
     },
     {
+      "id": "cinema4d",
+      "name": "Cinema 4D",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Cinema 4D is an external 3D motion graphics application or service that could be used alongside Aura.",
+      "capabilities": [
+        "3D motion graphics"
+      ],
+      "limitations": [
+        "No native Aura Cinema 4D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "houdini",
+      "name": "Houdini",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Houdini is an external procedural 3D and VFX application or service that could be used alongside Aura.",
+      "capabilities": [
+        "procedural 3D and VFX"
+      ],
+      "limitations": [
+        "No native Aura Houdini adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Krita is an external digital painting and animation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "digital painting and animation"
+      ],
+      "limitations": [
+        "No native Aura Krita adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "live2d",
+      "name": "Live2D Cubism",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Live2D Cubism is an external 2D character animation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "2D character animation"
+      ],
+      "limitations": [
+        "No native Aura Live2D Cubism adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "marmoset-toolbag",
+      "name": "Marmoset Toolbag",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Marmoset Toolbag is an external 3D baking and presentation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "3D baking and presentation"
+      ],
+      "limitations": [
+        "No native Aura Marmoset Toolbag adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "marvelous-designer",
+      "name": "Marvelous Designer",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Marvelous Designer is an external 3D clothing simulation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "3D clothing simulation"
+      ],
+      "limitations": [
+        "No native Aura Marvelous Designer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "spine",
+      "name": "Spine",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Spine is an external 2D skeletal animation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "2D skeletal animation"
+      ],
+      "limitations": [
+        "No native Aura Spine adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "substance-3d-designer",
+      "name": "Substance 3D Designer",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Substance 3D Designer is an external material authoring application or service that could be used alongside Aura.",
+      "capabilities": [
+        "material authoring"
+      ],
+      "limitations": [
+        "No native Aura Substance 3D Designer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "substance-3d-painter",
+      "name": "Substance 3D Painter",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Substance 3D Painter is an external 3D texturing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "3D texturing"
+      ],
+      "limitations": [
+        "No native Aura Substance 3D Painter adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zbrush",
+      "name": "ZBrush",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "ZBrush is an external digital sculpting application or service that could be used alongside Aura.",
+      "capabilities": [
+        "digital sculpting"
+      ],
+      "limitations": [
+        "No native Aura ZBrush adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate Aider configuration that points to shared project instructions.",
+      "capabilities": [
+        "shared instruction loading"
+      ],
+      "limitations": [
+        "Does not install Aider or connect an AI model."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "amazon-q",
+      "name": "Amazon Q Developer",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Amazon Q Developer is an external AI coding assistant application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI coding assistant"
+      ],
+      "limitations": [
+        "No native Aura Amazon Q Developer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "augment-code",
+      "name": "Augment Code",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Augment Code is an external AI coding assistant application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI coding assistant"
+      ],
+      "limitations": [
+        "No native Aura Augment Code adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Bolt is an external AI web development tool application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI web development tool"
+      ],
+      "limitations": [
+        "No native Aura Bolt adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate CLAUDE.md and a reusable Claude skill in a target workspace.",
+      "capabilities": [
+        "project instructions",
+        "Aura learning skill"
+      ],
+      "limitations": [
+        "Does not install Claude Code or control account and permission settings."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Cline is an external AI coding agent application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI coding agent"
+      ],
+      "limitations": [
+        "No native Aura Cline adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "codex",
+      "name": "Codex and AGENTS-compatible agents",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate AGENTS.md and a reusable skill for compatible agents.",
+      "capabilities": [
+        "project instructions",
+        "Aura learning skill"
+      ],
+      "limitations": [
+        "Agent auto-discovery varies by product and environment."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "continue",
+      "name": "Continue",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Continue is an external open-source AI coding assistant application or service that could be used alongside Aura.",
+      "capabilities": [
+        "open-source AI coding assistant"
+      ],
+      "limitations": [
+        "No native Aura Continue adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate a Cursor project rule.",
+      "capabilities": [
+        "project rules"
+      ],
+      "limitations": [
+        "Does not install Cursor or configure account settings."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate a GEMINI.md project instruction file.",
+      "capabilities": [
+        "project instructions"
+      ],
+      "limitations": [
+        "Does not install Gemini CLI or configure provider permissions."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "gemini-code-assist",
+      "name": "Gemini Code Assist",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Gemini Code Assist is an external AI coding assistant application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI coding assistant"
+      ],
+      "limitations": [
+        "No native Aura Gemini Code Assist adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate repository-level Copilot instructions.",
+      "capabilities": [
+        "repository instructions"
+      ],
+      "limitations": [
+        "Does not install Copilot or guarantee every client reads the file."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Goose is an external open-source AI agent application or service that could be used alongside Aura.",
+      "capabilities": [
+        "open-source AI agent"
+      ],
+      "limitations": [
+        "No native Aura Goose adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Lovable is an external AI app builder application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI app builder"
+      ],
+      "limitations": [
+        "No native Aura Lovable adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "OpenCode is an external terminal AI coding agent application or service that could be used alongside Aura.",
+      "capabilities": [
+        "terminal AI coding agent"
+      ],
+      "limitations": [
+        "No native Aura OpenCode adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "replit",
+      "name": "Replit",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Replit is an external online development platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "online development platform"
+      ],
+      "limitations": [
+        "No native Aura Replit adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "roo-code",
+      "name": "Roo Code",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Roo Code is an external multi-mode coding agent application or service that could be used alongside Aura.",
+      "capabilities": [
+        "multi-mode coding agent"
+      ],
+      "limitations": [
+        "No native Aura Roo Code adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sourcegraph-cody",
+      "name": "Sourcegraph Cody",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Sourcegraph Cody is an external AI coding assistant application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI coding assistant"
+      ],
+      "limitations": [
+        "No native Aura Sourcegraph Cody adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tabnine",
+      "name": "Tabnine",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Tabnine is an external AI code assistant application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI code assistant"
+      ],
+      "limitations": [
+        "No native Aura Tabnine adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "v0",
+      "name": "Vercel v0",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Vercel v0 is an external AI UI generation tool application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI UI generation tool"
+      ],
+      "limitations": [
+        "No native Aura Vercel v0 adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "category": "ai-coding-agents",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Windsurf is an external AI coding IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI coding IDE"
+      ],
+      "limitations": [
+        "No native Aura Windsurf adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Amazon Web Services is an external cloud platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "cloud platform"
+      ],
+      "limitations": [
+        "No native Aura Amazon Web Services adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Cloudflare is an external edge and developer platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "edge and developer platform"
+      ],
+      "limitations": [
+        "No native Aura Cloudflare adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ComfyUI is an external node-based generative media workflow application or service that could be used alongside Aura.",
+      "capabilities": [
+        "node-based generative media workflow"
+      ],
+      "limitations": [
+        "No native Aura ComfyUI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Dropbox is an external cloud file storage application or service that could be used alongside Aura.",
+      "capabilities": [
+        "cloud file storage"
+      ],
+      "limitations": [
+        "No native Aura Dropbox adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "elastic",
+      "name": "Elastic",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Elastic is an external search and observability application or service that could be used alongside Aura.",
+      "capabilities": [
+        "search and observability"
+      ],
+      "limitations": [
+        "No native Aura Elastic adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Firebase is an external app backend platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "app backend platform"
+      ],
+      "limitations": [
+        "No native Aura Firebase adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google Cloud is an external cloud platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "cloud platform"
+      ],
+      "limitations": [
+        "No native Aura Google Cloud adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google Drive is an external cloud file storage application or service that could be used alongside Aura.",
+      "capabilities": [
+        "cloud file storage"
+      ],
+      "limitations": [
+        "No native Aura Google Drive adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Hugging Face is an external AI model and dataset platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "AI model and dataset platform"
+      ],
+      "limitations": [
+        "No native Aura Hugging Face adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jupyter",
+      "name": "Jupyter",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Jupyter is an external interactive computing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "interactive computing"
+      ],
+      "limitations": [
+        "No native Aura Jupyter adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LM Studio is an external local model desktop app application or service that could be used alongside Aura.",
+      "capabilities": [
+        "local model desktop app"
+      ],
+      "limitations": [
+        "No native Aura LM Studio adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Make is an external workflow automation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "workflow automation"
+      ],
+      "limitations": [
+        "No native Aura Make adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft Azure is an external cloud platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "cloud platform"
+      ],
+      "limitations": [
+        "No native Aura Microsoft Azure adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "onedrive",
+      "name": "Microsoft OneDrive",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft OneDrive is an external cloud file storage application or service that could be used alongside Aura.",
+      "capabilities": [
+        "cloud file storage"
+      ],
+      "limitations": [
+        "No native Aura Microsoft OneDrive adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "MongoDB is an external document database application or service that could be used alongside Aura.",
+      "capabilities": [
+        "document database"
+      ],
+      "limitations": [
+        "No native Aura MongoDB adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "MySQL is an external relational database application or service that could be used alongside Aura.",
+      "capabilities": [
+        "relational database"
+      ],
+      "limitations": [
+        "No native Aura MySQL adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "n8n is an external workflow automation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "workflow automation"
+      ],
+      "limitations": [
+        "No native Aura n8n adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Netlify is an external web deployment platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "web deployment platform"
+      ],
+      "limitations": [
+        "No native Aura Netlify adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Ollama is an external local model runtime application or service that could be used alongside Aura.",
+      "capabilities": [
+        "local model runtime"
+      ],
+      "limitations": [
+        "No native Aura Ollama adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PostgreSQL is an external relational database application or service that could be used alongside Aura.",
+      "capabilities": [
+        "relational database"
+      ],
+      "limitations": [
+        "No native Aura PostgreSQL adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Redis is an external in-memory data store application or service that could be used alongside Aura.",
+      "capabilities": [
+        "in-memory data store"
+      ],
+      "limitations": [
+        "No native Aura Redis adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "SQLite is an external embedded database application or service that could be used alongside Aura.",
+      "capabilities": [
+        "embedded database"
+      ],
+      "limitations": [
+        "No native Aura SQLite adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Supabase is an external open-source backend platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "open-source backend platform"
+      ],
+      "limitations": [
+        "No native Aura Supabase adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Vercel is an external web deployment platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "web deployment platform"
+      ],
+      "limitations": [
+        "No native Aura Vercel adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Zapier is an external workflow automation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "workflow automation"
+      ],
+      "limitations": [
+        "No native Aura Zapier adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "adobe-express",
+      "name": "Adobe Express",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Express is an external design and content creation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "design and content creation"
+      ],
+      "limitations": [
+        "No native Aura Adobe Express adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "affinity-designer",
+      "name": "Affinity Designer",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Affinity Designer is an external vector design application or service that could be used alongside Aura.",
+      "capabilities": [
+        "vector design"
+      ],
+      "limitations": [
+        "No native Aura Affinity Designer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "affinity-photo",
+      "name": "Affinity Photo",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Affinity Photo is an external image editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "image editing"
+      ],
+      "limitations": [
+        "No native Aura Affinity Photo adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "affinity-publisher",
+      "name": "Affinity Publisher",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Affinity Publisher is an external page layout application or service that could be used alongside Aura.",
+      "capabilities": [
+        "page layout"
+      ],
+      "limitations": [
+        "No native Aura Affinity Publisher adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Canva is an external visual design platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "visual design platform"
+      ],
+      "limitations": [
+        "No native Aura Canva adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Excalidraw is an external diagramming application or service that could be used alongside Aura.",
+      "capabilities": [
+        "diagramming"
+      ],
+      "limitations": [
+        "No native Aura Excalidraw adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "category": "design",
+      "kind": "connector",
+      "status": "external-connector",
+      "summary": "A connected AI agent may use an available Figma connector to inspect or create design files.",
+      "capabilities": [
+        "design collaboration through provider connector"
+      ],
+      "limitations": [
+        "Aura does not include Figma credentials, API access, or a native connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "framer",
+      "name": "Framer",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Framer is an external web design and publishing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "web design and publishing"
+      ],
+      "limitations": [
+        "No native Aura Framer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "miro",
+      "name": "Miro",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Miro is an external visual collaboration application or service that could be used alongside Aura.",
+      "capabilities": [
+        "visual collaboration"
+      ],
+      "limitations": [
+        "No native Aura Miro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "penpot",
+      "name": "Penpot",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Penpot is an external open-source design platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "open-source design platform"
+      ],
+      "limitations": [
+        "No native Aura Penpot adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sketch",
+      "name": "Sketch",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Sketch is an external interface design application or service that could be used alongside Aura.",
+      "capabilities": [
+        "interface design"
+      ],
+      "limitations": [
+        "No native Aura Sketch adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "webflow",
+      "name": "Webflow",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Webflow is an external visual web development application or service that could be used alongside Aura.",
+      "capabilities": [
+        "visual web development"
+      ],
+      "limitations": [
+        "No native Aura Webflow adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "whimsical",
+      "name": "Whimsical",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Whimsical is an external diagramming and collaboration application or service that could be used alongside Aura.",
+      "capabilities": [
+        "diagramming and collaboration"
+      ],
+      "limitations": [
+        "No native Aura Whimsical adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "netbeans",
+      "name": "Apache NetBeans",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Apache NetBeans is an external IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "IDE"
+      ],
+      "limitations": [
+        "No native Aura Apache NetBeans adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bitbucket",
+      "name": "Bitbucket",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Bitbucket is an external source control platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "source control platform"
+      ],
+      "limitations": [
+        "No native Aura Bitbucket adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Discord is an external community and communication application or service that could be used alongside Aura.",
+      "capabilities": [
+        "community and communication"
+      ],
+      "limitations": [
+        "No native Aura Discord adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Docker is an external container tooling application or service that could be used alongside Aura.",
+      "capabilities": [
+        "container tooling"
+      ],
+      "limitations": [
+        "No native Aura Docker adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse IDE",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Eclipse IDE is an external extensible IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "extensible IDE"
+      ],
+      "limitations": [
+        "No native Aura Eclipse IDE adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "emacs",
+      "name": "Emacs",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Emacs is an external extensible editor application or service that could be used alongside Aura.",
+      "capabilities": [
+        "extensible editor"
+      ],
+      "limitations": [
+        "No native Aura Emacs adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Gitea is an external self-hosted source control application or service that could be used alongside Aura.",
+      "capabilities": [
+        "self-hosted source control"
+      ],
+      "limitations": [
+        "No native Aura Gitea adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "developer-tools",
+      "kind": "connector",
+      "status": "external-connector",
+      "summary": "Host Aura repositories, issues, pull requests, and CI workflows. A connected AI agent may use its own GitHub connector.",
+      "capabilities": [
+        "source hosting",
+        "issues and pull requests",
+        "GitHub Actions CI"
+      ],
+      "limitations": [
+        "Aura runtime does not itself authenticate to GitHub or call GitHub APIs."
+      ],
+      "docs": "docs/ai-agent-quickstart.md"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "GitLab is an external source control and CI platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "source control and CI platform"
+      ],
+      "limitations": [
+        "No native Aura GitLab adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "insomnia",
+      "name": "Insomnia",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Insomnia is an external API client application or service that could be used alongside Aura.",
+      "capabilities": [
+        "API client"
+      ],
+      "limitations": [
+        "No native Aura Insomnia adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "intellij-idea",
+      "name": "IntelliJ IDEA",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "IntelliJ IDEA is an external multi-language IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "multi-language IDE"
+      ],
+      "limitations": [
+        "No native Aura IntelliJ IDEA adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "fleet",
+      "name": "JetBrains Fleet",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "JetBrains Fleet is an external code editor and IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "code editor and IDE"
+      ],
+      "limitations": [
+        "No native Aura JetBrains Fleet adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rider",
+      "name": "JetBrains Rider",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "JetBrains Rider is an external game and .NET IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "game and .NET IDE"
+      ],
+      "limitations": [
+        "No native Aura JetBrains Rider adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jira",
+      "name": "Jira",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Jira is an external issue and project tracking application or service that could be used alongside Aura.",
+      "capabilities": [
+        "issue and project tracking"
+      ],
+      "limitations": [
+        "No native Aura Jira adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Kubernetes is an external container orchestration application or service that could be used alongside Aura.",
+      "capabilities": [
+        "container orchestration"
+      ],
+      "limitations": [
+        "No native Aura Kubernetes adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Linear is an external issue tracking application or service that could be used alongside Aura.",
+      "capabilities": [
+        "issue tracking"
+      ],
+      "limitations": [
+        "No native Aura Linear adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Neovim is an external terminal code editor application or service that could be used alongside Aura.",
+      "capabilities": [
+        "terminal code editor"
+      ],
+      "limitations": [
+        "No native Aura Neovim adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Notion is an external workspace and documentation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "workspace and documentation"
+      ],
+      "limitations": [
+        "No native Aura Notion adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Postman is an external API development and testing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "API development and testing"
+      ],
+      "limitations": [
+        "No native Aura Postman adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pycharm",
+      "name": "PyCharm",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PyCharm is an external Python IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "Python IDE"
+      ],
+      "limitations": [
+        "No native Aura PyCharm adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Slack is an external team communication application or service that could be used alongside Aura.",
+      "capabilities": [
+        "team communication"
+      ],
+      "limitations": [
+        "No native Aura Slack adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sublime-text",
+      "name": "Sublime Text",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Sublime Text is an external code editor application or service that could be used alongside Aura.",
+      "capabilities": [
+        "code editor"
+      ],
+      "limitations": [
+        "No native Aura Sublime Text adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vim",
+      "name": "Vim",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Vim is an external terminal text editor application or service that could be used alongside Aura.",
+      "capabilities": [
+        "terminal text editor"
+      ],
+      "limitations": [
+        "No native Aura Vim adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "visual-studio",
+      "name": "Visual Studio",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Visual Studio is an external IDE and developer environment application or service that could be used alongside Aura.",
+      "capabilities": [
+        "IDE and developer environment"
+      ],
+      "limitations": [
+        "No native Aura Visual Studio adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "developer-tools",
+      "kind": "editor",
+      "status": "workspace-extension",
+      "summary": "The repository includes a local VS Code extension at editors/vscode-aura with .aura file registration, TextMate syntax highlighting, comment toggling, bracket matching, auto-closing pairs, and basic indentation.",
+      "capabilities": [
+        "Python development",
+        "test tasks",
+        "repository navigation"
+      ],
+      "limitations": [
+        "No language server, semantic diagnostics, autocomplete engine, formatter, debugger, or refactoring support yet.",
+        "The extension is not yet published in the VS Code Marketplace; launch it locally with the Extension Development Host or package it as a VSIX."
+      ],
+      "docs": "editors/vscode-aura/README.md"
+    },
+    {
+      "id": "webstorm",
+      "name": "WebStorm",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "WebStorm is an external JavaScript and web IDE application or service that could be used alongside Aura.",
+      "capabilities": [
+        "JavaScript and web IDE"
+      ],
+      "limitations": [
+        "No native Aura WebStorm adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Zed is an external collaborative code editor application or service that could be used alongside Aura.",
+      "capabilities": [
+        "collaborative code editor"
+      ],
+      "limitations": [
+        "No native Aura Zed adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Babylon.js is an external 3D web engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "3D web engine"
+      ],
+      "limitations": [
+        "No native Aura Babylon.js adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Bevy is an external Rust game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "Rust game engine"
+      ],
+      "limitations": [
+        "No native Aura Bevy adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cocos",
+      "name": "Cocos Creator",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Cocos Creator is an external game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "game engine"
+      ],
+      "limitations": [
+        "No native Aura Cocos Creator adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "construct",
+      "name": "Construct",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Construct is an external 2D game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "2D game engine"
+      ],
+      "limitations": [
+        "No native Aura Construct adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cryengine",
+      "name": "CRYENGINE",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "CRYENGINE is an external game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "game engine"
+      ],
+      "limitations": [
+        "No native Aura CRYENGINE adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "defold",
+      "name": "Defold",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Defold is an external game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "game engine"
+      ],
+      "limitations": [
+        "No native Aura Defold adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gamemaker",
+      "name": "GameMaker",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "GameMaker is an external 2D game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "2D game engine"
+      ],
+      "limitations": [
+        "No native Aura GameMaker adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gdevelop",
+      "name": "GDevelop",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "GDevelop is an external no-code and code game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "no-code and code game engine"
+      ],
+      "limitations": [
+        "No native Aura GDevelop adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "godot",
       "name": "Godot",
       "category": "games",
@@ -66,6 +1643,96 @@
       ],
       "limitations": [
         "No Aura Godot adapter or game engine is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "love2d",
+      "name": "LÖVE",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "LÖVE is an external Lua game framework application or service that could be used alongside Aura.",
+      "capabilities": [
+        "Lua game framework"
+      ],
+      "limitations": [
+        "No native Aura LÖVE adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "monogame",
+      "name": "MonoGame",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "MonoGame is an external C# game framework application or service that could be used alongside Aura.",
+      "capabilities": [
+        "C# game framework"
+      ],
+      "limitations": [
+        "No native Aura MonoGame adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Phaser is an external HTML5 game framework application or service that could be used alongside Aura.",
+      "capabilities": [
+        "HTML5 game framework"
+      ],
+      "limitations": [
+        "No native Aura Phaser adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "PlayCanvas is an external web game engine application or service that could be used alongside Aura.",
+      "capabilities": [
+        "web game engine"
+      ],
+      "limitations": [
+        "No native Aura PlayCanvas adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "roblox-studio",
+      "name": "Roblox Studio",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Roblox Studio is an external game creation platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "game creation platform"
+      ],
+      "limitations": [
+        "No native Aura Roblox Studio adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Three.js is an external JavaScript 3D library application or service that could be used alongside Aura.",
+      "capabilities": [
+        "JavaScript 3D library"
+      ],
+      "limitations": [
+        "No native Aura Three.js adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -101,6 +1768,141 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "ableton-live",
+      "name": "Ableton Live",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Ableton Live is an external music production application or service that could be used alongside Aura.",
+      "capabilities": [
+        "music production"
+      ],
+      "limitations": [
+        "No native Aura Ableton Live adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "after-effects",
+      "name": "Adobe After Effects",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe After Effects is an external motion graphics and compositing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "motion graphics and compositing"
+      ],
+      "limitations": [
+        "No native Aura Adobe After Effects adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "audition",
+      "name": "Adobe Audition",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe Audition is an external audio editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "audio editing"
+      ],
+      "limitations": [
+        "No native Aura Adobe Audition adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "illustrator",
+      "name": "Adobe Illustrator",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe Illustrator is an external vector graphics application or service that could be used alongside Aura.",
+      "capabilities": [
+        "vector graphics"
+      ],
+      "limitations": [
+        "No native Aura Adobe Illustrator adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "media-encoder",
+      "name": "Adobe Media Encoder",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe Media Encoder is an external media encoding application or service that could be used alongside Aura.",
+      "capabilities": [
+        "media encoding"
+      ],
+      "limitations": [
+        "No native Aura Adobe Media Encoder adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "photoshop",
+      "name": "Adobe Photoshop",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe Photoshop is an external image editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "image editing"
+      ],
+      "limitations": [
+        "No native Aura Adobe Photoshop adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "premiere-pro",
+      "name": "Adobe Premiere Pro",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe Premiere Pro is an external video editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "video editing"
+      ],
+      "limitations": [
+        "No native Aura Adobe Premiere Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Audacity is an external audio editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "audio editing"
+      ],
+      "limitations": [
+        "No native Aura Audacity adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "capcut",
+      "name": "CapCut",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "CapCut is an external video editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "video editing"
+      ],
+      "limitations": [
+        "No native Aura CapCut adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "davinci-resolve",
       "name": "DaVinci Resolve",
       "category": "video-and-audio",
@@ -114,6 +1916,66 @@
       ],
       "limitations": [
         "No Aura Resolve scripting adapter or media editor is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "final-cut-pro",
+      "name": "Final Cut Pro",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Final Cut Pro is an external video editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "video editing"
+      ],
+      "limitations": [
+        "No native Aura Final Cut Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "fl-studio",
+      "name": "FL Studio",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "FL Studio is an external digital audio workstation application or service that could be used alongside Aura.",
+      "capabilities": [
+        "digital audio workstation"
+      ],
+      "limitations": [
+        "No native Aura FL Studio adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Kdenlive is an external open-source video editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "open-source video editing"
+      ],
+      "limitations": [
+        "No native Aura Kdenlive adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "logic-pro",
+      "name": "Logic Pro",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Logic Pro is an external music production application or service that could be used alongside Aura.",
+      "capabilities": [
+        "music production"
+      ],
+      "limitations": [
+        "No native Aura Logic Pro adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -134,111 +1996,139 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "figma",
-      "name": "Figma",
-      "category": "design",
-      "kind": "connector",
-      "status": "external-connector",
-      "summary": "A connected AI agent may use an available Figma connector to inspect or create design files.",
+      "id": "olive",
+      "name": "Olive",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Olive is an external video editing application or service that could be used alongside Aura.",
       "capabilities": [
-        "design collaboration through provider connector"
+        "video editing"
       ],
       "limitations": [
-        "Aura does not include Figma credentials, API access, or a native connector."
+        "No native Aura Olive adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "claude",
-      "name": "Claude Code",
-      "category": "ai-coding-agents",
-      "kind": "ai-agent",
-      "status": "instruction-support",
-      "summary": "Aura can generate CLAUDE.md and a reusable Claude skill in a target workspace.",
+      "id": "pro-tools",
+      "name": "Pro Tools",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Pro Tools is an external audio production application or service that could be used alongside Aura.",
       "capabilities": [
-        "project instructions",
-        "Aura learning skill"
+        "audio production"
       ],
       "limitations": [
-        "Does not install Claude Code or control account and permission settings."
+        "No native Aura Pro Tools adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/agent-installer.md"
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "codex",
-      "name": "Codex and AGENTS-compatible agents",
-      "category": "ai-coding-agents",
-      "kind": "ai-agent",
-      "status": "instruction-support",
-      "summary": "Aura can generate AGENTS.md and a reusable skill for compatible agents.",
+      "id": "reaper",
+      "name": "REAPER",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "REAPER is an external digital audio workstation application or service that could be used alongside Aura.",
       "capabilities": [
-        "project instructions",
-        "Aura learning skill"
+        "digital audio workstation"
       ],
       "limitations": [
-        "Agent auto-discovery varies by product and environment."
+        "No native Aura REAPER adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/agent-installer.md"
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "copilot",
-      "name": "GitHub Copilot",
-      "category": "ai-coding-agents",
-      "kind": "ai-agent",
-      "status": "instruction-support",
-      "summary": "Aura can generate repository-level Copilot instructions.",
+      "id": "shotcut",
+      "name": "Shotcut",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Shotcut is an external video editing application or service that could be used alongside Aura.",
       "capabilities": [
-        "repository instructions"
+        "video editing"
       ],
       "limitations": [
-        "Does not install Copilot or guarantee every client reads the file."
+        "No native Aura Shotcut adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/agent-installer.md"
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "cursor",
-      "name": "Cursor",
-      "category": "ai-coding-agents",
-      "kind": "ai-agent",
-      "status": "instruction-support",
-      "summary": "Aura can generate a Cursor project rule.",
+      "id": "streamlabs",
+      "name": "Streamlabs",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Streamlabs is an external live streaming application or service that could be used alongside Aura.",
       "capabilities": [
-        "project rules"
+        "live streaming"
       ],
       "limitations": [
-        "Does not install Cursor or configure account settings."
+        "No native Aura Streamlabs adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/agent-installer.md"
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "gemini",
-      "name": "Gemini CLI",
-      "category": "ai-coding-agents",
-      "kind": "ai-agent",
-      "status": "instruction-support",
-      "summary": "Aura can generate a GEMINI.md project instruction file.",
+      "id": "studio-one",
+      "name": "Studio One",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Studio One is an external music production application or service that could be used alongside Aura.",
       "capabilities": [
-        "project instructions"
+        "music production"
       ],
       "limitations": [
-        "Does not install Gemini CLI or configure provider permissions."
+        "No native Aura Studio One adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/agent-installer.md"
+      "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "aider",
-      "name": "Aider",
-      "category": "ai-coding-agents",
-      "kind": "ai-agent",
-      "status": "instruction-support",
-      "summary": "Aura can generate Aider configuration that points to shared project instructions.",
+      "id": "twitch",
+      "name": "Twitch",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Twitch is an external live streaming platform application or service that could be used alongside Aura.",
       "capabilities": [
-        "shared instruction loading"
+        "live streaming platform"
       ],
       "limitations": [
-        "Does not install Aider or connect an AI model."
+        "No native Aura Twitch adapter, plugin, or connector is currently implemented."
       ],
-      "docs": "docs/agent-installer.md"
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vegas-pro",
+      "name": "VEGAS Pro",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "VEGAS Pro is an external video editing application or service that could be used alongside Aura.",
+      "capabilities": [
+        "video editing"
+      ],
+      "limitations": [
+        "No native Aura VEGAS Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "YouTube is an external video publishing platform application or service that could be used alongside Aura.",
+      "capabilities": [
+        "video publishing platform"
+      ],
+      "limitations": [
+        "No native Aura YouTube adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
     }
   ]
 }
