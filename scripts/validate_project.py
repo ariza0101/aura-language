@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def readme_links(markdown: str) -> list[str]:
     """Return local and external Markdown link targets from a document."""
-    return re.findall(r"\\]\\(([^)]+)\\)", markdown)
+    return re.findall(r"\]\(([^)]+)\)", markdown)
 
 
 def validate() -> list[str]:
