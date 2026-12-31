@@ -188,7 +188,10 @@ class Compiler:
                 self.emit("TRUTHY")
                 jump = self.emit("JUMP_IF_FALSE" if operator == "and" else "JUMP_IF_TRUE", -1)
                 self.expression(right); self.emit("TRUTHY")
+                end = self.emit("JUMP", -1)
                 self.patch(jump, len(self.code))
+                self.emit("CONST", operator == "or")
+                self.patch(end, len(self.code))
             else:
                 self.expression(right); self.emit("BINARY", operator)
         elif kind == "call":
