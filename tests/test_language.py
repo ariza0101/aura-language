@@ -362,3 +362,15 @@ def test_index_assignment_rejects_immutable_targets():
 def test_index_assignment_reports_out_of_range():
     with pytest.raises(AuraError, match="Invalid indexed assignment"):
         run("let items = [1]\nitems[4] = 9")
+
+
+def test_cli_doctor_checks_runtime_and_collections(capsys):
+    assert main(["doctor"]) == 0
+    output = capsys.readouterr().out
+    assert "Aura doctor: OK" in output
+    assert "Arrays, maps, and indexed assignment: OK" in output
+
+
+def test_cli_version(capsys):
+    assert main(["--version"]) == 0
+    assert "Aura 0.1.0" in capsys.readouterr().out
