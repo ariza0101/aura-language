@@ -196,7 +196,7 @@ class Parser:
             no = [self.if_statement()]
         elif self.match("ELSE"):
             if self.match("IF"):
-                no = self.if_statement()
+                no = [self.if_statement()]
             else:
                 no = self.block()
         else:
