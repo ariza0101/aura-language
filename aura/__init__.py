@@ -203,8 +203,13 @@ class Parser:
         if self.match("IF"):
             condition = self.expression()
             yes = self.block()
+            saved = self.i
             self.separators()
-            no = self.block() if self.match("ELSE") else []
+            if self.match("ELSE"):
+                no = self.block()
+            else:
+                self.i = saved
+                no = []
             return ("if", condition, yes, no)
         if self.match("WHILE"):
             return ("while", self.expression(), self.block())
