@@ -33,6 +33,8 @@ python -m pip check
 python -m pytest -q
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
+python -m aura examples/game_inventory.aura
+python -m aura examples/media_timeline.aura
 ```
 
 ## Documentation
