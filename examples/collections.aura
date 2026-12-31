@@ -1,0 +1,12 @@
+# Arrays and maps in Aura
+let items = ["sword", "shield"]
+append(items, "potion")
+print(items[0])
+print(pop(items))
+print(len(items))
+
+let player = {"name": "Ari", "level": 7}
+print(player["name"])
+print(player["level"])
+print(has(player, "level"))
+print(keys(player))
