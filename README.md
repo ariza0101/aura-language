@@ -23,7 +23,7 @@ The discovery catalogue now tracks **526 external tools across 13 categories**, 
 
 - Variables, numbers, strings, booleans, nil, arrays, maps, indexed reads/writes, map-key deletion, and array/string slicing
 - Arithmetic, comparisons, boolean operators, and runtime `assert(condition[, message])` checks
-- If/else, while and for-in loops, break/continue, functions, recursion, closures, and basic try/catch exception handling
+- If/else, while and for-in loops, break/continue, functions, recursion, closures, and basic try/catch/finally exception handling
 - File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
 - Semicolon or newline statement separators, numeric/collection/string built-ins, command-line runner, interactive shell, and parse-only `aura check`
 
