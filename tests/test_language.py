@@ -732,3 +732,68 @@ def test_try_catch_handles_throw_from_imported_module(tmp_path):
     output = []
     Interpreter(output=output.append).run_file(main_file)
     assert output == ["module failed"]
+
+
+def test_finally_runs_after_successful_try():
+    output = []
+    run('try { print("body") } finally { print("cleanup") }', output.append)
+    assert output == ["body", "cleanup"]
+
+
+def test_finally_runs_after_catch():
+    output = []
+    run('try { throw "problem" } catch error { print(error) } finally { print("cleanup") }', output.append)
+    assert output == ["problem", "cleanup"]
+
+
+def test_finally_runs_before_function_return_propagates():
+    output = []
+    run('''
+fn value() {
+    try {
+        return 7
+    } finally {
+        print("cleanup")
+    }
+}
+print(value())
+''', output.append)
+    assert output == ["cleanup", "7"]
+
+
+def test_finally_runs_before_loop_break_propagates():
+    output = []
+    run('''
+while true {
+    try {
+        break
+    } finally {
+        print("cleanup")
+    }
+}
+''', output.append)
+    assert output == ["cleanup"]
+
+
+def test_finally_runs_before_uncaught_throw_propagates():
+    output = []
+    with pytest.raises(AuraError, match="Uncaught throw: problem"):
+        run('try { throw "problem" } finally { print("cleanup") }', output.append)
+    assert output == ["cleanup"]
+
+
+def test_finally_error_overrides_pending_throw():
+    with pytest.raises(AuraError, match="Uncaught throw: cleanup"):
+        run('try { throw "original" } finally { throw "cleanup" }')
+
+
+def test_finally_runs_before_uncaught_runtime_error_propagates():
+    output = []
+    with pytest.raises(AuraError, match="Undefined name"):
+        run('try { print(missing_value) } finally { print("cleanup") }', output.append)
+    assert output == ["cleanup"]
+
+
+def test_try_requires_catch_or_finally():
+    with pytest.raises(AuraError, match="Expected 'catch' or 'finally'"):
+        run("try { print(1) }")
