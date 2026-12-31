@@ -190,6 +190,17 @@ class StaticTypeChecker:
                 no_returns = StaticTypeChecker._always_returns(statement[3])
                 if yes_returns and no_returns:
                     return True
+            if kind == "match":
+                cases = statement[2]
+                exhaustive = any(
+                    pattern[0] == "name" and pattern[1] == "_"
+                    for pattern, _body in cases
+                )
+                if exhaustive and all(
+                    StaticTypeChecker._always_returns(body)
+                    for _pattern, body in cases
+                ):
+                    return True
         return False
 
     @staticmethod
