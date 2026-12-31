@@ -15,6 +15,9 @@ def test_registry_is_valid_and_ids_are_unique():
     assert len(ids) >= 10
     assert len(ids) == len(set(ids))
     assert {"vscode", "blender", "github", "claude", "godot"} <= set(ids)
+    vscode = next(entry for entry in registry["apps"] if entry["id"] == "vscode")
+    assert vscode["status"] == "workspace-extension"
+    assert "TextMate syntax highlighting" in vscode["summary"]
 
 
 def test_registry_is_packaged_json():
@@ -50,3 +53,10 @@ def test_all_academy_examples_execute():
         source = example.read_text(encoding="utf-8")
         Interpreter(output=output.append).run(source)
         assert output, f"{example.name} did not produce output"
+
+
+def test_cli_reports_vscode_extension_capabilities(capsys):
+    assert main(["show", "vscode"]) == 0
+    output = capsys.readouterr().out
+    assert "workspace-extension" in output
+    assert "No language server" in output
