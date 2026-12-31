@@ -1015,6 +1015,21 @@ def run(source: str, output: Callable[[str], None] = print) -> Any:
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "vm":
+        from .bytecode import run_source
+        if len(args) != 2:
+            print("Usage: aura vm FILE.aura", file=sys.stderr)
+            return 2
+        path = Path(args[1])
+        try:
+            run_source(path.read_text(encoding="utf-8"), source_name=str(path))
+        except OSError as exc:
+            print(f"aura vm: {exc}", file=sys.stderr)
+            return 2
+        except AuraError as exc:
+            print(f"aura vm: {exc}", file=sys.stderr)
+            return 1
+        return 0
     if args and args[0] == "check":
         from .check import main as check_main
         return check_main(args[1:])
@@ -1044,6 +1059,7 @@ def main(argv: list[str] | None = None) -> int:
         return extensions_main(args)
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
+        print("       python -m aura vm FILE.aura (compile and run on the Aura bytecode VM)")
         print("       python -m aura check FILE.aura [FILE.aura ...] (parse only; no execution)")
         print("       python -m aura fmt [--check] FILE.aura [FILE.aura ...] (format source)")
         print("       python -m aura lint [--fix] FILE.aura [FILE.aura ...] (style checks)")
