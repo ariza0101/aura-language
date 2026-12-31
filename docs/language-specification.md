@@ -143,6 +143,8 @@ print(math.pi_approx)
 | `int(value)`, `float(value)` | Host numeric conversions |
 | `range(stop)`, `range(start, stop[, step])` | Returns an array of integers |
 | `abs(value)`, `min(...)`, `max(...)`, `sqrt(value)` | Numeric helpers |
+| `floor(value)`, `ceil(value)` | Round a number down or up to the nearest integer |
+| `round(value[, digits])` | Round a number to the nearest integer or requested decimal places |
 | `append(array, value)` | Mutates an array and returns it |
 | `pop(array[, index])` | Removes and returns an array item; default index is -1 |
 | `keys(map)`, `values(map)` | Return arrays of map keys or values |
