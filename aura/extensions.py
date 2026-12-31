@@ -20,7 +20,7 @@ ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{2,79}$")
 VERSION_PATTERN = re.compile(r"^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$")
 SECRET_KEYS = {
     "token", "access_token", "refresh_token", "password", "client_secret",
-    "api_key_value", "private_key", "secret_value",
+    "api_key", "api_key_value", "private_key", "secret_value",
 }
 
 
