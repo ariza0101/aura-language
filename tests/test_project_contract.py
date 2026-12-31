@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from scripts.validate_project import ROOT, validate
+from scripts.validate_project import ROOT, readme_links, validate
 
 
 def test_machine_readable_manifest_matches_package():
@@ -33,3 +33,11 @@ def test_manifest_does_not_claim_unimplemented_tools():
 
 def test_repository_contract_and_readme_links_are_valid():
     assert validate() == []
+
+
+def test_readme_link_validator_discovers_documentation_links():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = readme_links(readme)
+    assert len(links) >= 15
+    assert "AGENTS.md" in links
+    assert "docs/ai-agent-quickstart.md" in links
