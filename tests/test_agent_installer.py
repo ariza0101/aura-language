@@ -24,7 +24,7 @@ def test_install_all_agent_instruction_formats(tmp_path: Path):
 
 def test_install_codex_alias_only_writes_shared_agents_file(tmp_path: Path):
     written, skipped = install(tmp_path, ["codex"])
-    assert written == ["AGENTS.md"]
+    assert written == ["AGENTS.md", ".agents/skills/aura-language/SKILL.md"]
     assert skipped == []
     assert not (tmp_path / "CLAUDE.md").exists()
 
