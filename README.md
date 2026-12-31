@@ -61,6 +61,7 @@ python -m aura
 - [Master roadmap](ROADMAP.md)
 - [Learn Aura: beginner-to-advanced Academy](docs/learn-aura.md)
 - [Apps, plugins, connectors, and SDK architecture](docs/apps-plugins-connectors.md)
+- [Plugin and connector developer guide](docs/plugin-and-connector-development.md)
 - [AI agent quickstart](docs/ai-agent-quickstart.md)
 - [One-command AI agent installer](docs/agent-installer.md)
 - [Quality and test policy](docs/quality-and-test-policy.md)
@@ -75,6 +76,14 @@ Start with the [Aura Academy](docs/learn-aura.md), then run the seven beginner l
 ```bash
 python -m aura apps list
 python -m aura apps show blender
+python -m aura apps list --search video
+python -m aura apps categories
+
+# Create and validate integration manifests
+python -m aura plugin init ./my-plugin --id org.example.plugin --name 'My Plugin'
+python -m aura plugin validate ./my-plugin/aura-plugin.json
+python -m aura connector init ./my-connector --id org.example.connector --name 'My Connector'
+python -m aura connector validate ./my-connector/aura-connector.json
 ```
 
 The directory distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
