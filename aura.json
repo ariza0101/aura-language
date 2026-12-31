@@ -41,8 +41,6 @@
     "interactive_shell"
   ],
   "not_implemented_yet": [
-    "array_literal_syntax",
-    "map_literal_syntax",
     "classes",
     "module_imports",
     "static_type_checker",
@@ -56,17 +54,29 @@
   ],
   "agent_instructions": "AGENTS.md",
   "agent_instruction_files": [
-    "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
-    ".cursor/rules/aura.mdc", ".aider.conf.yml", ".roo/rules/aura.md",
-    ".clinerules/01-aura.md", ".windsurf/rules/aura.md", ".continue/rules/aura.md", "llms.txt"
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".github/copilot-instructions.md",
+    ".cursor/rules/aura.mdc",
+    ".aider.conf.yml",
+    ".roo/rules/aura.md",
+    ".clinerules/01-aura.md",
+    ".windsurf/rules/aura.md",
+    ".continue/rules/aura.md",
+    "llms.txt"
   ],
   "language_reference": "docs/language.md",
-  "examples": ["examples/hello.aura"],
+  "examples": [
+    "examples/hello.aura",
+    "examples/collections.aura"
+  ],
   "validation": [
     "python -m compileall -q aura tests",
     "python -m pip check",
     "python -m pytest -q",
     "python -m aura --help",
-    "python -m aura examples/hello.aura"
+    "python -m aura examples/hello.aura",
+    "python -m aura examples/collections.aura"
   ]
 }
