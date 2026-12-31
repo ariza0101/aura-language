@@ -11,6 +11,10 @@
 
 ## Unreleased
 
+- Add `aura agent install` to bootstrap shared Aura instructions for supported AI coding tools.
+- Add `aura agent list` and safe preservation of existing agent instruction files.
+- Add automated tests for agent workspace installation.
+
 - Added `for name in iterable` loops for strings and iterable built-in values.
 - Added `break` and `continue` loop-control statements.
 - Enabled semicolons as statement separators.
