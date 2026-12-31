@@ -1,7 +1,5 @@
 """Repository contract tests for Aura onboarding and documentation."""
 import json
-from pathlib import Path
-
 from scripts.validate_project import ROOT, readme_links, validate
 
 
@@ -41,3 +39,13 @@ def test_readme_link_validator_discovers_documentation_links():
     assert len(links) >= 15
     assert "AGENTS.md" in links
     assert "docs/ai-agent-quickstart.md" in links
+
+
+def test_vscode_workspace_configuration_is_valid_json():
+    for path in (
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        ".vscode/tasks.json",
+        ".vscode/launch.json",
+    ):
+        json.loads((ROOT / path).read_text(encoding="utf-8"))
