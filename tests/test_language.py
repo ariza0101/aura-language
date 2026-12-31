@@ -669,3 +669,8 @@ def test_try_requires_catch_block():
 def test_throw_requires_a_value():
     with pytest.raises(AuraError, match="Expected an expression"):
         run("throw")
+
+
+def test_uncaught_throw_becomes_a_clear_aura_runtime_error():
+    with pytest.raises(AuraError, match="Uncaught throw: boom"):
+        run('throw "boom"')
