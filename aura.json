@@ -64,7 +64,9 @@
     "relative_module_resolution",
     "module_namespaces",
     "module_cache_and_cycle_detection",
-    "array_and_string_slicing"
+    "array_and_string_slicing",
+    "aura_only_plugin_entrypoints",
+    "aura_plugin_scaffolding_and_execution"
   ],
   "not_implemented_yet": [
     "classes",
