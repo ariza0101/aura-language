@@ -114,3 +114,21 @@ Functions capture the environment in which they are declared. Parameters are loc
 ## Limits
 
 This release is a tree-walking interpreter. It has no module system, classes, bytecode VM, native compiler, static type checker, language server, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
+
+
+## Slicing arrays and strings
+
+Use `[start:end]` to select a range. The start is included and the end is excluded. Either bound may be omitted, and an optional second colon adds a step.
+
+```aura
+let clips = ["intro", "gameplay", "outro"]
+print(clips[1:3])  # ["gameplay", "outro"]
+print(clips[:2])   # first two items
+print(clips[1:])   # everything after the first item
+print(clips[::-1]) # reversed copy
+
+let title = "AuraLanguage"
+print(title[4:])   # Language
+```
+
+Slices create a new array or string; they do not modify the original. Bounds and steps must be integers when supplied. A zero step is invalid. Negative bounds and steps follow Python-style slicing rules.
