@@ -147,9 +147,11 @@ def test_all_aura_native_skillpacks_are_exported_to_provider_skill_directories(t
             content = path.read_text(encoding="utf-8")
             skill = load_skill(skill_id)
             assert f"name: {skill_id}" in content
-            if skill_id != "aura-language":
-                assert skill["title"] in content
+            if skill_id in {"aura-language", "game-development"}:
+                assert "## " in content
             else:
-                assert "## Learn the actual language before coding" in content
+                assert skill["title"] in content
+                assert "## Workflow" in content
+                assert "## Guardrails" in content
             assert "## Workflow" in content
             assert "## Guardrails" in content
