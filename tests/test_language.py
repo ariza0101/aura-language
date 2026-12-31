@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from aura import AuraError, Interpreter, Lexer, main, run
@@ -545,5 +547,5 @@ print(contains("AuraLang", "raL"))
     ('starts_with("a", 1)', "starts_with() expects two strings"),
 ])
 def test_string_standard_library_validates_arguments(source, message):
-    with pytest.raises(AuraError, match=message):
+    with pytest.raises(AuraError, match=re.escape(message)):
         run(source)
