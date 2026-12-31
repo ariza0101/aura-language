@@ -25,7 +25,7 @@ class Token:
 
 
 class Lexer:
-    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as"}
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw"}
 
     def __init__(self, source: str):
         self.source = source
@@ -216,6 +216,14 @@ class Parser:
         if self.match("RETURN"):
             value = None if self.at("NEWLINE", ";", "}", "EOF") else self.expression()
             return ("return", value)
+        if self.match("THROW"):
+            return ("throw", self.expression())
+        if self.match("TRY"):
+            body = self.block()
+            self.separators()
+            self.expect("CATCH", "Expected 'catch' after try block")
+            name = self.expect("IDENT", "Expected a catch variable after 'catch'").value
+            return ("try", body, name, self.block())
         if self.match("IF"):
             condition = self.expression()
             yes = self.block()
@@ -392,6 +400,13 @@ class ReturnSignal(Exception):
 class LoopSignal(Exception):
     def __init__(self, kind: str):
         self.kind = kind
+
+
+class AuraThrown(Exception):
+    """An explicit value thrown by Aura source code."""
+
+    def __init__(self, value: Any):
+        self.value = value
 
 
 class Interpreter:
@@ -611,6 +626,8 @@ class Interpreter:
                 raise AuraError("return can only be used inside a function") from signal
             except LoopSignal as signal:
                 raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
+            except AuraThrown as signal:
+                raise AuraError(f"Uncaught throw: {self._stringify(signal.value)}") from signal
         finally:
             self.current_path = previous_path
 
@@ -690,6 +707,19 @@ class Interpreter:
             env.define(stmt[1], Function(stmt[1], stmt[2], stmt[3], env))
         elif kind == "return":
             raise ReturnSignal(None if stmt[1] is None else self.evaluate(stmt[1], env))
+        elif kind == "throw":
+            raise AuraThrown(self.evaluate(stmt[1], env))
+        elif kind == "try":
+            try:
+                self.execute(stmt[1], Environment(env))
+            except AuraThrown as exc:
+                local = Environment(env)
+                local.define(stmt[2], exc.value)
+                self.execute(stmt[3], local)
+            except AuraError as exc:
+                local = Environment(env)
+                local.define(stmt[2], str(exc))
+                self.execute(stmt[3], local)
         elif kind in ("break", "continue"):
             raise LoopSignal(kind)
         elif kind == "if":
