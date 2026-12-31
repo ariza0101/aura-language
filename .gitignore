@@ -8,3 +8,10 @@ build/
 *.egg-info/
 .coverage
 htmlcov/
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.p12
+*.pfx
