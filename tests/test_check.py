@@ -1,5 +1,6 @@
 from aura.check import check_file, main
 from aura import AuraError
+import json
 import pytest
 
 
@@ -37,3 +38,34 @@ def test_check_cli_returns_success_for_all_valid_files(tmp_path, capsys):
     path.write_text("fn add(a, b) { return a + b }\n", encoding="utf-8")
     assert main([str(path)]) == 0
     assert "OK:" in capsys.readouterr().out
+
+
+def test_check_json_reports_success_and_diagnostic_metadata(tmp_path, capsys):
+    valid = tmp_path / "valid.aura"
+    invalid = tmp_path / "invalid.aura"
+    valid.write_text("let value = 2\n", encoding="utf-8")
+    invalid.write_text("let value = }\n", encoding="utf-8")
+
+    assert main(["--json", str(valid), str(invalid)]) == 1
+    report = json.loads(capsys.readouterr().out)
+
+    assert report["files"][0] == {
+        "file": str(valid), "ok": True, "diagnostics": []
+    }
+    diagnostic = report["files"][1]["diagnostics"][0]
+    assert report["files"][1]["ok"] is False
+    assert diagnostic["source"] == str(invalid)
+    assert diagnostic["code"] == "AURA2000"
+    assert diagnostic["phase"] == "syntax"
+    assert diagnostic["line"] == 1
+    assert diagnostic["column"] is not None
+
+
+def test_check_json_reports_read_errors_without_tracebacks(tmp_path, capsys):
+    missing = tmp_path / "missing.aura"
+    assert main(["--json", str(missing)]) == 1
+    report = json.loads(capsys.readouterr().out)
+    diagnostic = report["files"][0]["diagnostics"][0]
+    assert diagnostic["phase"] == "io"
+    assert diagnostic["source"] == str(missing)
+    assert "Cannot read" in diagnostic["message"]
