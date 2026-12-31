@@ -60,7 +60,7 @@ def _content(tool: str) -> str:
     if tool == "agents":
         return AGENT_GUIDE
     if tool == "aider":
-        return "read:\n  - AGENTS.md\n  - README.md\n  - docs/language.md\n"
+        return "read:\n  - AGENTS.md\n"
     if tool == "llms":
         return (
             "# Aura\n\n"
