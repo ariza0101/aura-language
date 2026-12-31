@@ -70,11 +70,19 @@ Aura includes instructions for Codex/AGENTS, Claude, Gemini, GitHub Copilot, Cur
 
 No repository can force every AI product to read its instructions automatically. If your agent does not load `AGENTS.md`, ask it to read that file first.
 
-Install from GitHub:
+Install Aura from GitHub:
 
 ```bash
 python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 ```
+
+Install project instructions for supported AI coding tools:
+
+```bash
+aura agent install /path/to/your/project
+```
+
+This creates shared AGENTS.md and tool-specific instruction files while preserving existing files. It does not install AI apps or force providers to load instructions. See [the agent installer guide](docs/agent-installer.md).
 
 ## VS Code
 
