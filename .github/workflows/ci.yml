@@ -45,6 +45,10 @@ jobs:
           test -f "$RUNNER_TEMP/aura-agent-smoke/AGENTS.md"
           test -f "$RUNNER_TEMP/aura-agent-smoke/CLAUDE.md"
           test -f "$RUNNER_TEMP/aura-agent-smoke/.github/copilot-instructions.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.agents/skills/aura-roblox/SKILL.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.claude/skills/blender-3d/SKILL.md"
+          test -f "$RUNNER_TEMP/aura-agent-smoke/.github/skills/media-production/SKILL.md"
+          aura agent install "$RUNNER_TEMP/aura-agent-smoke" --tools copilot
           aura agent list
       - name: Check Aura version
         run: aura --version
@@ -56,6 +60,9 @@ jobs:
           aura apps show blender
           aura apps show vscode
           aura apps list --category ai-coding-agents
+          aura apps list --category games --search roblox
+          aura apps list --category education-and-learning
+          aura apps list --category video-and-audio --search capcut
           aura apps list --search blender
           aura apps categories
       - name: Validate plugin and connector manifests
