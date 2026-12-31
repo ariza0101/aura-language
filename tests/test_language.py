@@ -1102,5 +1102,5 @@ def test_collection_builtins_validate_arguments():
 def test_collection_builtins_work_in_vm_too():
     from aura.bytecode import run_source
     output = []
-    run_source('print(enumerate(["x", "y"]))\\nprint(sorted([3, 1, 2]))', output.append)
+    run_source('print(enumerate(["x", "y"]))\nprint(sorted([3, 1, 2]))', output.append)
     assert output == ["[[0, x], [1, y]]", "[1, 2, 3]"]
