@@ -1,6 +1,6 @@
 import pytest
 
-from aura import AuraError, Interpreter, Lexer, run
+from aura import AuraError, Interpreter, Lexer, main, run
 
 
 def test_print_and_variables():
@@ -220,3 +220,20 @@ def test_repl_interpreter_keeps_state_between_runs():
     interpreter = Interpreter(output=lambda _: None)
     interpreter.run("let value = 40")
     assert interpreter.run("value + 2") == 42
+
+
+def test_cli_help(capsys):
+    assert main(["--help"]) == 0
+    assert "Usage:" in capsys.readouterr().out
+
+
+def test_cli_missing_file_returns_error(capsys):
+    assert main(["this-file-does-not-exist.aura"]) == 2
+    assert "aura:" in capsys.readouterr().err
+
+
+def test_cli_runs_example_file(capsys):
+    assert main(["examples/hello.aura"]) == 0
+    output = capsys.readouterr().out
+    assert "Hello from Aura!" in output
+    assert "9 squared is 81" in output
