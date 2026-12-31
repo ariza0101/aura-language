@@ -24,7 +24,7 @@ class Token:
 
 
 class Lexer:
-    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "true", "false", "nil", "and", "or", "not"}
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not"}
 
     def __init__(self, source: str):
         self.source = source
@@ -72,7 +72,7 @@ class Lexer:
                 elif ch in "+-*/%<>=!":
                     self.advance()
                     self.add("OP", ch, line, col)
-                elif ch in "(){} ,":
+                elif ch in "(){} ,;[]":
                     self.advance()
                     if ch != " ":
                         self.add(ch, ch, line, col)
@@ -208,6 +208,15 @@ class Parser:
             return ("if", condition, yes, no)
         if self.match("WHILE"):
             return ("while", self.expression(), self.block())
+        if self.match("FOR"):
+            name = self.expect("IDENT", "Expected loop variable after 'for'").value
+            self.expect("IN", "Expected 'in' after loop variable")
+            iterable = self.expression()
+            return ("for", name, iterable, self.block())
+        if self.match("BREAK"):
+            return ("break",)
+        if self.match("CONTINUE"):
+            return ("continue",)
         if self.at("IDENT") and self.tokens[self.i + 1].kind == "OP" and self.tokens[self.i + 1].value == "=":
             name = self.take().value
             self.take()
@@ -296,6 +305,11 @@ class ReturnSignal(Exception):
         self.value = value
 
 
+class LoopSignal(Exception):
+    def __init__(self, kind: str):
+        self.kind = kind
+
+
 class Interpreter:
     def __init__(self, output: Callable[[str], None] = print, input_fn: Callable[[str], str] = input):
         self.output = output
@@ -324,7 +338,12 @@ class Interpreter:
     def run(self, source: str) -> Any:
         tokens = Lexer(source).scan()
         statements = Parser(tokens).program()
-        return self.execute(statements, self.globals)
+        try:
+            return self.execute(statements, self.globals)
+        except ReturnSignal as signal:
+            raise AuraError("return can only be used inside a function") from signal
+        except LoopSignal as signal:
+            raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
 
     def execute(self, statements: list[Any], env: Environment) -> Any:
         result = None
@@ -344,12 +363,35 @@ class Interpreter:
             env.define(stmt[1], Function(stmt[1], stmt[2], stmt[3], env))
         elif kind == "return":
             raise ReturnSignal(None if stmt[1] is None else self.evaluate(stmt[1], env))
+        elif kind in ("break", "continue"):
+            raise LoopSignal(kind)
         elif kind == "if":
             self.execute(stmt[2] if self.truthy(self.evaluate(stmt[1], env)) else stmt[3], Environment(env))
         elif kind == "while":
             iterations = 0
             while self.truthy(self.evaluate(stmt[1], env)):
-                self.execute(stmt[2], Environment(env))
+                try:
+                    self.execute(stmt[2], Environment(env))
+                except LoopSignal as signal:
+                    if signal.kind == "break":
+                        break
+                iterations += 1
+                if iterations > 1_000_000:
+                    raise AuraError("Loop limit exceeded (1,000,000 iterations)")
+        elif kind == "for":
+            try:
+                values = iter(self.evaluate(stmt[2], env))
+            except TypeError as exc:
+                raise AuraError("for-in loop requires an iterable value") from exc
+            iterations = 0
+            for value in values:
+                local = Environment(env)
+                local.define(stmt[1], value)
+                try:
+                    self.execute(stmt[3], local)
+                except LoopSignal as signal:
+                    if signal.kind == "break":
+                        break
                 iterations += 1
                 if iterations > 1_000_000:
                     raise AuraError("Loop limit exceeded (1,000,000 iterations)")
