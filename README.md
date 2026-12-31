@@ -40,6 +40,7 @@ python -m aura
 ## Detailed specifications
 
 - [AI-first language and agent ecosystem](docs/ai-first-ecosystem.md)
+- [Aura agent training and evaluation pack](training/README.md)
 - [Web application platform](docs/web-platform.md)
 - [Games, 3D, animation, and modding](docs/game-3d-animation-modelling.md)
 - [Desktop software and operating systems](docs/software-and-operating-systems.md)
@@ -89,7 +90,7 @@ python -m aura connector init ./my-connector --id org.example.connector --name '
 python -m aura connector validate ./my-connector/aura-connector.json
 ```
 
-The directory distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
+The directory contains 328 entries across 12 categories and distinguishes workspace support, AI-agent instructions, external tools, external connectors, and planned adapters. It does not install external apps or imply that a connector is implemented. See [apps, plugins, and connectors](docs/apps-plugins-connectors.md).
 
 ## Use Aura with coding AIs
 
@@ -110,6 +111,16 @@ aura agent install /path/to/your/project
 ```
 
 This creates shared AGENTS.md, tool-specific instruction files, and reusable SKILL.md guides while preserving existing files. It does not install AI apps or force providers to load instructions. See [the agent installer guide](docs/agent-installer.md).
+
+## Agent training and evaluation
+
+Aura includes a versioned coding-agent task corpus and a runner that validates its records and executes the linked Aura examples:
+
+```bash
+python scripts/run_agent_benchmark.py
+```
+
+This tests the language examples and corpus integrity; it does not fine-tune or train model weights. See [training/README.md](training/README.md).
 
 ## VS Code
 
