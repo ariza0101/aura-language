@@ -153,5 +153,3 @@ def test_all_aura_native_skillpacks_are_exported_to_provider_skill_directories(t
                 assert skill["title"] in content
                 assert "## Workflow" in content
                 assert "## Guardrails" in content
-            assert "## Workflow" in content
-            assert "## Guardrails" in content
