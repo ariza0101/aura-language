@@ -45,6 +45,7 @@ python -m pytest -q
 python -m aura --help
 python -m aura doctor
 python -m aura --version
+aura agent list
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
 python -m aura examples/game_inventory.aura
@@ -67,7 +68,7 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 
 ## AI and editor interoperability
 
-- Prefer standard project conventions: `AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.aider.conf.yml`, `.roo/rules/`, `.clinerules/`, `.windsurf/rules/`, and `.continue/rules/`.
+- Prefer standard project conventions: `AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.aider.conf.yml`, `.roo/rules/`, `.clinerules/`, `.windsurf/rules/`, and `.continue/rules/`, `.agents/skills/`, and `.claude/skills/`.
 - Do not assume every AI product automatically reads every instruction file. Tell users how to attach or point their agent at `AGENTS.md`.
 - Use the official language reference and examples rather than guessing syntax.
 - When a tool cannot run Aura directly, use the Python package/CLI and report the exact limitation.
