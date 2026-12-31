@@ -246,7 +246,12 @@ class VMFunction:
         local = Environment(self.closure)
         for name, value in zip(self.params, args):
             local.define(name, value)
-        return self.vm.run(self.code, environment=local)
+        try:
+            return self.vm.run(self.code, environment=local)
+        except ReturnSignal as signal:
+            return signal.value
+        except LoopSignal as signal:
+            raise AuraError(f"{signal.kind} can only be used inside a loop in the same function") from signal
 
 
 class VirtualMachine:
@@ -490,6 +495,9 @@ def compile_source(source: str, source_name: str = "<source>") -> Bytecode:
 
 def run_source(source: str, output=print, input_fn=input, source_name="<source>") -> Any:
     """Compile Aura source and execute it on the bytecode VM."""
-    return VirtualMachine(output=output, input_fn=input_fn).run(
-        compile_source(source, source_name)
-    )
+    try:
+        return VirtualMachine(output=output, input_fn=input_fn).run(
+            compile_source(source, source_name)
+        )
+    except AuraThrown as signal:
+        raise AuraError(f"Uncaught throw: {Interpreter._stringify(signal.value)}") from signal
