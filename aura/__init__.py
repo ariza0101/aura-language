@@ -434,6 +434,9 @@ class Interpreter:
             "min": min,
             "max": max,
             "sqrt": math.sqrt,
+            "floor": self._floor,
+            "ceil": self._ceil,
+            "round": self._round,
             "append": self._append,
             "pop": self._pop,
             "keys": lambda value: list(value.keys()) if isinstance(value, dict) else self._collection_error("keys", "a map"),
@@ -512,6 +515,27 @@ class Interpreter:
     @staticmethod
     def _collection_error(name: str, expected: str) -> Any:
         raise AuraError(f"{name}() expects {expected}")
+
+    @staticmethod
+    def _numeric_argument(name: str, value: Any) -> int | float:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise AuraError(f"{name}() expects a number")
+        return value
+
+    @staticmethod
+    def _floor(value: Any) -> int:
+        return math.floor(Interpreter._numeric_argument("floor", value))
+
+    @staticmethod
+    def _ceil(value: Any) -> int:
+        return math.ceil(Interpreter._numeric_argument("ceil", value))
+
+    @staticmethod
+    def _round(value: Any, digits: Any = 0) -> int | float:
+        number = Interpreter._numeric_argument("round", value)
+        if isinstance(digits, bool) or not isinstance(digits, int):
+            raise AuraError("round() digits must be an integer")
+        return round(number, digits)
 
     @staticmethod
     def _append(collection: Any, value: Any) -> Any:
