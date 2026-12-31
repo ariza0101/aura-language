@@ -14,6 +14,11 @@ def test_install_all_agent_instruction_formats(tmp_path: Path):
     assert (tmp_path / "CLAUDE.md").is_file()
     assert (tmp_path / ".github/copilot-instructions.md").is_file()
     assert (tmp_path / ".cursor/rules/aura.mdc").is_file()
+    assert (tmp_path / ".agents/skills/aura-language/SKILL.md").is_file()
+    assert (tmp_path / ".claude/skills/aura-language/SKILL.md").is_file()
+    skill = (tmp_path / ".agents/skills/aura-language/SKILL.md").read_text(encoding="utf-8")
+    assert "## Not implemented" in skill
+    assert "python -m aura path/to/file.aura" in skill
     assert "Do not silently replace Aura with Python" in (tmp_path / "AGENTS.md").read_text()
 
 
