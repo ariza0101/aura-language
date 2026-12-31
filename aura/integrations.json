@@ -3,6 +3,36 @@
   "description": "Aura's integration directory. Catalog entries describe compatibility and roadmap status; they do not install apps or activate connectors.",
   "apps": [
     {
+      "id": "armorpaint",
+      "name": "ArmorPaint",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "ArmorPaint is an external 3D texture painting tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D texture painting"
+      ],
+      "limitations": [
+        "No native Aura ArmorPaint adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "arnold-render",
+      "name": "Arnold",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Arnold is an external 3D rendering tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D rendering"
+      ],
+      "limitations": [
+        "No native Aura Arnold adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "aseprite",
       "name": "Aseprite",
       "category": "3d-and-animation",
@@ -29,6 +59,21 @@
       ],
       "limitations": [
         "No native Aura Autodesk 3ds Max adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "fusion-360",
+      "name": "Autodesk Fusion",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Autodesk Fusion is an external CAD and product design tool that could be used alongside Aura.",
+      "capabilities": [
+        "CAD and product design"
+      ],
+      "limitations": [
+        "No native Aura Autodesk Fusion adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -65,6 +110,21 @@
       "docs": "docs/blender-integration-status.md"
     },
     {
+      "id": "cascadeur",
+      "name": "Cascadeur",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Cascadeur is an external 3D animation tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D animation"
+      ],
+      "limitations": [
+        "No native Aura Cascadeur adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "cinema4d",
       "name": "Cinema 4D",
       "category": "3d-and-animation",
@@ -76,6 +136,51 @@
       ],
       "limitations": [
         "No native Aura Cinema 4D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "deepmotion",
+      "name": "DeepMotion",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "DeepMotion is an external AI motion capture tool that could be used alongside Aura.",
+      "capabilities": [
+        "AI motion capture"
+      ],
+      "limitations": [
+        "No native Aura DeepMotion adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "FreeCAD is an external parametric CAD tool that could be used alongside Aura.",
+      "capabilities": [
+        "parametric CAD"
+      ],
+      "limitations": [
+        "No native Aura FreeCAD adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gltf-transform",
+      "name": "glTF Transform",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "glTF Transform is an external 3D asset pipeline tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D asset pipeline"
+      ],
+      "limitations": [
+        "No native Aura glTF Transform adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -155,6 +260,201 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "meshoptimizer",
+      "name": "meshoptimizer",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "meshoptimizer is an external 3D asset optimisation tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D asset optimisation"
+      ],
+      "limitations": [
+        "No native Aura meshoptimizer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "meshroom",
+      "name": "Meshroom",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Meshroom is an external photogrammetry tool that could be used alongside Aura.",
+      "capabilities": [
+        "photogrammetry"
+      ],
+      "limitations": [
+        "No native Aura Meshroom adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unreal-metahuman",
+      "name": "MetaHuman",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "MetaHuman is an external digital humans tool that could be used alongside Aura.",
+      "capabilities": [
+        "digital humans"
+      ],
+      "limitations": [
+        "No native Aura MetaHuman adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mixamo",
+      "name": "Mixamo",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Mixamo is an external character rigging and animation tool that could be used alongside Aura.",
+      "capabilities": [
+        "character rigging and animation"
+      ],
+      "limitations": [
+        "No native Aura Mixamo adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "move-ai",
+      "name": "Move AI",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Move AI is an external markerless motion capture tool that could be used alongside Aura.",
+      "capabilities": [
+        "markerless motion capture"
+      ],
+      "limitations": [
+        "No native Aura Move AI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "octane-render",
+      "name": "OctaneRender",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "OctaneRender is an external GPU rendering tool that could be used alongside Aura.",
+      "capabilities": [
+        "GPU rendering"
+      ],
+      "limitations": [
+        "No native Aura OctaneRender adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "openscad",
+      "name": "OpenSCAD",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "OpenSCAD is an external programmable CAD tool that could be used alongside Aura.",
+      "capabilities": [
+        "programmable CAD"
+      ],
+      "limitations": [
+        "No native Aura OpenSCAD adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "realitycapture",
+      "name": "RealityCapture",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "RealityCapture is an external photogrammetry tool that could be used alongside Aura.",
+      "capabilities": [
+        "photogrammetry"
+      ],
+      "limitations": [
+        "No native Aura RealityCapture adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "renderdoc",
+      "name": "RenderDoc",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "RenderDoc is an external graphics frame debugger tool that could be used alongside Aura.",
+      "capabilities": [
+        "graphics frame debugger"
+      ],
+      "limitations": [
+        "No native Aura RenderDoc adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pixar-renderman",
+      "name": "RenderMan",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "RenderMan is an external production rendering tool that could be used alongside Aura.",
+      "capabilities": [
+        "production rendering"
+      ],
+      "limitations": [
+        "No native Aura RenderMan adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rhino3d",
+      "name": "Rhinoceros 3D",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Rhinoceros 3D is an external NURBS modelling tool that could be used alongside Aura.",
+      "capabilities": [
+        "NURBS modelling"
+      ],
+      "limitations": [
+        "No native Aura Rhinoceros 3D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rokoko",
+      "name": "Rokoko",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Rokoko is an external motion capture tool that could be used alongside Aura.",
+      "capabilities": [
+        "motion capture"
+      ],
+      "limitations": [
+        "No native Aura Rokoko adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sketchup",
+      "name": "SketchUp",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "SketchUp is an external 3D modelling tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D modelling"
+      ],
+      "limitations": [
+        "No native Aura SketchUp adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "spine",
       "name": "Spine",
       "category": "3d-and-animation",
@@ -196,6 +496,36 @@
       ],
       "limitations": [
         "No native Aura Substance 3D Painter adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "usd",
+      "name": "Universal Scene Description",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Universal Scene Description is an external 3D scene interchange tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D scene interchange"
+      ],
+      "limitations": [
+        "No native Aura Universal Scene Description adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vray",
+      "name": "V-Ray",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "V-Ray is an external 3D rendering tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D rendering"
+      ],
+      "limitations": [
+        "No native Aura V-Ray adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -245,6 +575,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "autogen",
+      "name": "AutoGen",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "AutoGen is an external agent framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "agent framework"
+      ],
+      "limitations": [
+        "No native Aura AutoGen adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "automatic1111",
+      "name": "AUTOMATIC1111",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "AUTOMATIC1111 is an external image generation interface tool that could be used alongside Aura.",
+      "capabilities": [
+        "image generation interface"
+      ],
+      "limitations": [
+        "No native Aura AUTOMATIC1111 adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "axolotl",
+      "name": "Axolotl",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Axolotl is an external LLM fine-tuning framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "LLM fine-tuning framework"
+      ],
+      "limitations": [
+        "No native Aura Axolotl adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "azure-ai",
       "name": "Azure AI Foundry",
       "category": "ai-and-creative",
@@ -256,6 +631,36 @@
       ],
       "limitations": [
         "No native Aura Azure AI Foundry integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "CrewAI is an external multi-agent framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "multi-agent framework"
+      ],
+      "limitations": [
+        "No native Aura CrewAI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cvat",
+      "name": "CVAT",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "CVAT is an external computer vision annotation tool that could be used alongside Aura.",
+      "capabilities": [
+        "computer vision annotation"
+      ],
+      "limitations": [
+        "No native Aura CVAT adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -290,6 +695,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "fiftyone",
+      "name": "FiftyOne",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "FiftyOne is an external dataset inspection tool that could be used alongside Aura.",
+      "capabilities": [
+        "dataset inspection"
+      ],
+      "limitations": [
+        "No native Aura FiftyOne adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "flowise",
       "name": "Flowise",
       "category": "ai-and-creative",
@@ -320,6 +740,96 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Hugging Face is an external AI model and dataset platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "AI model and dataset platform"
+      ],
+      "limitations": [
+        "No native Aura Hugging Face adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "invokeai",
+      "name": "InvokeAI",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "InvokeAI is an external generative image workflow tool that could be used alongside Aura.",
+      "capabilities": [
+        "generative image workflow"
+      ],
+      "limitations": [
+        "No native Aura InvokeAI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jax",
+      "name": "JAX",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "JAX is an external numerical computing and ML tool that could be used alongside Aura.",
+      "capabilities": [
+        "numerical computing and ML"
+      ],
+      "limitations": [
+        "No native Aura JAX adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Keras is an external deep learning API tool that could be used alongside Aura.",
+      "capabilities": [
+        "deep learning API"
+      ],
+      "limitations": [
+        "No native Aura Keras adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "kohya-ss",
+      "name": "kohya_ss",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "kohya_ss is an external model fine-tuning tools tool that could be used alongside Aura.",
+      "capabilities": [
+        "model fine-tuning tools"
+      ],
+      "limitations": [
+        "No native Aura kohya_ss adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "label-studio",
+      "name": "Label Studio",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Label Studio is an external data labelling tool that could be used alongside Aura.",
+      "capabilities": [
+        "data labelling"
+      ],
+      "limitations": [
+        "No native Aura Label Studio adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "langchain",
       "name": "LangChain",
       "category": "ai-and-creative",
@@ -335,6 +845,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "LangGraph is an external agent orchestration framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "agent orchestration framework"
+      ],
+      "limitations": [
+        "No native Aura LangGraph adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "llama.cpp is an external local model inference tool that could be used alongside Aura.",
+      "capabilities": [
+        "local model inference"
+      ],
+      "limitations": [
+        "No native Aura llama.cpp adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "llamaindex",
       "name": "LlamaIndex",
       "category": "ai-and-creative",
@@ -346,6 +886,21 @@
       ],
       "limitations": [
         "No native Aura LlamaIndex integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "MLflow is an external ML lifecycle platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "ML lifecycle platform"
+      ],
+      "limitations": [
+        "No native Aura MLflow adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -380,6 +935,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "pydantic-ai",
+      "name": "PydanticAI",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "PydanticAI is an external agent development framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "agent development framework"
+      ],
+      "limitations": [
+        "No native Aura PydanticAI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "PyTorch is an external machine learning framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "machine learning framework"
+      ],
+      "limitations": [
+        "No native Aura PyTorch adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "replicate",
       "name": "Replicate",
       "category": "ai-and-creative",
@@ -391,6 +976,21 @@
       ],
       "limitations": [
         "No native Aura Replicate integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "roboflow",
+      "name": "Roboflow",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Roboflow is an external computer vision platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "computer vision platform"
+      ],
+      "limitations": [
+        "No native Aura Roboflow adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -421,6 +1021,66 @@
       ],
       "limitations": [
         "No native Aura Runway integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "TensorFlow is an external machine learning framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "machine learning framework"
+      ],
+      "limitations": [
+        "No native Aura TensorFlow adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unsloth",
+      "name": "Unsloth",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Unsloth is an external efficient model fine-tuning tool that could be used alongside Aura.",
+      "capabilities": [
+        "efficient model fine-tuning"
+      ],
+      "limitations": [
+        "No native Aura Unsloth adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "vLLM is an external LLM inference engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "LLM inference engine"
+      ],
+      "limitations": [
+        "No native Aura vLLM adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "weights-and-biases",
+      "name": "Weights & Biases",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Weights & Biases is an external ML experiment tracking tool that could be used alongside Aura.",
+      "capabilities": [
+        "ML experiment tracking"
+      ],
+      "limitations": [
+        "No native Aura Weights & Biases adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -802,6 +1462,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "aws-cli",
+      "name": "AWS CLI",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "AWS CLI is an external cloud command line tool that could be used alongside Aura.",
+      "capabilities": [
+        "cloud command line"
+      ],
+      "limitations": [
+        "No native Aura AWS CLI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "azure-cli",
+      "name": "Azure CLI",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Azure CLI is an external cloud command line tool that could be used alongside Aura.",
+      "capabilities": [
+        "cloud command line"
+      ],
+      "limitations": [
+        "No native Aura Azure CLI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "chroma",
       "name": "Chroma",
       "category": "cloud-and-data",
@@ -892,6 +1582,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "digitalocean",
+      "name": "DigitalOcean",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "DigitalOcean is an external cloud infrastructure tool that could be used alongside Aura.",
+      "capabilities": [
+        "cloud infrastructure"
+      ],
+      "limitations": [
+        "No native Aura DigitalOcean adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "dropbox",
       "name": "Dropbox",
       "category": "cloud-and-data",
@@ -937,6 +1642,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "fly-io",
+      "name": "Fly.io",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Fly.io is an external application hosting tool that could be used alongside Aura.",
+      "capabilities": [
+        "application hosting"
+      ],
+      "limitations": [
+        "No native Aura Fly.io adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "bigquery",
       "name": "Google BigQuery",
       "category": "cloud-and-data",
@@ -963,6 +1683,21 @@
       ],
       "limitations": [
         "No native Aura Google Cloud adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gcloud-cli",
+      "name": "Google Cloud CLI",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Google Cloud CLI is an external cloud command line tool that could be used alongside Aura.",
+      "capabilities": [
+        "cloud command line"
+      ],
+      "limitations": [
+        "No native Aura Google Cloud CLI adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1083,6 +1818,21 @@
       ],
       "limitations": [
         "No native Aura Microsoft OneDrive adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "MinIO is an external object storage tool that could be used alongside Aura.",
+      "capabilities": [
+        "object storage"
+      ],
+      "limitations": [
+        "No native Aura MinIO adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1237,6 +1987,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "railway",
+      "name": "Railway",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Railway is an external application hosting tool that could be used alongside Aura.",
+      "capabilities": [
+        "application hosting"
+      ],
+      "limitations": [
+        "No native Aura Railway adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "redis",
       "name": "Redis",
       "category": "cloud-and-data",
@@ -1248,6 +2013,21 @@
       ],
       "limitations": [
         "No native Aura Redis adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "render-platform",
+      "name": "Render",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Render is an external cloud application hosting tool that could be used alongside Aura.",
+      "capabilities": [
+        "cloud application hosting"
+      ],
+      "limitations": [
+        "No native Aura Render adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1537,6 +2317,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "figjam",
+      "name": "FigJam",
+      "category": "design",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "FigJam is an external collaborative whiteboard tool that could be used alongside Aura.",
+      "capabilities": [
+        "collaborative whiteboard"
+      ],
+      "limitations": [
+        "No native Aura FigJam adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "figma",
       "name": "Figma",
       "category": "design",
@@ -1563,6 +2358,21 @@
       ],
       "limitations": [
         "No native Aura Framer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lunacy",
+      "name": "Lunacy",
+      "category": "design",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Lunacy is an external UI design tool tool that could be used alongside Aura.",
+      "capabilities": [
+        "UI design tool"
+      ],
+      "limitations": [
+        "No native Aura Lunacy adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1642,6 +2452,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "ansible",
+      "name": "Ansible",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Ansible is an external automation platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "automation platform"
+      ],
+      "limitations": [
+        "No native Aura Ansible adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "apache-kafka",
+      "name": "Apache Kafka",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Apache Kafka is an external event streaming tool that could be used alongside Aura.",
+      "capabilities": [
+        "event streaming"
+      ],
+      "limitations": [
+        "No native Aura Apache Kafka adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "netbeans",
       "name": "Apache NetBeans",
       "category": "developer-tools",
@@ -1657,6 +2497,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "appwrite",
+      "name": "Appwrite",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Appwrite is an external backend platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "backend platform"
+      ],
+      "limitations": [
+        "No native Aura Appwrite adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Bazel is an external build system tool that could be used alongside Aura.",
+      "capabilities": [
+        "build system"
+      ],
+      "limitations": [
+        "No native Aura Bazel adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "bitbucket",
       "name": "Bitbucket",
       "category": "developer-tools",
@@ -1668,6 +2538,81 @@
       ],
       "limitations": [
         "No native Aura Bitbucket adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Bruno is an external API client tool that could be used alongside Aura.",
+      "capabilities": [
+        "API client"
+      ],
+      "limitations": [
+        "No native Aura Bruno adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "buildkite",
+      "name": "Buildkite",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Buildkite is an external CI platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "CI platform"
+      ],
+      "limitations": [
+        "No native Aura Buildkite adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "circleci",
+      "name": "CircleCI",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "CircleCI is an external CI platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "CI platform"
+      ],
+      "limitations": [
+        "No native Aura CircleCI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "ClickHouse is an external analytics database tool that could be used alongside Aura.",
+      "capabilities": [
+        "analytics database"
+      ],
+      "limitations": [
+        "No native Aura ClickHouse adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "CMake is an external build system tool that could be used alongside Aura.",
+      "capabilities": [
+        "build system"
+      ],
+      "limitations": [
+        "No native Aura CMake adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1698,6 +2643,21 @@
       ],
       "limitations": [
         "No native Aura Docker adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "DuckDB is an external analytical database tool that could be used alongside Aura.",
+      "capabilities": [
+        "analytical database"
+      ],
+      "limitations": [
+        "No native Aura DuckDB adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1779,6 +2739,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "graphql",
+      "name": "GraphQL",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "GraphQL is an external API query language tool that could be used alongside Aura.",
+      "capabilities": [
+        "API query language"
+      ],
+      "limitations": [
+        "No native Aura GraphQL adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Helix is an external text editor tool that could be used alongside Aura.",
+      "capabilities": [
+        "text editor"
+      ],
+      "limitations": [
+        "No native Aura Helix adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "insomnia",
       "name": "Insomnia",
       "category": "developer-tools",
@@ -1805,6 +2795,36 @@
       ],
       "limitations": [
         "No native Aura IntelliJ IDEA adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jetbrains-idea",
+      "name": "IntelliJ IDEA",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "IntelliJ IDEA is an external IDE tool that could be used alongside Aura.",
+      "capabilities": [
+        "IDE"
+      ],
+      "limitations": [
+        "No native Aura IntelliJ IDEA adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Jenkins is an external CI automation tool that could be used alongside Aura.",
+      "capabilities": [
+        "CI automation"
+      ],
+      "limitations": [
+        "No native Aura Jenkins adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1884,6 +2904,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "meson",
+      "name": "Meson",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Meson is an external build system tool that could be used alongside Aura.",
+      "capabilities": [
+        "build system"
+      ],
+      "limitations": [
+        "No native Aura Meson adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Neon is an external serverless Postgres tool that could be used alongside Aura.",
+      "capabilities": [
+        "serverless Postgres"
+      ],
+      "limitations": [
+        "No native Aura Neon adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "neovim",
       "name": "Neovim",
       "category": "developer-tools",
@@ -1895,6 +2945,36 @@
       ],
       "limitations": [
         "No native Aura Neovim adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ninja-build",
+      "name": "Ninja",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Ninja is an external build system tool that could be used alongside Aura.",
+      "capabilities": [
+        "build system"
+      ],
+      "limitations": [
+        "No native Aura Ninja adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "nix",
+      "name": "Nix",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Nix is an external reproducible build system tool that could be used alongside Aura.",
+      "capabilities": [
+        "reproducible build system"
+      ],
+      "limitations": [
+        "No native Aura Nix adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1914,6 +2994,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "openapi",
+      "name": "OpenAPI",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "OpenAPI is an external API specification tool that could be used alongside Aura.",
+      "capabilities": [
+        "API specification"
+      ],
+      "limitations": [
+        "No native Aura OpenAPI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pocketbase",
+      "name": "PocketBase",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "PocketBase is an external backend platform tool that could be used alongside Aura.",
+      "capabilities": [
+        "backend platform"
+      ],
+      "limitations": [
+        "No native Aura PocketBase adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "podman",
+      "name": "Podman",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Podman is an external container engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "container engine"
+      ],
+      "limitations": [
+        "No native Aura Podman adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "postman",
       "name": "Postman",
       "category": "developer-tools",
@@ -1929,6 +3054,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "pulumi",
+      "name": "Pulumi",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Pulumi is an external infrastructure as code tool that could be used alongside Aura.",
+      "capabilities": [
+        "infrastructure as code"
+      ],
+      "limitations": [
+        "No native Aura Pulumi adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "pycharm",
       "name": "PyCharm",
       "category": "developer-tools",
@@ -1940,6 +3080,21 @@
       ],
       "limitations": [
         "No native Aura PyCharm adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "RabbitMQ is an external message broker tool that could be used alongside Aura.",
+      "capabilities": [
+        "message broker"
+      ],
+      "limitations": [
+        "No native Aura RabbitMQ adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1970,6 +3125,36 @@
       ],
       "limitations": [
         "No native Aura Sublime Text adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "swagger",
+      "name": "Swagger",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Swagger is an external API tooling tool that could be used alongside Aura.",
+      "capabilities": [
+        "API tooling"
+      ],
+      "limitations": [
+        "No native Aura Swagger adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Terraform is an external infrastructure as code tool that could be used alongside Aura.",
+      "capabilities": [
+        "infrastructure as code"
+      ],
+      "limitations": [
+        "No native Aura Terraform adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2052,6 +3237,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "armory3d",
+      "name": "Armory3D",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Armory3D is an external Blender-based game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "Blender-based game engine"
+      ],
+      "limitations": [
+        "No native Aura Armory3D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "babylonjs",
       "name": "Babylon.js",
       "category": "games",
@@ -2097,6 +3297,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "cocos-creator",
+      "name": "Cocos Creator",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Cocos Creator is an external game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "game engine"
+      ],
+      "limitations": [
+        "No native Aura Cocos Creator adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "construct",
       "name": "Construct",
       "category": "games",
@@ -2108,6 +3323,21 @@
       ],
       "limitations": [
         "No native Aura Construct adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "construct-3",
+      "name": "Construct 3",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Construct 3 is an external 2D game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "2D game engine"
+      ],
+      "limitations": [
+        "No native Aura Construct 3 adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2138,6 +3368,36 @@
       ],
       "limitations": [
         "No native Aura Defold adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "flax-engine",
+      "name": "Flax Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Flax Engine is an external game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "game engine"
+      ],
+      "limitations": [
+        "No native Aura Flax Engine adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "fyrox",
+      "name": "Fyrox",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Fyrox is an external Rust game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "Rust game engine"
+      ],
+      "limitations": [
+        "No native Aura Fyrox adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2187,6 +3447,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "inkle",
+      "name": "ink",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "ink is an external interactive narrative scripting tool that could be used alongside Aura.",
+      "capabilities": [
+        "interactive narrative scripting"
+      ],
+      "limitations": [
+        "No native Aura ink adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ldtk",
+      "name": "LDtk",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "LDtk is an external 2D level editor tool that could be used alongside Aura.",
+      "capabilities": [
+        "2D level editor"
+      ],
+      "limitations": [
+        "No native Aura LDtk adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "libgdx",
+      "name": "libGDX",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "libGDX is an external Java game framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "Java game framework"
+      ],
+      "limitations": [
+        "No native Aura libGDX adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "love2d",
       "name": "LÖVE",
       "category": "games",
@@ -2213,6 +3518,36 @@
       ],
       "limitations": [
         "No native Aura MonoGame adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ogmo-editor",
+      "name": "Ogmo Editor",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Ogmo Editor is an external 2D level editor tool that could be used alongside Aura.",
+      "capabilities": [
+        "2D level editor"
+      ],
+      "limitations": [
+        "No native Aura Ogmo Editor adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "o3de",
+      "name": "Open 3D Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Open 3D Engine is an external open-source 3D game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "open-source 3D game engine"
+      ],
+      "limitations": [
+        "No native Aura Open 3D Engine adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2247,6 +3582,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "pygame",
+      "name": "Pygame",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Pygame is an external Python game framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "Python game framework"
+      ],
+      "limitations": [
+        "No native Aura Pygame adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "raylib",
+      "name": "raylib",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "raylib is an external game programming library tool that could be used alongside Aura.",
+      "capabilities": [
+        "game programming library"
+      ],
+      "limitations": [
+        "No native Aura raylib adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "renpy",
+      "name": "Ren'Py",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Ren'Py is an external visual novel engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "visual novel engine"
+      ],
+      "limitations": [
+        "No native Aura Ren'Py adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "roblox-studio",
       "name": "Roblox Studio",
       "category": "games",
@@ -2262,6 +3642,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "rpg-maker",
+      "name": "RPG Maker",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "RPG Maker is an external role-playing game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "role-playing game engine"
+      ],
+      "limitations": [
+        "No native Aura RPG Maker adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "stride",
+      "name": "Stride Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Stride Engine is an external game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "game engine"
+      ],
+      "limitations": [
+        "No native Aura Stride Engine adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "threejs",
       "name": "Three.js",
       "category": "games",
@@ -2273,6 +3683,66 @@
       ],
       "limitations": [
         "No native Aura Three.js adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tiled",
+      "name": "Tiled",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Tiled is an external tile map editor tool that could be used alongside Aura.",
+      "capabilities": [
+        "tile map editor"
+      ],
+      "limitations": [
+        "No native Aura Tiled adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "torque3d",
+      "name": "Torque3D",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Torque3D is an external open-source game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "open-source game engine"
+      ],
+      "limitations": [
+        "No native Aura Torque3D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "trenchbroom",
+      "name": "TrenchBroom",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "TrenchBroom is an external level editor tool that could be used alongside Aura.",
+      "capabilities": [
+        "level editor"
+      ],
+      "limitations": [
+        "No native Aura TrenchBroom adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "twine",
+      "name": "Twine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Twine is an external interactive story editor tool that could be used alongside Aura.",
+      "capabilities": [
+        "interactive story editor"
+      ],
+      "limitations": [
+        "No native Aura Twine adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2304,6 +3774,36 @@
       ],
       "limitations": [
         "No Aura Unreal plugin or bridge is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "urho3d",
+      "name": "Urho3D",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Urho3D is an external 3D game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D game engine"
+      ],
+      "limitations": [
+        "No native Aura Urho3D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "wicked-engine",
+      "name": "Wicked Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Wicked Engine is an external 3D game engine tool that could be used alongside Aura.",
+      "capabilities": [
+        "3D game engine"
+      ],
+      "limitations": [
+        "No native Aura Wicked Engine adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2668,6 +4168,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "hypothesis",
+      "name": "Hypothesis",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Hypothesis is an external property-based testing tool that could be used alongside Aura.",
+      "capabilities": [
+        "property-based testing"
+      ],
+      "limitations": [
+        "No native Aura Hypothesis adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Jest is an external JavaScript test runner tool that could be used alongside Aura.",
+      "capabilities": [
+        "JavaScript test runner"
+      ],
+      "limitations": [
+        "No native Aura Jest adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "k6",
+      "name": "k6",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "k6 is an external load testing tool that could be used alongside Aura.",
+      "capabilities": [
+        "load testing"
+      ],
+      "limitations": [
+        "No native Aura k6 adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "launchdarkly",
       "name": "LaunchDarkly",
       "category": "testing-and-quality",
@@ -2679,6 +4224,36 @@
       ],
       "limitations": [
         "No native Aura LaunchDarkly integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "locust",
+      "name": "Locust",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Locust is an external load testing tool that could be used alongside Aura.",
+      "capabilities": [
+        "load testing"
+      ],
+      "limitations": [
+        "No native Aura Locust adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "owasp-zap",
+      "name": "OWASP ZAP",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "OWASP ZAP is an external web security testing tool that could be used alongside Aura.",
+      "capabilities": [
+        "web security testing"
+      ],
+      "limitations": [
+        "No native Aura OWASP ZAP adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2743,6 +4318,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Semgrep is an external static analysis tool that could be used alongside Aura.",
+      "capabilities": [
+        "static analysis"
+      ],
+      "limitations": [
+        "No native Aura Semgrep adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "sentry",
       "name": "Sentry",
       "category": "testing-and-quality",
@@ -2784,6 +4374,36 @@
       ],
       "limitations": [
         "No native Aura Testmo integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Trivy is an external security scanning tool that could be used alongside Aura.",
+      "capabilities": [
+        "security scanning"
+      ],
+      "limitations": [
+        "No native Aura Trivy adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Vitest is an external JavaScript test runner tool that could be used alongside Aura.",
+      "capabilities": [
+        "JavaScript test runner"
+      ],
+      "limitations": [
+        "No native Aura Vitest adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2893,6 +4513,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "adobe-premiere-pro",
+      "name": "Adobe Premiere Pro",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Adobe Premiere Pro is an external video editing tool that could be used alongside Aura.",
+      "capabilities": [
+        "video editing"
+      ],
+      "limitations": [
+        "No native Aura Adobe Premiere Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "audacity",
       "name": "Audacity",
       "category": "video-and-audio",
@@ -2940,6 +4575,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "elgato-stream-deck",
+      "name": "Elgato Stream Deck",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Elgato Stream Deck is an external stream control hardware and software tool that could be used alongside Aura.",
+      "capabilities": [
+        "stream control hardware and software"
+      ],
+      "limitations": [
+        "No native Aura Elgato Stream Deck adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "FFmpeg is an external media processing toolkit tool that could be used alongside Aura.",
+      "capabilities": [
+        "media processing toolkit"
+      ],
+      "limitations": [
+        "No native Aura FFmpeg adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "final-cut-pro",
       "name": "Final Cut Pro",
       "category": "video-and-audio",
@@ -2970,6 +4635,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "gstreamer",
+      "name": "GStreamer",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "GStreamer is an external multimedia framework tool that could be used alongside Aura.",
+      "capabilities": [
+        "multimedia framework"
+      ],
+      "limitations": [
+        "No native Aura GStreamer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "kdenlive",
       "name": "Kdenlive",
       "category": "video-and-audio",
@@ -2996,6 +4676,36 @@
       ],
       "limitations": [
         "No native Aura Logic Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "natron",
+      "name": "Natron",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Natron is an external compositing tool that could be used alongside Aura.",
+      "capabilities": [
+        "compositing"
+      ],
+      "limitations": [
+        "No native Aura Natron adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Nuke is an external compositing tool that could be used alongside Aura.",
+      "capabilities": [
+        "compositing"
+      ],
+      "limitations": [
+        "No native Aura Nuke adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3061,6 +4771,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "resolume",
+      "name": "Resolume",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Resolume is an external live visuals tool that could be used alongside Aura.",
+      "capabilities": [
+        "live visuals"
+      ],
+      "limitations": [
+        "No native Aura Resolume adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "shotcut",
       "name": "Shotcut",
       "category": "video-and-audio",
@@ -3106,6 +4831,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "touchdesigner",
+      "name": "TouchDesigner",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "TouchDesigner is an external real-time interactive media tool that could be used alongside Aura.",
+      "capabilities": [
+        "real-time interactive media"
+      ],
+      "limitations": [
+        "No native Aura TouchDesigner adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "twitch",
       "name": "Twitch",
       "category": "video-and-audio",
@@ -3136,6 +4876,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "vmix",
+      "name": "vMix",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "vMix is an external live video production tool that could be used alongside Aura.",
+      "capabilities": [
+        "live video production"
+      ],
+      "limitations": [
+        "No native Aura vMix adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "wirecast",
+      "name": "Wirecast",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Wirecast is an external live streaming production tool that could be used alongside Aura.",
+      "capabilities": [
+        "live streaming production"
+      ],
+      "limitations": [
+        "No native Aura Wirecast adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "youtube",
       "name": "YouTube",
       "category": "video-and-audio",
@@ -3147,6 +4917,21 @@
       ],
       "limitations": [
         "No native Aura YouTube adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "yt-dlp is an external media download utility tool that could be used alongside Aura.",
+      "capabilities": [
+        "media download utility"
+      ],
+      "limitations": [
+        "No native Aura yt-dlp adapter, plugin, or connector is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     }
