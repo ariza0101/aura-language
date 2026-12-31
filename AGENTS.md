@@ -46,6 +46,10 @@ python -m aura --help
 python -m aura doctor
 python -m aura apps list
 python -m aura apps show blender
+python -m aura apps list --search blender --json
+python -m aura apps categories
+python -m aura plugin validate examples/plugins/greeter/aura-plugin.json
+python -m aura connector validate examples/connectors/status/aura-connector.json
 python -m aura --version
 aura agent list
 python -m aura examples/hello.aura
@@ -73,7 +77,10 @@ Also run any focused tests and domain-specific checks relevant to the changed fe
 
 - Teach beginners with `docs/learn-aura.md` and the seven runnable lessons in `examples/academy/`.
 - Inspect app and integration status with `python -m aura apps list` and `python -m aura apps show ID`.
-- Read `docs/apps-plugins-connectors.md` before designing plugins or connectors.
+- Read `docs/apps-plugins-connectors.md` and `docs/plugin-and-connector-development.md` before designing plugins or connectors.
+- Validate metadata with `python -m aura plugin validate FILE` and `python -m aura connector validate FILE`.
+- Use the JSON Schemas in `schemas/` when authoring manifests.
+- The validator does not execute plugins or contact external services; do not describe it as a plugin runtime.
 - Never treat an external application, provider connector, or planned adapter as a working Aura runtime feature.
 
 ## AI and editor interoperability
