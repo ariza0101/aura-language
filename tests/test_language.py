@@ -514,3 +514,35 @@ def test_scientific_notation_numeric_literals(source, expected):
 def test_scientific_notation_requires_exponent_digits(source):
     with pytest.raises(AuraError, match="Expected digits in numeric exponent"):
         Lexer(source).scan()
+
+
+def test_string_standard_library_operations():
+    output = []
+    run("""
+let phrase = "  Aura Language  "
+print(upper(phrase))
+print(lower("AURA"))
+print(trim(phrase))
+print(split("red,green,blue", ","))
+print(join("-", ["a", "b", "c"]))
+print(replace("aura aura", "aura", "AI"))
+print(starts_with("AuraLang", "Aura"))
+print(ends_with("AuraLang", "Lang"))
+print(contains("AuraLang", "raL"))
+""", output.append)
+    assert output == [
+        "  AURA LANGUAGE  ", "aura", "Aura Language",
+        "[red, green, blue]", "a-b-c", "AI AI", "true", "true", "true",
+    ]
+
+
+@pytest.mark.parametrize("source, message", [
+    ('upper(42)', "upper() expects a string"),
+    ('split("a", 2)', "split() expects a string"),
+    ('join(",", [1, 2])', "join() array items must all be strings"),
+    ('replace("a", "a", 1)', "replace() expects three strings"),
+    ('starts_with("a", 1)', "starts_with() expects two strings"),
+])
+def test_string_standard_library_validates_arguments(source, message):
+    with pytest.raises(AuraError, match=message):
+        run(source)
