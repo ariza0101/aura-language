@@ -727,7 +727,7 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "v0",
+      "id": "vercel-v0",
       "name": "Vercel v0",
       "category": "ai-coding-agents",
       "kind": "external-app",
