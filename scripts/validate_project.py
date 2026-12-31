@@ -23,7 +23,7 @@ def validate() -> list[str]:
         return [f"Cannot read aura.json: {exc}"]
 
     required = ("schema_version", "name", "version", "runtime", "implemented_features",
-                "not_implemented_yet", "agent_instructions", "language_reference")
+                "not_implemented_yet", "agent_instructions", "language_reference", "integrations_registry")
     for key in required:
         if key not in manifest:
             errors.append(f"aura.json is missing required field: {key}")
@@ -36,6 +36,20 @@ def validate() -> list[str]:
     vscode_extension = manifest.get("vscode_extension")
     if vscode_extension and not (ROOT / vscode_extension / "package.json").is_file():
         errors.append(f"Missing VS Code extension package: {vscode_extension}")
+
+    registry_target = manifest.get("integrations_registry")
+    if isinstance(registry_target, str) and not (ROOT / registry_target).is_file():
+        errors.append(f"Missing integrations registry: {registry_target}")
+    elif isinstance(registry_target, str):
+        try:
+            registry = json.loads((ROOT / registry_target).read_text(encoding="utf-8"))
+            if registry.get("schema_version") != 1 or not isinstance(registry.get("apps"), list):
+                errors.append("Invalid Aura integrations registry schema")
+            ids = [item.get("id") for item in registry.get("apps", []) if isinstance(item, dict)]
+            if len(ids) != len(set(ids)):
+                errors.append("Aura integrations registry contains duplicate IDs")
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"Cannot read integrations registry: {exc}")
 
     for target in manifest.get("examples", []):
         if not (ROOT / target).is_file():
