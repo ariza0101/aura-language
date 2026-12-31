@@ -72,7 +72,7 @@ class Lexer:
                 elif ch in "+-*/%<>=!":
                     self.advance()
                     self.add("OP", ch, line, col)
-                elif ch in "(){} ,;[]":
+                elif ch in "(){} ,;[]:":
                     self.advance()
                     if ch != " ":
                         self.add(ch, ch, line, col)
@@ -242,6 +242,30 @@ class Parser:
             left = ("literal", None)
         elif token.kind == "IDENT":
             left = ("name", token.value)
+        elif token.kind == "[":
+            items = []
+            if not self.at("]"):
+                items.append(self.expression())
+                while self.match(","):
+                    if self.at("]"):
+                        break
+                    items.append(self.expression())
+            self.expect("]")
+            left = ("list", items)
+        elif token.kind == "{":
+            entries = []
+            if not self.at("}"):
+                while True:
+                    key = self.expression()
+                    self.expect(":", "Expected ':' between map key and value")
+                    value = self.expression()
+                    entries.append((key, value))
+                    if not self.match(","):
+                        break
+                    if self.at("}"):
+                        break
+            self.expect("}")
+            left = ("map", entries)
         elif token.kind == "OP" and token.value in ("-", "!", "not"):
             left = ("unary", token.value, self.expression(7))
         elif token.kind == "(":
@@ -251,6 +275,12 @@ class Parser:
             raise AuraError(f"[{token.line}:{token.column}] Expected an expression")
 
         while True:
+            if self.at("[") and 8 >= minimum:
+                self.take()
+                index = self.expression()
+                self.expect("]", "Expected ']' after index")
+                left = ("index", left, index)
+                continue
             if self.at("(") and 8 >= minimum:
                 self.take()
                 args = []
@@ -336,9 +366,40 @@ class Interpreter:
             "min": min,
             "max": max,
             "sqrt": math.sqrt,
+            "append": self._append,
+            "pop": self._pop,
+            "keys": lambda value: list(value.keys()) if isinstance(value, dict) else self._collection_error("keys", "a map"),
+            "values": lambda value: list(value.values()) if isinstance(value, dict) else self._collection_error("values", "a map"),
+            "has": self._has,
         }
         for name, value in builtins.items():
             self.globals.define(name, value)
+
+    @staticmethod
+    def _collection_error(name: str, expected: str) -> Any:
+        raise AuraError(f"{name}() expects {expected}")
+
+    @staticmethod
+    def _append(collection: Any, value: Any) -> Any:
+        if not isinstance(collection, list):
+            raise AuraError("append() expects an array")
+        collection.append(value)
+        return collection
+
+    @staticmethod
+    def _pop(collection: Any, index: Any = -1) -> Any:
+        if not isinstance(collection, list):
+            raise AuraError("pop() expects an array")
+        try:
+            return collection.pop(index)
+        except (IndexError, TypeError) as exc:
+            raise AuraError(f"pop() failed: {exc}") from exc
+
+    @staticmethod
+    def _has(collection: Any, value: Any) -> bool:
+        if not isinstance(collection, (list, dict, str)):
+            raise AuraError("has() expects an array, map, or string")
+        return value in collection
 
     def run(self, source: str) -> Any:
         tokens = Lexer(source).scan()
@@ -412,6 +473,24 @@ class Interpreter:
             return node[1]
         if kind == "name":
             return env.get(node[1])
+        if kind == "list":
+            return [self.evaluate(item, env) for item in node[1]]
+        if kind == "map":
+            result = {}
+            for key_node, value_node in node[1]:
+                key = self.evaluate(key_node, env)
+                try:
+                    result[key] = self.evaluate(value_node, env)
+                except TypeError as exc:
+                    raise AuraError(f"Map keys must be hashable: {exc}") from exc
+            return result
+        if kind == "index":
+            collection = self.evaluate(node[1], env)
+            index = self.evaluate(node[2], env)
+            try:
+                return collection[index]
+            except (IndexError, KeyError, TypeError) as exc:
+                raise AuraError(f"Invalid index: {exc}") from exc
         if kind == "unary":
             value = self.evaluate(node[2], env)
             if node[1] == "-":
