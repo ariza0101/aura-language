@@ -44,7 +44,7 @@ The lock command writes `aura.lock.json`, recording package IDs, versions, and S
 
 - Only local path dependencies are supported. There is no remote registry, version-range solver, download, publisher, or package-signature verification yet.
 - Installation copies files; it does not execute package code or automatically change Aura's module search path.
-- The manifest hash records package metadata, not every source file. A future lockfile revision should include a complete source-tree digest.
+- The lockfile records both the manifest hash and a deterministic source-tree SHA-256 digest. Generated `.git`, `.aura`, and `__pycache__` paths are excluded; symlinks are rejected.
 - This is not a sandbox. Do not execute untrusted Aura source.
 - The installer replaces an existing installed package directory with the same ID and version.
 
