@@ -47,6 +47,8 @@ python -m aura doctor
 python -m aura --version
 python -m aura examples/hello.aura
 python -m aura examples/collections.aura
+python -m aura examples/game_inventory.aura
+python -m aura examples/media_timeline.aura
 aura --help
 aura examples/hello.aura
 ```
