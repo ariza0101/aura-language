@@ -227,9 +227,12 @@ class Parser:
             if self.match("CATCH"):
                 catch_name = self.expect("IDENT", "Expected a catch variable after 'catch'").value
                 catch_body = self.block()
-                self.separators()
+            saved = self.i
+            self.separators()
             if self.match("FINALLY"):
                 finally_body = self.block()
+            else:
+                self.i = saved
             if catch_body is None and finally_body is None:
                 raise AuraError("Expected 'catch' or 'finally' after try block")
             return ("try", body, catch_name, catch_body, finally_body)
