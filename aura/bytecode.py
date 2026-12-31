@@ -80,6 +80,7 @@ class Compiler:
             nested.function_depth = self.function_depth + 1
             function_code = nested.compile(node[3])
             self.emit("MAKE_FUNCTION", (node[1], tuple(node[2]), function_code))
+            self.emit("DEFINE", node[1])
         elif kind == "return":
             if self.function_depth == 0:
                 raise AuraError("return can only be used inside a function")
