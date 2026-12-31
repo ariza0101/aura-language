@@ -1,0 +1,11 @@
+# Aura-native skill: Application security engineering
+fn skill() {
+    return {
+        id: "security",
+        title: "Application security engineering",
+        summary: "Review software for vulnerabilities and strengthen safe defaults",
+        workflow: ["Define assets, trust boundaries, and threat model", "Validate inputs and encode outputs", "Check dependencies, secrets, and permissions", "Add negative tests for abuse cases", "Document findings, severity, and remediation"],
+        guardrails: ["Do not provide exploit deployment instructions", "Do not treat scanners as proof of security", "Never commit credentials or private keys"]
+    }
+}
+skill()
