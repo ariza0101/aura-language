@@ -1,0 +1,11 @@
+# Aura-native skill pack: Scientific computing
+fn skill() {
+    return {
+        id: "scientific-computing",
+        title: "Scientific computing",
+        summary: "Create reproducible simulations, numerical experiments, and visualisations",
+        workflow: ["Define the scientific question and measurable outputs", "Choose numerical methods appropriate to the model and scale", "Record units, parameters, random seeds, and data provenance", "Validate against analytical solutions or known reference cases", "Quantify numerical error and uncertainty", "Separate exploratory plots from validated conclusions", "Package scripts and environment details for reproducibility"],
+        guardrails: ["Do not present simulated data as observed evidence", "Do not overstate causal conclusions", "Record assumptions, uncertainty, and limitations", "Protect restricted or sensitive research data"]
+    }
+}
+skill()
