@@ -95,7 +95,7 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 - `let name = value` defines or replaces a name in the current environment.
 - `name = value` updates the nearest existing binding. Assigning an undefined name is an error.
 - Conditional and loop bodies execute in child environments.
-- Each `for` iteration receives a child environment containing that iteration's loop variable; the loop variable does not leak into the parent scope.
+- Each `for` iteration receives a child environment containing that iteration's loop variable; the loop variable does not leak into the parent scope. Arrays yield values, maps yield keys in insertion order, and strings yield one-character strings. The iterable is snapshotted when the loop starts, so mutations to the original array or map do not change the active iteration.
 - Functions use lexical closures: a function retains the environment in which it was declared.
 - Parameters are local to a call. Duplicate parameter names are rejected.
 - Argument expressions are evaluated before invocation. User-defined functions require an exact argument count.

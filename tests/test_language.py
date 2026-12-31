@@ -1000,3 +1000,35 @@ def test_parser_error_exposes_structured_syntax_location():
     assert diagnostic["phase"] == "syntax"
     assert diagnostic["line"] == 1
     assert diagnostic["column"] == 12
+
+ 
+def test_for_in_array_iteration_uses_snapshot_when_array_is_appended():
+    output = []
+    run("""
+let items = [1, 2]
+for item in items {
+    print(item)
+    append(items, 3)
+}
+print(items)
+""", output.append)
+    assert output == ["1", "2", "[1, 2, 3, 3]"]
+
+
+def test_for_in_map_iteration_uses_snapshot_when_map_is_extended():
+    output = []
+    run("""
+let data = {"first": 1, "second": 2}
+for key in data {
+    print(key)
+    data[key + "_copy"] = data[key]
+}
+print(len(data))
+""", output.append)
+    assert output == ["first", "second", "4"]
+
+
+def test_for_in_string_iteration_is_character_based():
+    output = []
+    run('for character in "Hi!" { print(character) }', output.append)
+    assert output == ["H", "i", "!"]

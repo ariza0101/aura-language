@@ -882,7 +882,12 @@ class Interpreter:
                     raise AuraError("Loop limit exceeded (1,000,000 iterations)")
         elif kind == "for":
             try:
-                values = iter(self.evaluate(stmt[2], env))
+                collection = self.evaluate(stmt[2], env)
+                if not isinstance(collection, (list, dict, str)):
+                    raise TypeError("unsupported iterable value")
+                # Iterate over a stable snapshot. Mutating the original array or
+                # map inside the loop does not add or remove iterations.
+                values = iter(tuple(collection))
             except TypeError as exc:
                 raise AuraError("for-in loop requires an iterable value") from exc
             iterations = 0
