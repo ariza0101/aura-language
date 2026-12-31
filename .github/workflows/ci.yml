@@ -98,6 +98,8 @@ jobs:
         run: python -m aura examples/collections.aura
       - name: Run collections example through installed CLI
         run: aura examples/collections.aura
+      - name: Run map deletion example
+        run: aura examples/map_delete.aura
       - name: Run module import example through both CLIs
         run: |
           python -m aura examples/modules/main.aura
