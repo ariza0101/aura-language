@@ -25,7 +25,7 @@ class Token:
 
 
 class Lexer:
-    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw"}
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw", "finally"}
 
     def __init__(self, source: str):
         self.source = source
@@ -221,9 +221,18 @@ class Parser:
         if self.match("TRY"):
             body = self.block()
             self.separators()
-            self.expect("CATCH", "Expected 'catch' after try block")
-            name = self.expect("IDENT", "Expected a catch variable after 'catch'").value
-            return ("try", body, name, self.block())
+            catch_name = None
+            catch_body = None
+            finally_body = None
+            if self.match("CATCH"):
+                catch_name = self.expect("IDENT", "Expected a catch variable after 'catch'").value
+                catch_body = self.block()
+                self.separators()
+            if self.match("FINALLY"):
+                finally_body = self.block()
+            if catch_body is None and finally_body is None:
+                raise AuraError("Expected 'catch' or 'finally' after try block")
+            return ("try", body, catch_name, catch_body, finally_body)
         if self.match("IF"):
             condition = self.expression()
             yes = self.block()
@@ -710,16 +719,31 @@ class Interpreter:
         elif kind == "throw":
             raise AuraThrown(self.evaluate(stmt[1], env))
         elif kind == "try":
+            pending: BaseException | None = None
             try:
-                self.execute(stmt[1], Environment(env))
-            except AuraThrown as exc:
-                local = Environment(env)
-                local.define(stmt[2], exc.value)
-                self.execute(stmt[3], local)
-            except AuraError as exc:
-                local = Environment(env)
-                local.define(stmt[2], str(exc))
-                self.execute(stmt[3], local)
+                try:
+                    self.execute(stmt[1], Environment(env))
+                except AuraThrown as exc:
+                    if stmt[3] is None:
+                        pending = exc
+                    else:
+                        local = Environment(env)
+                        local.define(stmt[2], exc.value)
+                        self.execute(stmt[3], local)
+                except AuraError as exc:
+                    if stmt[3] is None:
+                        pending = exc
+                    else:
+                        local = Environment(env)
+                        local.define(stmt[2], str(exc))
+                        self.execute(stmt[3], local)
+                except (ReturnSignal, LoopSignal) as signal:
+                    pending = signal
+            finally:
+                if stmt[4] is not None:
+                    self.execute(stmt[4], Environment(env))
+            if pending is not None:
+                raise pending
         elif kind in ("break", "continue"):
             raise LoopSignal(kind)
         elif kind == "if":
