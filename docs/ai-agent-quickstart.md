@@ -49,7 +49,7 @@ Start the interactive shell with `python -m aura` or `aura`.
 ```text
 Use the Aura language in this repository, not Python or another language.
 Read docs/language.md first. Only use syntax and built-ins that are implemented.
-Create a small Aura program, run it with python -m aura, add a test if you are
+Start with examples/collections.aura, examples/game_inventory.aura, and\nexamples/media_timeline.aura. These teach the language and data logic; they are\nnot a game engine or media editor. Create a small Aura program, run it with python -m aura, add a test if you are
 changing the language implementation, and fix every failure. Do not claim
 unimplemented features work.
 ```
