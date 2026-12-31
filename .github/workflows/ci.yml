@@ -36,3 +36,7 @@ jobs:
         run: python -m aura examples/hello.aura
       - name: Run example program through installed CLI
         run: aura examples/hello.aura
+      - name: Verify installation directly from GitHub
+        run: |
+          python -m pip install --target /tmp/aura-git-install "git+https://github.com/ariza0101/aura-language.git"
+          PYTHONPATH=/tmp/aura-git-install python -c "from aura import run; run('print(\\"Aura Git install OK\\")')"
