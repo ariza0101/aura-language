@@ -47,7 +47,7 @@ print(values(player))
 print(has(player, "score"))
 ```
 
-Indexing also works on strings. Invalid indexes produce Aura runtime errors. Arrays and maps are mutable through the collection built-ins; direct indexed assignment is not implemented yet.
+Indexing also works on strings. Invalid indexes produce Aura runtime errors. Arrays and maps support indexed assignment, including nested array updates. Arrays and maps are mutable values.
 
 ## Conditions and loops
 
