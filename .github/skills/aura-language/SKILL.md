@@ -25,7 +25,6 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 - Run repository tests: python -m pytest -q
 - Run Aura-native test scripts: python -m aura test
-- Run Aura-native test scripts: python -m aura test
 
 ## Implemented language basics
 - Values: integers, floats, strings, booleans, nil, arrays, and maps.
@@ -37,7 +36,7 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
 - Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment.
 - Built-ins: print, assert, input, len, type, str, int, float, range, abs, min, max, floor, ceil, round,
-  sqrt, append, pop, keys, values, and has.
+  sum, all, any, sqrt, append, pop, keys, values, and has.
 
 ## Module system
 Imports must use quoted `.aura` paths relative to the importing file. Each module has an isolated environment; its top-level user names are exposed through the alias. Module functions retain their module scope. Imports are cached per interpreter and circular imports are rejected. Absolute paths are rejected, but relative parent-directory segments are allowed. Imports execute source code and are not a sandbox. Use the CLI or `Interpreter.run_file`; in-memory `run(source)` has no import location.
