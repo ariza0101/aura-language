@@ -137,3 +137,29 @@ def test_plugin_run_rejects_python_entrypoint(tmp_path, capsys):
     path.write_text(json.dumps(manifest), encoding="utf-8")
     assert main(["plugin", "run", str(path)]) == 1
     assert "safe relative .aura path" in capsys.readouterr().err
+
+
+
+def test_builtin_aura_skillpacks_are_valid_and_cover_core_domains(capsys):
+    from aura.skills import main as skills_main, load_skill
+
+    assert skills_main(["list"]) == 0
+    assert "20 Aura-native skill packs" in capsys.readouterr().out
+    for skill_id in ("aura-language", "ai-agents", "plugin-development", "game-development",
+                     "video-editing", "streaming", "three-dimensional", "web-development",
+                     "mobile-development", "security", "testing", "robotics"):
+        item = load_skill(skill_id)
+        assert item["id"] == skill_id
+        assert len(item["workflow"]) == 5
+        assert item["guardrails"]
+    assert skills_main(["show", "plugin-development"]) == 0
+    assert "Aura plugin development" in capsys.readouterr().out
+
+
+def test_skill_cli_json_is_machine_readable(capsys):
+    from aura.skills import main as skills_main
+
+    assert skills_main(["show", "ai-agents", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["id"] == "ai-agents"
+    assert len(data["workflow"]) == 5
