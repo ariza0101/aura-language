@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Aura's integration directory. Catalog entries describe compatibility and roadmap status; they do not install apps or activate connectors.",
+  "description": "Aura's integration directory. Entries are discovery metadata only; external-tool-only and planned-adapter entries do not install apps or activate connectors. Check status and limitations before relying on an integration.",
   "apps": [
     {
       "id": "armorpaint",
@@ -2227,6 +2227,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "adobe-capture",
+      "name": "Adobe Capture",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Capture is an external creative asset capture and conversion tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Creative asset capture and conversion"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Capture adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "adobe-color",
+      "name": "Adobe Color",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Color is an external colour palette exploration tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Colour palette exploration"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Color adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "adobe-express",
       "name": "Adobe Express",
       "category": "design",
@@ -2302,6 +2332,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "chromatic",
+      "name": "Chromatic",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Chromatic is an external visual testing and ui review tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Visual testing and UI review"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Chromatic adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "dora",
+      "name": "Dora",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Dora is an external interactive website design and publishing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive website design and publishing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Dora adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "excalidraw",
       "name": "Excalidraw",
       "category": "design",
@@ -2347,6 +2407,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "figma-slides",
+      "name": "Figma Slides",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Figma Slides is an external presentation design tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Presentation design"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Figma Slides adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "framer",
       "name": "Framer",
       "category": "design",
@@ -2358,6 +2433,51 @@
       ],
       "limitations": [
         "No native Aura Framer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lunacy-assets",
+      "name": "Icons8 Lunacy Assets",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Icons8 Lunacy Assets is an external design assets and ui resources tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Design assets and UI resources"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Icons8 Lunacy Assets adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "invision",
+      "name": "InVision",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "InVision is an external design collaboration and prototyping tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Design collaboration and prototyping"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native InVision adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lottiefiles",
+      "name": "LottieFiles",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LottieFiles is an external vector animation workflow and asset tooling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Vector animation workflow and asset tooling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native LottieFiles adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2392,6 +2512,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "mockuuups-studio",
+      "name": "Mockuuups Studio",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Mockuuups Studio is an external product and device mockups tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Product and device mockups"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Mockuuups Studio adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mural",
+      "name": "Mural",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Mural is an external visual collaboration and workshops tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Visual collaboration and workshops"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Mural adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "origami-studio",
+      "name": "Origami Studio",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Origami Studio is an external interactive interface prototyping tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive interface prototyping"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Origami Studio adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "penpot",
       "name": "Penpot",
       "category": "design",
@@ -2403,6 +2568,66 @@
       ],
       "limitations": [
         "No native Aura Penpot adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "penpot-plugins",
+      "name": "Penpot Plugins",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Penpot Plugins is an external penpot design extensions tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Penpot design extensions"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Penpot Plugins adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "principle",
+      "name": "Principle",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Principle is an external interface animation and prototyping tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interface animation and prototyping"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Principle adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "protopie",
+      "name": "ProtoPie",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ProtoPie is an external interactive prototyping tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive prototyping"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native ProtoPie adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Rive is an external interactive vector design and animation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive vector design and animation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Rive adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2422,6 +2647,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "spline",
+      "name": "Spline",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Spline is an external collaborative 3d design for the web tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Collaborative 3D design for the web"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Spline adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "storybook",
+      "name": "Storybook",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Storybook is an external ui component development and documentation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "UI component development and documentation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Storybook adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vectary",
+      "name": "Vectary",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Vectary is an external browser-based 3d design tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based 3D design"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Vectary adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "webflow",
       "name": "Webflow",
       "category": "design",
@@ -2437,6 +2707,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "webstudio",
+      "name": "Webstudio",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Webstudio is an external visual website builder tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Visual website builder"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Webstudio adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "whimsical",
       "name": "Whimsical",
       "category": "design",
@@ -2448,6 +2733,36 @@
       ],
       "limitations": [
         "No native Aura Whimsical adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zeplin",
+      "name": "Zeplin",
+      "category": "design",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Zeplin is an external design handoff and specifications tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Design handoff and specifications"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Zeplin adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "act-github-actions",
+      "name": "act",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "act is an external run github actions workflows locally tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Run GitHub Actions workflows locally"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native act adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2508,6 +2823,36 @@
       ],
       "limitations": [
         "No native Aura Appwrite adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "asdf-version-manager",
+      "name": "asdf",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "asdf is an external development tool version management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Development tool version management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native asdf adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "basedpyright",
+      "name": "basedpyright",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "basedpyright is an external python static type checking tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python static type checking"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native basedpyright adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2617,6 +2962,66 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "dagger",
+      "name": "Dagger",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Dagger is an external programmable ci/cd pipelines tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Programmable CI/CD pipelines"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Dagger adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "dependabot",
+      "name": "Dependabot",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Dependabot is an external dependency update automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Dependency update automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Dependabot adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "detect-secrets",
+      "name": "detect-secrets",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "detect-secrets is an external secret detection in source repositories tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Secret detection in source repositories"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native detect-secrets adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "direnv",
+      "name": "direnv",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "direnv is an external per-directory environment management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Per-directory environment management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native direnv adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "discord",
       "name": "Discord",
       "category": "developer-tools",
@@ -2658,6 +3063,36 @@
       ],
       "limitations": [
         "No native Aura DuckDB adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "dvc",
+      "name": "DVC",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "DVC is an external data and machine learning pipeline versioning tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Data and machine learning pipeline versioning"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native DVC adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "earthly",
+      "name": "Earthly",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Earthly is an external reproducible build automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Reproducible build automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Earthly adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2739,6 +3174,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Gitleaks is an external secret scanning for repositories tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Secret scanning for repositories"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Gitleaks adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "graphql",
       "name": "GraphQL",
       "category": "developer-tools",
@@ -2750,6 +3200,21 @@
       ],
       "limitations": [
         "No native Aura GraphQL adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "hatch-python",
+      "name": "Hatch",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Hatch is an external python project management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python project management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Hatch adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2874,6 +3339,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "just-command-runner",
+      "name": "just",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "just is an external command runner for project recipes tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Command runner for project recipes"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native just adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "kubernetes",
       "name": "Kubernetes",
       "category": "developer-tools",
@@ -2885,6 +3365,21 @@
       ],
       "limitations": [
         "No native Aura Kubernetes adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lakefs",
+      "name": "lakeFS",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "lakeFS is an external version control for object storage data tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Version control for object storage data"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native lakeFS adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2915,6 +3410,36 @@
       ],
       "limitations": [
         "No native Aura Meson adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mise-en-place",
+      "name": "mise",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "mise is an external development tool version management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Development tool version management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native mise adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mypy",
+      "name": "mypy",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "mypy is an external python static type checking tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python static type checking"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native mypy adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -2994,6 +3519,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "nox-python",
+      "name": "nox",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "nox is an external python automation and test sessions tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python automation and test sessions"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native nox adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "openapi",
       "name": "OpenAPI",
       "category": "developer-tools",
@@ -3005,6 +3545,36 @@
       ],
       "limitations": [
         "No native Aura OpenAPI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "OSV-Scanner is an external open-source dependency vulnerability scanning tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Open-source dependency vulnerability scanning"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native OSV-Scanner adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pdm-python",
+      "name": "PDM",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PDM is an external python package and project management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python package and project management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native PDM adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3039,6 +3609,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "poetry-python",
+      "name": "Poetry",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Poetry is an external python dependency and packaging management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python dependency and packaging management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Poetry adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "postman",
       "name": "Postman",
       "category": "developer-tools",
@@ -3050,6 +3635,21 @@
       ],
       "limitations": [
         "No native Aura Postman adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pre-commit",
+      "name": "pre-commit",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "pre-commit is an external automated code quality hooks tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Automated code quality hooks"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native pre-commit adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3084,6 +3684,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "pyright",
+      "name": "Pyright",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pyright is an external python static type checking tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python static type checking"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Pyright adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "rabbitmq",
       "name": "RabbitMQ",
       "category": "developer-tools",
@@ -3099,6 +3714,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "renovate",
+      "name": "Renovate",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Renovate is an external dependency update automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Dependency update automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Renovate adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Ruff is an external python linting and formatting tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python linting and formatting"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Ruff adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "slack",
       "name": "Slack",
       "category": "developer-tools",
@@ -3110,6 +3755,21 @@
       ],
       "limitations": [
         "No native Aura Slack adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Snyk is an external dependency and application security scanning tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Dependency and application security scanning"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Snyk adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3144,6 +3804,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "task-runner",
+      "name": "Task",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Task is an external task runner and build automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Task runner and build automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Task adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "terraform",
       "name": "Terraform",
       "category": "developer-tools",
@@ -3155,6 +3830,51 @@
       ],
       "limitations": [
         "No native Aura Terraform adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tox-python",
+      "name": "tox",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "tox is an external python test environment automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python test environment automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native tox adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "trufflehog",
+      "name": "TruffleHog",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "TruffleHog is an external credential and secret discovery tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Credential and secret discovery"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native TruffleHog adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "uv-python",
+      "name": "uv",
+      "category": "developer-tools",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "uv is an external python package and environment management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Python package and environment management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native uv adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3237,6 +3957,336 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "anki",
+      "name": "Anki",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Anki is an external spaced-repetition flashcards tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Spaced-repetition flashcards"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Anki adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "blackboard-learn",
+      "name": "Blackboard Learn",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Blackboard Learn is an external learning management system tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Learning management system"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Blackboard Learn adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "canvas-lms",
+      "name": "Canvas LMS",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Canvas LMS is an external learning management system tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Learning management system"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Canvas LMS adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "code-org",
+      "name": "Code.org",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Code.org is an external computer science learning resources tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Computer science learning resources"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Code.org adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "desmos",
+      "name": "Desmos",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Desmos is an external interactive mathematics graphing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive mathematics graphing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Desmos adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "geogebra",
+      "name": "GeoGebra",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "GeoGebra is an external dynamic mathematics and geometry tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Dynamic mathematics and geometry"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native GeoGebra adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "google-classroom",
+      "name": "Google Classroom",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google Classroom is an external classroom assignment workflows tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Classroom assignment workflows"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Google Classroom adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "khan-academy",
+      "name": "Khan Academy",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Khan Academy is an external curriculum-aligned lessons and practice tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Curriculum-aligned lessons and practice"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Khan Academy adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Mermaid is an external text-based diagrams and flowcharts tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Text-based diagrams and flowcharts"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Mermaid adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mkdocs",
+      "name": "MkDocs",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "MkDocs is an external documentation websites tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Documentation websites"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native MkDocs adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "moodle",
+      "name": "Moodle",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Moodle is an external learning management system tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Learning management system"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Moodle adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "overleaf",
+      "name": "Overleaf",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Overleaf is an external collaborative latex writing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Collaborative LaTeX writing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Overleaf adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pandoc is an external document conversion and publishing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Document conversion and publishing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Pandoc adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "quizlet",
+      "name": "Quizlet",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Quizlet is an external flashcards and study practice tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Flashcards and study practice"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Quizlet adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "readthedocs",
+      "name": "Read the Docs",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Read the Docs is an external documentation hosting and builds tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Documentation hosting and builds"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Read the Docs adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "schoology",
+      "name": "Schoology",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Schoology is an external learning management system tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Learning management system"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Schoology adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Scratch is an external block-based programming education tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Block-based programming education"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Scratch adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sphinx-docs",
+      "name": "Sphinx",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Sphinx is an external technical documentation generation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Technical documentation generation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Sphinx adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "typst",
+      "name": "Typst",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Typst is an external modern typesetting and technical documents tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Modern typesetting and technical documents"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Typst adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zotero",
+      "name": "Zotero",
+      "category": "education-and-learning",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Zotero is an external research reference management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Research reference management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Zotero adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "aftman",
+      "name": "Aftman",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Aftman is an external roblox toolchain version management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox toolchain version management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Aftman adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "allegro",
+      "name": "Allegro",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Allegro is an external game programming library tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Game programming library"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Allegro adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "armory3d",
       "name": "Armory3D",
       "category": "games",
@@ -3248,6 +4298,36 @@
       ],
       "limitations": [
         "No native Aura Armory3D adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "wwise",
+      "name": "Audiokinetic Wwise",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Audiokinetic Wwise is an external interactive game audio authoring tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive game audio authoring"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Audiokinetic Wwise adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "babylon-native",
+      "name": "Babylon Native",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Babylon Native is an external native 3d application framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Native 3D application framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Babylon Native adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3278,6 +4358,81 @@
       ],
       "limitations": [
         "No native Aura Bevy adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bgfx",
+      "name": "bgfx",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "bgfx is an external cross-platform rendering library tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Cross-platform rendering library"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native bgfx adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bitsy",
+      "name": "Bitsy",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Bitsy is an external small narrative game creation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Small narrative game creation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Bitsy adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "blockbench",
+      "name": "Blockbench",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Blockbench is an external low-poly 3d modelling and game assets tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Low-poly 3D modelling and game assets"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Blockbench adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "butler-itch",
+      "name": "butler",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "butler is an external itch.io game publishing and delivery cli tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "itch.io game publishing and delivery CLI"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native butler adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "castle-game-engine",
+      "name": "Castle Game Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Castle Game Engine is an external open-source 3d and 2d game engine tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Open-source 3D and 2D game engine"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Castle Game Engine adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3342,6 +4497,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "coppercube",
+      "name": "CopperCube",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "CopperCube is an external 3d game authoring tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D game authoring"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native CopperCube adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "cryengine",
       "name": "CRYENGINE",
       "category": "games",
@@ -3353,6 +4523,21 @@
       ],
       "limitations": [
         "No native Aura CRYENGINE adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "darklua",
+      "name": "Darklua",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Darklua is an external luau source transformation and minification tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Luau source transformation and minification"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Darklua adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3372,6 +4557,66 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "dotween",
+      "name": "DOTween",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "DOTween is an external unity animation and tweening library tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity animation and tweening library"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native DOTween adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "dragonbones",
+      "name": "DragonBones",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "DragonBones is an external 2d skeletal animation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "2D skeletal animation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native DragonBones adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "epic-online-services",
+      "name": "Epic Online Services",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Epic Online Services is an external online game services and cross-platform features tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Online game services and cross-platform features"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Epic Online Services adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "fishnet",
+      "name": "Fish-Networking",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Fish-Networking is an external unity multiplayer networking tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity multiplayer networking"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Fish-Networking adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "flax-engine",
       "name": "Flax Engine",
       "category": "games",
@@ -3387,6 +4632,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "fmod",
+      "name": "FMOD",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "FMOD is an external interactive game audio engine tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive game audio engine"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native FMOD adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "foreman",
+      "name": "Foreman",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Foreman is an external roblox development toolchain management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox development toolchain management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Foreman adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "fyrox",
       "name": "Fyrox",
       "category": "games",
@@ -3398,6 +4673,66 @@
       ],
       "limitations": [
         "No native Aura Fyrox adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "g3n",
+      "name": "G3N",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "G3N is an external go 3d game engine tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Go 3D game engine"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native G3N adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gaea",
+      "name": "Gaea",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Gaea is an external procedural terrain creation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Procedural terrain creation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Gaea adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gaia-terrain",
+      "name": "Gaia",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Gaia is an external unity and unreal environment creation tools tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity and Unreal environment creation tools"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Gaia adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gamejolt",
+      "name": "Game Jolt",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Game Jolt is an external indie game publishing and community platform tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Indie game publishing and community platform"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Game Jolt adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3447,6 +4782,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "hammer-editor",
+      "name": "Hammer Editor",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Hammer Editor is an external 3d game level editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D game level editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Hammer Editor adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "haxeflixel",
+      "name": "HaxeFlixel",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "HaxeFlixel is an external 2d game framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "2D game framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native HaxeFlixel adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "heaps",
+      "name": "Heaps",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Heaps is an external haxe game and graphics framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Haxe game and graphics framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Heaps adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "inkle",
       "name": "ink",
       "category": "games",
@@ -3458,6 +4838,81 @@
       ],
       "limitations": [
         "No native Aura ink adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ink-dialogue",
+      "name": "ink",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ink is an external narrative scripting for games tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Narrative scripting for games"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native ink adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "intel-gpa",
+      "name": "Intel GPA",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Intel GPA is an external graphics performance analysis tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Graphics performance analysis"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Intel GPA adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "irrlicht",
+      "name": "Irrlicht Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Irrlicht Engine is an external 3d rendering engine tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D rendering engine"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Irrlicht Engine adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "jest-lua",
+      "name": "Jest-Lua",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Jest-Lua is an external luau testing framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Luau testing framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Jest-Lua adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "kha",
+      "name": "Kha",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Kha is an external cross-platform multimedia and game framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Cross-platform multimedia and game framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Kha adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3477,6 +4932,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "leantween",
+      "name": "LeanTween",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LeanTween is an external unity tweening library tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity tweening library"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native LeanTween adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "libgdx",
       "name": "libGDX",
       "category": "games",
@@ -3488,6 +4958,21 @@
       ],
       "limitations": [
         "No native Aura libGDX adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "libresprite",
+      "name": "LibreSprite",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LibreSprite is an external pixel art and sprite animation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Pixel art and sprite animation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native LibreSprite adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3507,6 +4992,111 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "luau-lsp",
+      "name": "Luau Language Server",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Luau Language Server is an external luau editor intelligence and diagnostics tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Luau editor intelligence and diagnostics"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Luau Language Server adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lune",
+      "name": "Lune",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Lune is an external standalone luau scripting and automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Standalone Luau scripting and automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Lune adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "magica-voxel",
+      "name": "MagicaVoxel",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "MagicaVoxel is an external voxel modelling and rendering tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Voxel modelling and rendering"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native MagicaVoxel adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "magnum-engine",
+      "name": "Magnum",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Magnum is an external c++ graphics and game development framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "C++ graphics and game development framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Magnum adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "microstudio",
+      "name": "microStudio",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "microStudio is an external browser-based game creation environment tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based game creation environment"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native microStudio adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mirror-networking",
+      "name": "Mirror Networking",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Mirror Networking is an external unity multiplayer networking tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity multiplayer networking"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Mirror Networking adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mod-io",
+      "name": "mod.io",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "mod.io is an external game mod distribution platform tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Game mod distribution platform"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native mod.io adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "monogame",
       "name": "MonoGame",
       "category": "games",
@@ -3518,6 +5108,66 @@
       ],
       "limitations": [
         "No native Aura MonoGame adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "nakama",
+      "name": "Nakama",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Nakama is an external multiplayer game server framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Multiplayer game server framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Nakama adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unity-netcode",
+      "name": "Netcode for GameObjects",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Netcode for GameObjects is an external unity multiplayer networking package tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity multiplayer networking package"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Netcode for GameObjects adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "nsight-graphics",
+      "name": "NVIDIA Nsight Graphics",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "NVIDIA Nsight Graphics is an external gpu frame debugging and profiling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "GPU frame debugging and profiling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native NVIDIA Nsight Graphics adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "odin-inspector",
+      "name": "Odin Inspector",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Odin Inspector is an external unity editor tooling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity editor tooling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Odin Inspector adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3537,6 +5187,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "ogre3d",
+      "name": "OGRE",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "OGRE is an external 3d rendering engine tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D rendering engine"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native OGRE adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "o3de",
       "name": "Open 3D Engine",
       "category": "games",
@@ -3548,6 +5213,36 @@
       ],
       "limitations": [
         "No native Aura Open 3D Engine adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "openscenegraph",
+      "name": "OpenSceneGraph",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "OpenSceneGraph is an external 3d graphics toolkit tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D graphics toolkit"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native OpenSceneGraph adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "panda3d",
+      "name": "Panda3D",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Panda3D is an external 3d game engine and rendering framework tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D game engine and rendering framework"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Panda3D adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3567,6 +5262,81 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "photon-engine",
+      "name": "Photon Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Photon Engine is an external multiplayer networking services tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Multiplayer networking services"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Photon Engine adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pico-8",
+      "name": "PICO-8",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PICO-8 is an external fantasy console for small games tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Fantasy console for small games"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native PICO-8 adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "microsoft-pix",
+      "name": "PIX on Windows",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PIX on Windows is an external directx graphics and performance debugging tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "DirectX graphics and performance debugging"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native PIX on Windows adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pixel-game-maker",
+      "name": "Pixel Game Maker MV",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pixel Game Maker MV is an external 2d action game creation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "2D action game creation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Pixel Game Maker MV adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pixelorama",
+      "name": "Pixelorama",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pixelorama is an external open-source pixel art editor tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Open-source pixel art editor"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Pixelorama adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "playcanvas",
       "name": "PlayCanvas",
       "category": "games",
@@ -3578,6 +5348,51 @@
       ],
       "limitations": [
         "No native Aura PlayCanvas adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "playfab",
+      "name": "PlayFab",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PlayFab is an external game backend and live operations tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Game backend and live operations"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native PlayFab adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "polybrush",
+      "name": "Polybrush",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Polybrush is an external unity mesh and vertex painting tools tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity mesh and vertex painting tools"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Polybrush adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unity-probuilder",
+      "name": "ProBuilder",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ProBuilder is an external unity in-editor 3d level modelling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity in-editor 3D level modelling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native ProBuilder adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3597,6 +5412,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "radeon-gpu-profiler",
+      "name": "Radeon GPU Profiler",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Radeon GPU Profiler is an external gpu performance analysis tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "GPU performance analysis"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Radeon GPU Profiler adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "radiant-level-editor",
+      "name": "Radiant",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Radiant is an external 3d level editing for supported game engines tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D level editing for supported game engines"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Radiant adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "raylib",
       "name": "raylib",
       "category": "games",
@@ -3608,6 +5453,66 @@
       ],
       "limitations": [
         "No native Aura raylib adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rbx-dom",
+      "name": "rbx-dom",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "rbx-dom is an external roblox dom types and file format tooling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox DOM types and file format tooling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native rbx-dom adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rbxcloud",
+      "name": "rbxcloud",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "rbxcloud is an external roblox open cloud command-line workflows tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox Open Cloud command-line workflows"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native rbxcloud adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rbxmk",
+      "name": "rbxmk",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "rbxmk is an external roblox asset and project build tooling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox asset and project build tooling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native rbxmk adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "remodel",
+      "name": "Remodel",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Remodel is an external roblox place and model file manipulation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox place and model file manipulation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Remodel adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3627,6 +5532,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "roblox-creator-hub",
+      "name": "Roblox Creator Hub",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Roblox Creator Hub is an external roblox creator documentation and publishing workflows tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox creator documentation and publishing workflows"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Roblox Creator Hub adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "roblox-creator-store",
+      "name": "Roblox Creator Store",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Roblox Creator Store is an external roblox assets and creator marketplace tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox assets and creator marketplace"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Roblox Creator Store adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "roblox-open-cloud",
+      "name": "Roblox Open Cloud",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Roblox Open Cloud is an external roblox platform apis for approved experience automation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox platform APIs for approved experience automation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Roblox Open Cloud adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "roblox-studio",
       "name": "Roblox Studio",
       "category": "games",
@@ -3638,6 +5588,51 @@
       ],
       "limitations": [
         "No native Aura Roblox Studio adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "roblox-ts",
+      "name": "roblox-ts",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "roblox-ts is an external typescript-to-luau development workflow tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "TypeScript-to-Luau development workflow"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native roblox-ts adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rojo",
+      "name": "Rojo",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Rojo is an external filesystem-to-roblox project synchronisation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Filesystem-to-Roblox project synchronisation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Rojo adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "rpg-in-a-box",
+      "name": "RPG in a Box",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "RPG in a Box is an external voxel rpg creation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Voxel RPG creation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native RPG in a Box adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3657,6 +5652,141 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "run-in-roblox",
+      "name": "run-in-roblox",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "run-in-roblox is an external automated roblox studio test execution tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Automated Roblox Studio test execution"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native run-in-roblox adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sdl",
+      "name": "SDL",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "SDL is an external cross-platform multimedia and input library tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Cross-platform multimedia and input library"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native SDL adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "selene",
+      "name": "Selene",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Selene is an external luau linting tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Luau linting"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Selene adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sfml",
+      "name": "SFML",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "SFML is an external multimedia and 2d game development library tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Multimedia and 2D game development library"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native SFML adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "simplygon",
+      "name": "Simplygon",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Simplygon is an external 3d asset optimisation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "3D asset optimisation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Simplygon adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sokol",
+      "name": "sokol",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "sokol is an external lightweight graphics and application libraries tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Lightweight graphics and application libraries"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native sokol adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "solar2d",
+      "name": "Solar2D",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Solar2D is an external cross-platform 2d game development tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Cross-platform 2D game development"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Solar2D adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "speedtree",
+      "name": "SpeedTree",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "SpeedTree is an external procedural vegetation authoring tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Procedural vegetation authoring"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native SpeedTree adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "steamworks-sdk",
+      "name": "Steamworks SDK",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Steamworks SDK is an external steam platform integration for games tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Steam platform integration for games"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Steamworks SDK adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "stride",
       "name": "Stride Engine",
       "category": "games",
@@ -3672,6 +5802,66 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "stylua",
+      "name": "StyLua",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "StyLua is an external luau formatting tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Luau formatting"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native StyLua adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tarmac",
+      "name": "Tarmac",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Tarmac is an external roblox asset synchronisation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox asset synchronisation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Tarmac adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "testez",
+      "name": "TestEZ",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "TestEZ is an external roblox luau unit testing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Roblox Luau unit testing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native TestEZ adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "texturepacker",
+      "name": "TexturePacker",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "TexturePacker is an external sprite sheet and texture atlas creation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Sprite sheet and texture atlas creation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native TexturePacker adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "threejs",
       "name": "Three.js",
       "category": "games",
@@ -3683,6 +5873,21 @@
       ],
       "limitations": [
         "No native Aura Three.js adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tic-80",
+      "name": "TIC-80",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "TIC-80 is an external fantasy console for small games tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Fantasy console for small games"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native TIC-80 adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3762,6 +5967,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "unity-profiler",
+      "name": "Unity Profiler",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Unity Profiler is an external unity performance profiling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unity performance profiling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Unity Profiler adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "unreal",
       "name": "Unreal Engine",
       "category": "games",
@@ -3774,6 +5994,21 @@
       ],
       "limitations": [
         "No Aura Unreal plugin or bridge is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unreal-insights",
+      "name": "Unreal Insights",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Unreal Insights is an external unreal engine performance profiling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Unreal Engine performance profiling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Unreal Insights adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -3793,6 +6028,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "verge3d",
+      "name": "Verge3D",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Verge3D is an external interactive web-based 3d experiences tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Interactive web-based 3D experiences"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Verge3D adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "wally",
+      "name": "Wally",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Wally is an external luau package management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Luau package management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Wally adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "wicked-engine",
       "name": "Wicked Engine",
       "category": "games",
@@ -3804,6 +6069,51 @@
       ],
       "limitations": [
         "No native Aura Wicked Engine adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "wonderland-engine",
+      "name": "Wonderland Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Wonderland Engine is an external webxr and 3d web experiences tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "WebXR and 3D web experiences"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Wonderland Engine adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "world-machine",
+      "name": "World Machine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "World Machine is an external procedural terrain generation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Procedural terrain generation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native World Machine adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "yarn-spinner",
+      "name": "Yarn Spinner",
+      "category": "games",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Yarn Spinner is an external game dialogue authoring and runtime tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Game dialogue authoring and runtime"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Yarn Spinner adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4438,6 +6748,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "adobe-animate",
+      "name": "Adobe Animate",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Animate is an external 2d animation and interactive content tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "2D animation and interactive content"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Animate adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "audition",
       "name": "Adobe Audition",
       "category": "video-and-audio",
@@ -4453,6 +6778,66 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "adobe-bridge",
+      "name": "Adobe Bridge",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Bridge is an external creative asset management tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Creative asset management"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Bridge adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "character-animator",
+      "name": "Adobe Character Animator",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Character Animator is an external 2d puppet animation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "2D puppet animation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Character Animator adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "adobe-firefly",
+      "name": "Adobe Firefly",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Firefly is an external generative creative tools tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Generative creative tools"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Firefly adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "adobe-fresco",
+      "name": "Adobe Fresco",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Fresco is an external digital painting and illustration tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Digital painting and illustration"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Fresco adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "illustrator",
       "name": "Adobe Illustrator",
       "category": "video-and-audio",
@@ -4464,6 +6849,51 @@
       ],
       "limitations": [
         "No native Aura Adobe Illustrator adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "indesign",
+      "name": "Adobe InDesign",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe InDesign is an external page layout and publishing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Page layout and publishing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe InDesign adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lightroom",
+      "name": "Adobe Lightroom",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Lightroom is an external photo organisation and colour editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Photo organisation and colour editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Lightroom adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lightroom-classic",
+      "name": "Adobe Lightroom Classic",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Adobe Lightroom Classic is an external desktop photo workflow and editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Desktop photo workflow and editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Adobe Lightroom Classic adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4528,6 +6958,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "ardour",
+      "name": "Ardour",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Ardour is an external audio recording and production tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Audio recording and production"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Ardour adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "audacity",
       "name": "Audacity",
       "category": "video-and-audio",
@@ -4539,6 +6984,36 @@
       ],
       "limitations": [
         "No native Aura Audacity adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "avid-media-composer",
+      "name": "Avid Media Composer",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Avid Media Composer is an external professional video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Professional video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Avid Media Composer adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "bitwig-studio",
+      "name": "Bitwig Studio",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Bitwig Studio is an external digital audio workstation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Digital audio workstation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Bitwig Studio adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4571,6 +7046,36 @@
       ],
       "limitations": [
         "No Aura Resolve scripting adapter or media editor is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "descript",
+      "name": "Descript",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Descript is an external transcript-based audio and video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Transcript-based audio and video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Descript adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "ecamm-live",
+      "name": "Ecamm Live",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Ecamm Live is an external live streaming and recording tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Live streaming and recording"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Ecamm Live adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4635,6 +7140,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "flowblade",
+      "name": "Flowblade",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Flowblade is an external non-linear video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Non-linear video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Flowblade adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "garageband",
+      "name": "GarageBand",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "GarageBand is an external music creation and recording tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Music creation and recording"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native GarageBand adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "GIMP is an external raster image editing and compositing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Raster image editing and compositing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native GIMP adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "gstreamer",
       "name": "GStreamer",
       "category": "video-and-audio",
@@ -4646,6 +7196,66 @@
       ],
       "limitations": [
         "No native Aura GStreamer adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "HandBrake is an external video transcoding tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Video transcoding"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native HandBrake adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "hitfilm",
+      "name": "HitFilm",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "HitFilm is an external video editing and visual effects tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Video editing and visual effects"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native HitFilm adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Inkscape is an external vector illustration and svg editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Vector illustration and SVG editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Inkscape adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "kapwing",
+      "name": "Kapwing",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Kapwing is an external browser-based media editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based media editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Kapwing adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4665,6 +7275,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "lightworks",
+      "name": "Lightworks",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Lightworks is an external non-linear video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Non-linear video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Lightworks adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "lmms",
+      "name": "LMMS",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LMMS is an external music production and sequencing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Music production and sequencing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native LMMS adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "logic-pro",
       "name": "Logic Pro",
       "category": "video-and-audio",
@@ -4676,6 +7316,36 @@
       ],
       "limitations": [
         "No native Aura Logic Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "losslesscut",
+      "name": "LosslessCut",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LosslessCut is an external lossless media trimming tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Lossless media trimming"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native LosslessCut adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "clipchamp",
+      "name": "Microsoft Clipchamp",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft Clipchamp is an external browser and desktop video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser and desktop video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Microsoft Clipchamp adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4741,6 +7411,66 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "openshot",
+      "name": "OpenShot",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "OpenShot is an external non-linear video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Non-linear video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native OpenShot adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "photopea",
+      "name": "Photopea",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Photopea is an external browser-based raster image editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based raster image editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Photopea adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pixelmator-pro",
+      "name": "Pixelmator Pro",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pixelmator Pro is an external image editing and design tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Image editing and design"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Pixelmator Pro adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pixlr",
+      "name": "Pixlr",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pixlr is an external browser-based image editing and design tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based image editing and design"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Pixlr adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "pro-tools",
       "name": "Pro Tools",
       "category": "video-and-audio",
@@ -4752,6 +7482,21 @@
       ],
       "limitations": [
         "No native Aura Pro Tools adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "procreate",
+      "name": "Procreate",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Procreate is an external digital painting and illustration tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Digital painting and illustration"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Procreate adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4771,6 +7516,51 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "reason-studios",
+      "name": "Reason",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Reason is an external music production environment tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Music production environment"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Reason adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "remove-bg",
+      "name": "remove.bg",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "remove.bg is an external background removal service tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Background removal service"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native remove.bg adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "renoise",
+      "name": "Renoise",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Renoise is an external tracker-based music production tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Tracker-based music production"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Renoise adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "resolume",
       "name": "Resolume",
       "category": "video-and-audio",
@@ -4782,6 +7572,51 @@
       ],
       "limitations": [
         "No native Aura Resolume adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "restream",
+      "name": "Restream",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Restream is an external multistreaming and live production tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Multistreaming and live production"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Restream adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Riverside is an external remote recording and media production tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Remote recording and media production"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Riverside adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "screenflow",
+      "name": "ScreenFlow",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ScreenFlow is an external screen recording and video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Screen recording and video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native ScreenFlow adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4801,6 +7636,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "shutter-encoder",
+      "name": "Shutter Encoder",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Shutter Encoder is an external media conversion and encoding tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Media conversion and encoding"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Shutter Encoder adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cubase",
+      "name": "Steinberg Cubase",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Steinberg Cubase is an external digital audio workstation tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Digital audio workstation"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Steinberg Cubase adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "streamlabs",
       "name": "Streamlabs",
       "category": "video-and-audio",
@@ -4816,6 +7681,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "streamyard",
+      "name": "StreamYard",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "StreamYard is an external browser-based livestream production tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based livestream production"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native StreamYard adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "studio-one",
       "name": "Studio One",
       "category": "video-and-audio",
@@ -4827,6 +7707,36 @@
       ],
       "limitations": [
         "No native Aura Studio One adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "surge-xt",
+      "name": "Surge XT",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Surge XT is an external open-source synthesizer tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Open-source synthesizer"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Surge XT adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "topaz-photo-ai",
+      "name": "Topaz Photo AI",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Topaz Photo AI is an external photo enhancement and upscaling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Photo enhancement and upscaling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Topaz Photo AI adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -4861,6 +7771,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "upscayl",
+      "name": "Upscayl",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Upscayl is an external image upscaling tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Image upscaling"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Upscayl adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "veed",
+      "name": "VEED",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "VEED is an external browser-based video editing and captions tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Browser-based video editing and captions"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native VEED adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "vegas-pro",
       "name": "VEGAS Pro",
       "category": "video-and-audio",
@@ -4872,6 +7812,36 @@
       ],
       "limitations": [
         "No native Aura VEGAS Pro adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "videopad",
+      "name": "VideoPad",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "VideoPad is an external video editing tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Video editing"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native VideoPad adapter, plugin, or connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "vital-synth",
+      "name": "Vital",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Vital is an external software synthesizer tool that can be used alongside Aura where the target workflow supports it.",
+      "capabilities": [
+        "Software synthesizer"
+      ],
+      "limitations": [
+        "Aura does not currently ship a native Vital adapter, plugin, or connector."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
