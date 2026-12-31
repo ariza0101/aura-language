@@ -601,7 +601,15 @@ class Interpreter:
         if kind == "map":
             result = {}
             for key_node, value_node in node[1]:
-                key = self.evaluate(key_node, env)
+                if key_node[0] == "name":
+                    try:
+                        key = env.get(key_node[1])
+                    except AuraError:
+                        # Identifier keys are convenient string-key shorthand when
+                        # no variable with that name exists in the current scope.
+                        key = key_node[1]
+                else:
+                    key = self.evaluate(key_node, env)
                 try:
                     result[key] = self.evaluate(value_node, env)
                 except TypeError as exc:
