@@ -107,8 +107,9 @@ def test_semicolon_separates_statements():
     ("continue", "continue can only be used inside a loop"),
 ])
 def test_loop_control_and_return_are_rejected_outside_valid_context(source, message):
-    with pytest.raises(AuraError, match=message):
+    with pytest.raises(AuraError) as exc:
         run(source)
+    assert message in str(exc.value)
 
 
 def test_for_in_rejects_non_iterable_values():
