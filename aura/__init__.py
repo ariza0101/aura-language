@@ -16,6 +16,9 @@ class AuraError(Exception):
     """An Aura source or runtime error."""
 
 
+_NO_DIGITS = object()
+
+
 @dataclass(frozen=True)
 class Token:
     kind: str
@@ -531,9 +534,9 @@ class Interpreter:
         return math.ceil(Interpreter._numeric_argument("ceil", value))
 
     @staticmethod
-    def _round(value: Any, digits: Any = None) -> int | float:
+    def _round(value: Any, digits: Any = _NO_DIGITS) -> int | float:
         number = Interpreter._numeric_argument("round", value)
-        if digits is None:
+        if digits is _NO_DIGITS:
             return round(number)
         if isinstance(digits, bool) or not isinstance(digits, int):
             raise AuraError("round() digits must be an integer")
