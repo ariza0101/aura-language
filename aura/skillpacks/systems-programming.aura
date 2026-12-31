@@ -1,0 +1,11 @@
+# Aura-native skill pack: Systems programming
+fn skill() {
+    return {
+        id: "systems-programming",
+        title: "Systems programming",
+        summary: "Build low-level software with explicit resource and safety contracts",
+        workflow: ["Identify target OS, architecture, ABI, and runtime constraints", "Define ownership, lifetime, error, and concurrency rules before coding", "Use narrow interfaces around unsafe or platform-specific operations", "Test boundary conditions and resource cleanup", "Add stress, fault-injection, and cross-platform tests where feasible", "Profile before optimizing and record reproducible measurements", "Document build requirements and unsupported targets"],
+        guardrails: ["Do not claim memory safety without evidence and a defined model", "Avoid unsafe operations unless necessary and reviewed", "Never run privileged or destructive commands without authorization", "Do not assume platform APIs are portable"]
+    }
+}
+skill()
