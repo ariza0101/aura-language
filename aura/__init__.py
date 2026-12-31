@@ -620,6 +620,14 @@ def main(argv: list[str] | None = None) -> int:
             if run('let items = [1, 2]\nitems[0] = 9\nlet data = {"ok": items[0]}\ndata["next"] = 42\ndata["next"]') != 42:
                 raise AuraError("Collections smoke test returned an unexpected result")
             checks.append("Arrays, maps, and indexed assignment: OK")
+            from .apps import load_registry
+            try:
+                registry = load_registry()
+            except ValueError as exc:
+                raise AuraError(f"Integration registry check failed: {exc}") from exc
+            if not registry["apps"]:
+                raise AuraError("Integration registry is empty")
+            checks.append(f"Integration registry: OK ({len(registry['apps'])} entries)")
         except AuraError as exc:
             print(f"aura doctor: FAIL: {exc}", file=sys.stderr)
             return 1
