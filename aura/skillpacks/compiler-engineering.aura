@@ -1,0 +1,11 @@
+# Aura-native skill pack: Compiler engineering
+fn skill() {
+    return {
+        id: "compiler-engineering",
+        title: "Compiler engineering",
+        summary: "Design parsers, intermediate representations, runtimes, and compilers",
+        workflow: ["Read the formal grammar and current implementation before changing semantics", "Define syntax, source locations, and error recovery with explicit tests", "Keep parsing, semantic analysis, lowering, and execution responsibilities separate", "Use a documented intermediate representation and stable invariants", "Add differential tests against the existing interpreter where possible", "Benchmark representative programs with reproducible methodology", "Document compatibility and compiler limitations"],
+        guardrails: ["Never claim native compilation without an actual compiler backend", "Do not change language semantics without regression tests", "Preserve useful source locations through every compilation stage", "Treat generated code and build inputs as untrusted"]
+    }
+}
+skill()
