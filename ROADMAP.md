@@ -217,3 +217,20 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Aura Brand: design systems, packaging, brand assets, and campaign production
 - [ ] Aura Flow: cross-application workflow automation, project graphs, and auditable job orchestration
 - [ ] Validate formats, geometry, engineering reference cases, audio, animation, GIS, accessibility, and recovery
+
+
+## 18. Games, video editing, clipping, and streaming
+
+- [ ] Aura Engine: integrated 2D/3D editor, rendering, physics, world building, gameplay, animation, audio, and profiling
+- [ ] Multiplayer foundations: replication, matchmaking, dedicated servers, reconnect, moderation, and anti-cheat integration points
+- [ ] Game creation products: RPG, racing, sports, simulation, sandbox, creator, modding, and replay workflows
+- [ ] Game asset pipeline: import, optimisation, validation, licensing, package versions, and reproducible builds
+- [ ] Aura Edit: professional multitrack timeline, multicam, proxies, audio, effects, colour, and delivery
+- [ ] Aura Clips: transcript-assisted highlights, gameplay clips, short-form reframing, captions, batch editing, and exports
+- [ ] Aura Stream: scenes, capture sources, audio mixing, recording, stream health, captions, and secure destination profiles
+- [ ] Aura Broadcast: multicamera live production, graphics, replay, remote guests, rundown, and redundancy
+- [ ] Aura Replay: gameplay capture, event markers, facecam/audio sync, replay browser, and clip handoff
+- [ ] Aura Thumbnail and Creator Hub: channel graphics, media library, rights metadata, review, and project organisation
+- [ ] Aura AI production assistant: reversible edit plans, project-aware agents, test tools, and human approvals
+- [ ] Cross-product handoff between games, replays, clips, video, audio, graphics, and publishing
+- [ ] Validate real media, frame accuracy, exports, stream stability, game performance, privacy, and accessibility
