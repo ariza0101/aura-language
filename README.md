@@ -2,7 +2,7 @@
 
 Aura is an experimental general-purpose programming language with a long-term ambition: a language that people and AI coding agents can use to build many kinds of software, from websites and AI applications to desktop tools, games, 3D experiences, system software, and potentially operating-system components.
 
-> **Current status:** early Python-hosted tree-walking interpreter. The native compiler, AI agent interface, web and desktop frameworks, game engine, 3D editor, mobile stack, and operating-system capabilities are roadmap goals, not implemented features.
+> **Current status:** experimental Aura 0.1 language implemented in Python, with a tree-walking interpreter, an experimental bytecode compiler and stack VM (not yet feature-equivalent), conservative opt-in type checking, CLI/REPL, modules, tooling, and AI-agent skill packs. There is no native-code compiler, production sandbox, full standard library, language server, web/desktop framework, game engine, 3D editor, mobile stack, or operating-system toolchain yet; those remain roadmap goals.
 
 ## Try the current foundation
 
