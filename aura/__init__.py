@@ -1,0 +1,457 @@
+"""Aura language: lexer, parser, and tree-walking interpreter.
+
+This is the deliberately small, tested foundation of Aura. It is not a native
+compiler or a security sandbox.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+import sys
+from typing import Any, Callable
+
+
+class AuraError(Exception):
+    """An Aura source or runtime error."""
+
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    value: Any
+    line: int
+    column: int
+
+
+class Lexer:
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "true", "false", "nil", "and", "or", "not"}
+
+    def __init__(self, source: str):
+        self.source = source
+        self.i = 0
+        self.line = 1
+        self.column = 1
+        self.tokens: list[Token] = []
+
+    def advance(self) -> str:
+        ch = self.source[self.i]
+        self.i += 1
+        if ch == "\n":
+            self.line += 1
+            self.column = 1
+        else:
+            self.column += 1
+        return ch
+
+    def add(self, kind: str, value: Any, line: int, column: int) -> None:
+        self.tokens.append(Token(kind, value, line, column))
+
+    def scan(self) -> list[Token]:
+        while self.i < len(self.source):
+            ch = self.source[self.i]
+            line, col = self.line, self.column
+            if ch in " \t\r":
+                self.advance()
+            elif ch == "\n":
+                self.advance()
+                self.add("NEWLINE", "\n", line, col)
+            elif ch == "#":
+                while self.i < len(self.source) and self.source[self.i] != "\n":
+                    self.advance()
+            elif ch.isdigit():
+                self.number(line, col)
+            elif ch.isalpha() or ch == "_":
+                self.identifier(line, col)
+            elif ch in "\"'":
+                self.string(line, col, ch)
+            else:
+                two = self.source[self.i:self.i + 2]
+                if two in ("==", "!=", "<=", ">="):
+                    self.advance(); self.advance()
+                    self.add("OP", two, line, col)
+                elif ch in "+-*/%<>=!":
+                    self.advance()
+                    self.add("OP", ch, line, col)
+                elif ch in "(){} ,":
+                    self.advance()
+                    if ch != " ":
+                        self.add(ch, ch, line, col)
+                else:
+                    raise AuraError(f"[{line}:{col}] Unexpected character {ch!r}")
+        self.add("EOF", None, self.line, self.column)
+        return self.tokens
+
+    def number(self, line: int, col: int) -> None:
+        start = self.i
+        while self.i < len(self.source) and self.source[self.i].isdigit():
+            self.advance()
+        if self.i < len(self.source) and self.source[self.i] == "." and self.i + 1 < len(self.source) and self.source[self.i + 1].isdigit():
+            self.advance()
+            while self.i < len(self.source) and self.source[self.i].isdigit():
+                self.advance()
+        raw = self.source[start:self.i]
+        self.add("NUMBER", float(raw) if "." in raw else int(raw), line, col)
+
+    def identifier(self, line: int, col: int) -> None:
+        start = self.i
+        while self.i < len(self.source) and (self.source[self.i].isalnum() or self.source[self.i] == "_"):
+            self.advance()
+        word = self.source[start:self.i]
+        self.add(word.upper() if word in self.KEYWORDS else "IDENT", word, line, col)
+
+    def string(self, line: int, col: int, quote: str) -> None:
+        self.advance()
+        chars: list[str] = []
+        escapes = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\", '"': '"', "'": "'"}
+        while self.i < len(self.source) and self.source[self.i] != quote:
+            ch = self.advance()
+            if ch == "\n":
+                raise AuraError(f"[{line}:{col}] Newline in string literal")
+            if ch == "\\":
+                if self.i >= len(self.source):
+                    break
+                escaped = self.advance()
+                chars.append(escapes.get(escaped, escaped))
+            else:
+                chars.append(ch)
+        if self.i >= len(self.source):
+            raise AuraError(f"[{line}:{col}] Unterminated string")
+        self.advance()
+        self.add("STRING", "".join(chars), line, col)
+
+
+class Parser:
+    def __init__(self, tokens: list[Token]):
+        self.tokens = tokens
+        self.i = 0
+
+    def peek(self) -> Token:
+        return self.tokens[self.i]
+
+    def at(self, *kinds: str) -> bool:
+        return self.peek().kind in kinds
+
+    def take(self) -> Token:
+        token = self.peek()
+        self.i += 1
+        return token
+
+    def match(self, *kinds: str) -> bool:
+        if self.at(*kinds):
+            self.take()
+            return True
+        return False
+
+    def expect(self, kind: str, message: str | None = None) -> Token:
+        if not self.at(kind):
+            t = self.peek()
+            raise AuraError(f"[{t.line}:{t.column}] {message or f'Expected {kind}, got {t.kind}'}")
+        return self.take()
+
+    def separators(self) -> None:
+        while self.match("NEWLINE", ";"):
+            pass
+
+    def program(self) -> list[Any]:
+        statements = []
+        self.separators()
+        while not self.at("EOF"):
+            statements.append(self.statement())
+            if not self.at("EOF", "}", "NEWLINE", ";"):
+                t = self.peek()
+                raise AuraError(f"[{t.line}:{t.column}] Expected a new line or ';' between statements")
+            self.separators()
+        return statements
+
+    def block(self) -> list[Any]:
+        self.expect("{", "Expected '{' to begin block")
+        self.separators()
+        body = []
+        while not self.at("}", "EOF"):
+            body.append(self.statement())
+            if not self.at("}", "NEWLINE", ";"):
+                t = self.peek()
+                raise AuraError(f"[{t.line}:{t.column}] Expected a new line or ';' in block")
+            self.separators()
+        self.expect("}", "Expected '}' to close block")
+        return body
+
+    def statement(self) -> Any:
+        if self.match("LET"):
+            name = self.expect("IDENT", "Expected variable name").value
+            self.expect("OP", "Expected '=' after variable name")
+            # The operator token must specifically be '='.
+            if self.tokens[self.i - 1].value != "=":
+                t = self.tokens[self.i - 1]
+                raise AuraError(f"[{t.line}:{t.column}] Expected '=' after variable name")
+            return ("let", name, self.expression())
+        if self.match("FN"):
+            name = self.expect("IDENT", "Expected function name").value
+            self.expect("(", "Expected '(' after function name")
+            params = []
+            if not self.at(")"):
+                params.append(self.expect("IDENT", "Expected parameter name").value)
+                while self.match(","):
+                    params.append(self.expect("IDENT", "Expected parameter name").value)
+            self.expect(")")
+            if len(params) != len(set(params)):
+                raise AuraError("Duplicate function parameter")
+            return ("fn", name, params, self.block())
+        if self.match("RETURN"):
+            value = None if self.at("NEWLINE", ";", "}", "EOF") else self.expression()
+            return ("return", value)
+        if self.match("IF"):
+            condition = self.expression()
+            yes = self.block()
+            self.separators()
+            no = self.block() if self.match("ELSE") else []
+            return ("if", condition, yes, no)
+        if self.match("WHILE"):
+            return ("while", self.expression(), self.block())
+        if self.at("IDENT") and self.tokens[self.i + 1].kind == "OP" and self.tokens[self.i + 1].value == "=":
+            name = self.take().value
+            self.take()
+            return ("assign", name, self.expression())
+        return ("expr", self.expression())
+
+    PRECEDENCE = {"or": 1, "and": 2, "==": 3, "!=": 3, "<": 4, "<=": 4, ">": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6}
+
+    def expression(self, minimum: int = 1) -> Any:
+        token = self.take()
+        if token.kind == "NUMBER" or token.kind == "STRING":
+            left = ("literal", token.value)
+        elif token.kind == "TRUE":
+            left = ("literal", True)
+        elif token.kind == "FALSE":
+            left = ("literal", False)
+        elif token.kind == "NIL":
+            left = ("literal", None)
+        elif token.kind == "IDENT":
+            left = ("name", token.value)
+        elif token.kind == "OP" and token.value in ("-", "!", "not"):
+            left = ("unary", token.value, self.expression(7))
+        elif token.kind == "(":
+            left = self.expression()
+            self.expect(")")
+        else:
+            raise AuraError(f"[{token.line}:{token.column}] Expected an expression")
+
+        while True:
+            if self.at("(") and 8 >= minimum:
+                self.take()
+                args = []
+                if not self.at(")"):
+                    args.append(self.expression())
+                    while self.match(","):
+                        args.append(self.expression())
+                self.expect(")")
+                left = ("call", left, args)
+                continue
+            if not self.at("OP"):
+                break
+            op = self.peek().value
+            precedence = self.PRECEDENCE.get(op)
+            if precedence is None or precedence < minimum:
+                break
+            self.take()
+            right = self.expression(precedence + 1)
+            left = ("binary", op, left, right)
+        return left
+
+
+class Environment:
+    def __init__(self, parent: Environment | None = None):
+        self.values: dict[str, Any] = {}
+        self.parent = parent
+
+    def define(self, name: str, value: Any) -> None:
+        self.values[name] = value
+
+    def get(self, name: str) -> Any:
+        if name in self.values:
+            return self.values[name]
+        if self.parent:
+            return self.parent.get(name)
+        raise AuraError(f"Undefined name '{name}'")
+
+    def assign(self, name: str, value: Any) -> None:
+        if name in self.values:
+            self.values[name] = value
+        elif self.parent:
+            self.parent.assign(name, value)
+        else:
+            raise AuraError(f"Cannot assign undefined name '{name}'")
+
+
+@dataclass
+class Function:
+    name: str
+    params: list[str]
+    body: list[Any]
+    closure: Environment
+
+
+class ReturnSignal(Exception):
+    def __init__(self, value: Any):
+        self.value = value
+
+
+class Interpreter:
+    def __init__(self, output: Callable[[str], None] = print, input_fn: Callable[[str], str] = input):
+        self.output = output
+        self.input_fn = input_fn
+        self.globals = Environment()
+        self._install_builtins()
+
+    def _install_builtins(self) -> None:
+        builtins = {
+            "print": lambda *xs: self.output(" ".join(str(x) for x in xs)),
+            "input": lambda prompt="": self.input_fn(str(prompt)),
+            "len": len,
+            "type": lambda x: "nil" if x is None else ("bool" if isinstance(x, bool) else "number" if isinstance(x, (int, float)) else "string" if isinstance(x, str) else type(x).__name__),
+            "str": str,
+            "int": int,
+            "float": float,
+            "range": lambda *xs: list(range(*[int(x) for x in xs])),
+            "abs": abs,
+            "min": min,
+            "max": max,
+            "sqrt": math.sqrt,
+        }
+        for name, value in builtins.items():
+            self.globals.define(name, value)
+
+    def run(self, source: str) -> Any:
+        tokens = Lexer(source).scan()
+        statements = Parser(tokens).program()
+        return self.execute(statements, self.globals)
+
+    def execute(self, statements: list[Any], env: Environment) -> Any:
+        result = None
+        for stmt in statements:
+            result = self.statement(stmt, env)
+        return result
+
+    def statement(self, stmt: Any, env: Environment) -> Any:
+        kind = stmt[0]
+        if kind == "let":
+            env.define(stmt[1], self.evaluate(stmt[2], env))
+        elif kind == "assign":
+            env.assign(stmt[1], self.evaluate(stmt[2], env))
+        elif kind == "expr":
+            return self.evaluate(stmt[1], env)
+        elif kind == "fn":
+            env.define(stmt[1], Function(stmt[1], stmt[2], stmt[3], env))
+        elif kind == "return":
+            raise ReturnSignal(None if stmt[1] is None else self.evaluate(stmt[1], env))
+        elif kind == "if":
+            self.execute(stmt[2] if self.truthy(self.evaluate(stmt[1], env)) else stmt[3], Environment(env))
+        elif kind == "while":
+            iterations = 0
+            while self.truthy(self.evaluate(stmt[1], env)):
+                self.execute(stmt[2], Environment(env))
+                iterations += 1
+                if iterations > 1_000_000:
+                    raise AuraError("Loop limit exceeded (1,000,000 iterations)")
+        return None
+
+    @staticmethod
+    def truthy(value: Any) -> bool:
+        return value is not None and value is not False and value != 0 and value != ""
+
+    def evaluate(self, node: Any, env: Environment) -> Any:
+        kind = node[0]
+        if kind == "literal":
+            return node[1]
+        if kind == "name":
+            return env.get(node[1])
+        if kind == "unary":
+            value = self.evaluate(node[2], env)
+            if node[1] == "-":
+                return -value
+            return not self.truthy(value)
+        if kind == "binary":
+            op, left_node, right_node = node[1:]
+            left = self.evaluate(left_node, env)
+            if op == "and":
+                return self.truthy(left) and self.truthy(self.evaluate(right_node, env))
+            if op == "or":
+                return self.truthy(left) or self.truthy(self.evaluate(right_node, env))
+            right = self.evaluate(right_node, env)
+            operations = {
+                "+": lambda: left + right, "-": lambda: left - right,
+                "*": lambda: left * right, "/": lambda: left / right,
+                "%": lambda: left % right, "==": lambda: left == right,
+                "!=": lambda: left != right, "<": lambda: left < right,
+                "<=": lambda: left <= right, ">": lambda: left > right,
+                ">=": lambda: left >= right,
+            }
+            try:
+                return operations[op]()
+            except (TypeError, ZeroDivisionError) as exc:
+                raise AuraError(f"Invalid operation '{op}': {exc}") from exc
+        if kind == "call":
+            callee = self.evaluate(node[1], env)
+            args = [self.evaluate(arg, env) for arg in node[2]]
+            if isinstance(callee, Function):
+                if len(args) != len(callee.params):
+                    raise AuraError(f"{callee.name}() expects {len(callee.params)} argument(s), got {len(args)}")
+                local = Environment(callee.closure)
+                for name, value in zip(callee.params, args):
+                    local.define(name, value)
+                try:
+                    self.execute(callee.body, local)
+                except ReturnSignal as signal:
+                    return signal.value
+                return None
+            if callable(callee):
+                try:
+                    return callee(*args)
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise AuraError(f"Built-in call failed: {exc}") from exc
+            raise AuraError("Only functions can be called")
+        raise AuraError(f"Unknown expression node: {kind}")
+
+
+def run(source: str, output: Callable[[str], None] = print) -> Any:
+    """Execute Aura source and return the final expression result."""
+    return Interpreter(output=output).run(source)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in ("-h", "--help"):
+        print("Usage: python -m aura [run] [FILE.aura]")
+        return 0
+    if args and args[0] == "run":
+        args.pop(0)
+    if args:
+        path = args[0]
+        try:
+            with open(path, "r", encoding="utf-8") as file:
+                run(file.read())
+        except OSError as exc:
+            print(f"aura: {exc}", file=sys.stderr)
+            return 2
+        except AuraError as exc:
+            print(f"aura: {exc}", file=sys.stderr)
+            return 1
+        return 0
+    print("Aura interactive shell — type :quit to exit")
+    interpreter = Interpreter()
+    while True:
+        try:
+            line = input("aura> ")
+            if line.strip() == ":quit":
+                return 0
+            if line.strip():
+                interpreter.run(line)
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        except AuraError as exc:
+            print(f"aura: {exc}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
