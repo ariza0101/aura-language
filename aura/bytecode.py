@@ -38,7 +38,8 @@ class Compiler:
     def __init__(self, source_name: str = "<source>"):
         self.code: list[Instruction] = []
         self.source_name = source_name
-        self.loops: list[dict[str, list[int] | int]] = []
+        self.loops: list[dict[str, Any]] = []
+        self.scope_depth = 0
 
     def emit(self, op: str, arg: Any = None) -> int:
         self.code.append(Instruction(op, arg))
@@ -47,6 +48,14 @@ class Compiler:
     def patch(self, position: int, target: int) -> None:
         old = self.code[position]
         self.code[position] = Instruction(old.op, target)
+
+    def enter_scope(self) -> None:
+        self.emit("ENTER_SCOPE")
+        self.scope_depth += 1
+
+    def exit_scope(self) -> None:
+        self.emit("EXIT_SCOPE")
+        self.scope_depth -= 1
 
     def compile(self, statements: list[Any]) -> Bytecode:
         for statement in statements:
@@ -68,27 +77,27 @@ class Compiler:
         elif kind == "if":
             self.expression(node[1])
             otherwise = self.emit("JUMP_IF_FALSE", -1)
-            self.emit("ENTER_SCOPE")
+            self.enter_scope()
             for child in node[2]:
                 self.statement(child)
-            self.emit("EXIT_SCOPE")
+            self.exit_scope()
             end = self.emit("JUMP", -1)
             self.patch(otherwise, len(self.code))
-            self.emit("ENTER_SCOPE")
+            self.enter_scope()
             for child in node[3]:
                 self.statement(child)
-            self.emit("EXIT_SCOPE")
+            self.exit_scope()
             self.patch(end, len(self.code))
         elif kind == "while":
             start = len(self.code)
             self.expression(node[1])
             done = self.emit("JUMP_IF_FALSE", -1)
-            loop = {"breaks": [], "continue": start}
+            loop = {"breaks": [], "continue": start, "scope_depth": self.scope_depth}
             self.loops.append(loop)
-            self.emit("ENTER_SCOPE")
+            self.enter_scope()
             for child in node[2]:
                 self.statement(child)
-            self.emit("EXIT_SCOPE")
+            self.exit_scope()
             self.emit("JUMP", start)
             end = len(self.code)
             self.patch(done, end)
@@ -99,13 +108,13 @@ class Compiler:
             self.expression(node[2]); self.emit("ITER_INIT")
             start = len(self.code)
             next_item = self.emit("ITER_NEXT", -1)
-            loop = {"breaks": [], "continue": -1}
+            loop = {"breaks": [], "continue": -1, "scope_depth": self.scope_depth}
             self.loops.append(loop)
-            self.emit("ENTER_SCOPE")
+            self.enter_scope()
             self.emit("DEFINE", node[1])
             for child in node[3]:
                 self.statement(child)
-            self.emit("EXIT_SCOPE")
+            self.exit_scope()
             loop["continue"] = len(self.code)
             for jump in loop.get("continues", []):
                 self.patch(jump, loop["continue"])
@@ -119,14 +128,18 @@ class Compiler:
         elif kind == "break":
             if not self.loops:
                 raise AuraError("break can only be used inside a loop")
+            unwind = self.scope_depth - self.loops[-1]["scope_depth"]
+            if unwind:
+                self.emit("UNWIND", unwind)
             self.loops[-1]["breaks"].append(self.emit("JUMP", -1))
         elif kind == "continue":
             if not self.loops:
                 raise AuraError("continue can only be used inside a loop")
             target = self.loops[-1]["continue"]
+            unwind = self.scope_depth - self.loops[-1]["scope_depth"]
+            if unwind:
+                self.emit("UNWIND", unwind)
             if target == -1:
-                # A for-loop's continue target is just after its body. Resolve
-                # this placeholder after the loop body has been emitted.
                 self.loops[-1].setdefault("continues", []).append(self.emit("JUMP", -1))
             else:
                 self.emit("JUMP", target)
@@ -304,6 +317,10 @@ class VirtualMachine:
                     if len(scopes) == 1:
                         raise AuraError("Invalid bytecode scope underflow")
                     scopes.pop()
+                elif op == "UNWIND":
+                    if arg < 0 or arg >= len(scopes):
+                        raise AuraError("Invalid bytecode scope unwind")
+                    del scopes[len(scopes) - arg:]
                 elif op == "JUMP":
                     ip = arg
                 elif op == "JUMP_IF_FALSE":
@@ -352,7 +369,7 @@ class VirtualMachine:
         known = {
             "CONST", "LOAD", "DEFINE", "STORE", "RESULT", "POP", "BUILD_LIST",
             "BUILD_MAP", "INDEX", "SLICE", "MEMBER", "UNARY", "TRUTHY",
-            "BINARY", "CALL", "ENTER_SCOPE", "EXIT_SCOPE", "JUMP",
+            "BINARY", "CALL", "ENTER_SCOPE", "EXIT_SCOPE", "UNWIND", "JUMP",
             "JUMP_IF_FALSE", "JUMP_IF_TRUE", "SET_INDEX", "ITER_INIT",
             "ITER_NEXT", "ITER_END", "HALT",
         }
