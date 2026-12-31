@@ -26,5 +26,11 @@ jobs:
         run: python -m pip check
       - name: Run tests
         run: python -m pytest -q
-      - name: Run example program
+      - name: Run module CLI help
+        run: python -m aura --help
+      - name: Run installed CLI help
+        run: aura --help
+      - name: Run example program through module CLI
         run: python -m aura examples/hello.aura
+      - name: Run example program through installed CLI
+        run: aura examples/hello.aura
