@@ -12,10 +12,13 @@ import sys
 from . import AuraError, Lexer, Parser
 
 
-def check_source(source: str, source_name: str = "<stdin>") -> None:
+def check_source(source: str, source_name: str = "<stdin>", *, type_check: bool = False) -> None:
     """Parse in-memory Aura source without evaluating any statements."""
     try:
         Parser(Lexer(source).scan()).program()
+        if type_check:
+            from .typecheck import check_types
+            check_types(source, source_name)
     except AuraError as exc:
         raise AuraError(
             f"{source_name}: {exc}",
@@ -27,7 +30,7 @@ def check_source(source: str, source_name: str = "<stdin>") -> None:
         ) from exc
 
 
-def check_file(path: str | Path) -> None:
+def check_file(path: str | Path, *, type_check: bool = False) -> None:
     """Read and parse one Aura file without evaluating any statements."""
     source_path = Path(path)
     try:
@@ -38,19 +41,19 @@ def check_file(path: str | Path) -> None:
             phase="io",
             source=str(source_path),
         ) from exc
-    check_source(source, str(source_path))
+    check_source(source, str(source_path), type_check=type_check)
 
 
-def _result(filename: str) -> dict:
+def _result(filename: str, *, type_check: bool = False) -> dict:
     """Return one stable machine-readable result for a source file or stdin."""
     if filename == "-":
         try:
-            check_source(sys.stdin.read())
+            check_source(sys.stdin.read(), type_check=type_check)
         except AuraError as exc:
             return {"file": "-", "ok": False, "diagnostics": [exc.to_dict()]}
         return {"file": "-", "ok": True, "diagnostics": []}
     try:
-        check_file(filename)
+        check_file(filename, type_check=type_check)
     except AuraError as exc:
         return {"file": filename, "ok": False, "diagnostics": [exc.to_dict()]}
     return {"file": filename, "ok": True, "diagnostics": []}
@@ -76,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.files.count("-") > 1:
         parser.error("standard input ('-') may only be specified once")
 
-    results = [_result(filename) for filename in args.files]
+    results = [_result(filename, type_check=args.types) for filename in args.files]
     failed = any(not result["ok"] for result in results)
     if args.json:
         print(json.dumps({"files": results}, ensure_ascii=False, indent=2))
