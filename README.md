@@ -55,6 +55,13 @@ python -m aura
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Media, games, film, AI training, and QA](docs/media-game-film-ai-training-and-qa.md)
 - [Language reference](docs/language.md)
+- [Formal 0.1 language specification](docs/language-specification.md)
+- [Legal and release policy](docs/legal-and-release-policy.md)
+- [Security policy](SECURITY.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Trademark policy](TRADEMARKS.md)
+- [Contributor code of conduct](CODE_OF_CONDUCT.md)
+- [Support policy](SUPPORT.md)
 - [Collections example](examples/collections.aura)
 - [Game inventory example](examples/game_inventory.aura)
 - [Media timeline example](examples/media_timeline.aura)
@@ -129,6 +136,10 @@ A small VS Code language extension now registers .aura files and provides TextMa
 ## External creative tools
 
 Aura does not yet integrate with Blender or ship a game engine or video editor. See the [Blender integration status](docs/blender-integration-status.md) before treating Blender workflows as available.
+
+## Project policies and legal hygiene
+
+Aura is currently distributed under the MIT License (`LICENSE`). Read [legal and release policy](docs/legal-and-release-policy.md), [security policy](SECURITY.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [trademark policy](TRADEMARKS.md). These documents improve project hygiene but are not legal advice or a guarantee against claims. The Aura name has not undergone trademark clearance.
 
 ## Development
 
