@@ -25,7 +25,7 @@ class Token:
 
 
 class Lexer:
-    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw", "finally", "elif"}
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw", "finally", "elif", "match", "case"}
 
     def __init__(self, source: str):
         self.source = source
@@ -253,6 +253,25 @@ class Parser:
             if catch_body is None and finally_body is None:
                 raise AuraError("Expected 'catch' or 'finally' after try block")
             return ("try", body, catch_name, catch_body, finally_body)
+        if self.match("MATCH"):
+            value = self.expression()
+            self.expect("{", "Expected '{' after match value")
+            self.separators()
+            cases = []
+            wildcard_seen = False
+            while not self.at("}"):
+                self.expect("CASE", "Expected 'case' in match block")
+                pattern = self.expression()
+                wildcard = pattern[0] == "name" and pattern[1] == "_"
+                if wildcard_seen:
+                    raise AuraError("Wildcard case must be the final match case")
+                wildcard_seen = wildcard
+                cases.append((pattern, self.block()))
+                self.separators()
+            self.expect("}", "Expected '}' to close match block")
+            if not cases:
+                raise AuraError("match requires at least one case")
+            return ("match", value, cases)
         if self.match("IF"):
             return self.if_statement()
         if self.match("WHILE"):
@@ -757,6 +776,13 @@ class Interpreter:
                 raise pending
         elif kind in ("break", "continue"):
             raise LoopSignal(kind)
+        elif kind == "match":
+            value = self.evaluate(stmt[1], env)
+            for pattern, body in stmt[2]:
+                wildcard = pattern[0] == "name" and pattern[1] == "_"
+                if wildcard or value == self.evaluate(pattern, env):
+                    self.execute(body, Environment(env))
+                    break
         elif kind == "if":
             self.execute(stmt[2] if self.truthy(self.evaluate(stmt[1], env)) else stmt[3], Environment(env))
         elif kind == "while":
