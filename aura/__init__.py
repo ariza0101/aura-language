@@ -468,10 +468,7 @@ class Interpreter:
     def run_file(self, path: str | Path) -> Any:
         """Run a source file, resolving imports relative to that file."""
         file_path = Path(path).expanduser().resolve()
-        try:
-            source = file_path.read_text(encoding="utf-8")
-        except OSError as exc:
-            raise AuraError(f"Cannot read Aura source file '{file_path}': {exc}") from exc
+        source = file_path.read_text(encoding="utf-8")
         return self.run(source, source_path=file_path)
 
     def load_module(self, module_path: str) -> dict[str, Any]:
