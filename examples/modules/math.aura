@@ -1,0 +1,10 @@
+# Example reusable Aura module.
+let pi_approx = 3.14159
+
+fn square(value) {
+    return value * value
+}
+
+fn circle_area(radius) {
+    return pi_approx * square(radius)
+}

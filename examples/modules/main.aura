@@ -1,0 +1,6 @@
+# Run with: python -m aura examples/modules/main.aura
+import "math.aura" as math
+
+print("Pi approximation:", math.pi_approx)
+print("Square of 9:", math.square(9))
+print("Area of radius-2 circle:", math.circle_area(2))

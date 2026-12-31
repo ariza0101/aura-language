@@ -22,6 +22,7 @@ The discovery catalogue now tracks **526 external tools across 13 categories**, 
 - Variables, numbers, strings, booleans, nil, arrays, maps, and indexed reads/writes
 - Arithmetic, comparisons, and boolean operators
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
+- File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
 - Semicolon or newline statement separators, starter built-ins, command-line runner, and interactive shell
 
 ## AI coding agents and specialist skills
@@ -80,7 +81,7 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Media, games, film, AI training, and QA](docs/media-game-film-ai-training-and-qa.md)
 - [Language reference](docs/language.md)
-- [Formal 0.1 language specification](docs/language-specification.md)
+- [Current formal language specification](docs/language-specification.md)
 - [Legal and release policy](docs/legal-and-release-policy.md)
 - [Security policy](SECURITY.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
@@ -88,6 +89,7 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [Contributor code of conduct](CODE_OF_CONDUCT.md)
 - [Support policy](SUPPORT.md)
 - [Collections example](examples/collections.aura)
+- [Module imports example](examples/modules/main.aura)
 - [Game inventory example](examples/game_inventory.aura)
 - [Media timeline example](examples/media_timeline.aura)
 - [Architecture](docs/architecture.md)
@@ -104,7 +106,7 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 
 ## Learn Aura
 
-Start with the [Aura Academy](docs/learn-aura.md), then run the seven beginner lessons in `examples/academy/`.
+Start with the [Aura Academy](docs/learn-aura.md), then run the twelve beginner lessons in `examples/academy/`.
 
 ## Explore apps and integrations
 

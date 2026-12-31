@@ -6,14 +6,15 @@ description: Write, explain, test, and maintain programs in the Aura programming
 # Aura language skill
 
 ## Learn the actual language before coding
-Read the repository's docs/language.md, docs/language-specification.md, aura.json, and tests/test_language.py. The formal specification documents the exact 0.1 semantics. Check examples/collections.aura,
-examples/game_inventory.aura, and examples/media_timeline.aura. The checked-in
+Read the repository's docs/language.md, docs/language-specification.md, aura.json, and tests/test_language.py. The formal specification documents the current implemented semantics. Check examples/collections.aura,
+examples/game_inventory.aura, examples/media_timeline.aura, and examples/modules/main.aura. The checked-in
 interpreter and tests are authoritative; roadmap documents are not implementation.
 
 ## Runtime
 Aura currently runs on a Python 3.10+ tree-walking interpreter.
 
-- Run a file: python -m aura path/to/file.aura
+- Run a file: python -m aura path/to/file.aura (relative imports resolve from the file)
+- Run the module example: python -m aura examples/modules/main.aura
 - Browse integrations: python -m aura apps list
 - Inspect an integration: python -m aura apps show blender
 - Learn Aura: read docs/learn-aura.md and run examples/academy/01-hello.aura through 12-leaderboard.aura
@@ -28,10 +29,14 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Operators: + - * / %, comparisons, and/or/not/!.
 - Control flow: if/else, while, for name in iterable, break, continue.
 - Functions: fn name(parameters) { ... }, return, recursion, and closures.
+- Modules: `import "relative.aura" as alias`; module namespaces support member access such as `alias.value`.
 - Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
 - Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment.
 - Built-ins: print, input, len, type, str, int, float, range, abs, min, max,
   sqrt, append, pop, keys, values, and has.
+
+## Module system
+Imports must use quoted `.aura` paths relative to the importing file. Each module has an isolated environment; its top-level user names are exposed through the alias. Module functions retain their module scope. Imports are cached per interpreter and circular imports are rejected. Absolute paths are rejected, but relative parent-directory segments are allowed. Imports execute source code and are not a sandbox. Use the CLI or `Interpreter.run_file`; in-memory `run(source)` has no import location.
 
 ## Learn Aura step by step
 Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini projects through 12-leaderboard.aura. Do not skip running the examples.
@@ -77,7 +82,7 @@ print(player["name"], player["score"])
 7. Clearly distinguish implemented behavior from roadmap goals.
 
 ## Not implemented
-Classes, module imports, static type checking, a bytecode VM, native compiler,
+Classes, package management, static type checking, a bytecode VM, native compiler,
 language server, game engine, Blender integration, video editor, and AI model
 training are not implemented by this runtime. Game-inventory and media-timeline
 examples demonstrate ordinary data logic only. Do not claim they create or edit

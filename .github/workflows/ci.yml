@@ -87,6 +87,10 @@ jobs:
         run: python -m aura examples/collections.aura
       - name: Run collections example through installed CLI
         run: aura examples/collections.aura
+      - name: Run module import example through both CLIs
+        run: |
+          python -m aura examples/modules/main.aura
+          aura examples/modules/main.aura
       - name: Run game logic example
         run: aura examples/game_inventory.aura
       - name: Run media timeline example
@@ -97,7 +101,12 @@ jobs:
             echo "Testing $lesson"
             aura "$lesson"
           done
-      - name: Verify installation directly from GitHub
+      - name: Verify installation directly from the tested Git ref
         run: |
-          python -m pip install --target /tmp/aura-git-install "git+https://github.com/ariza0101/aura-language.git"
+          REF="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          python -m pip install --target /tmp/aura-git-install "git+https://github.com/ariza0101/aura-language.git@${REF}"
           PYTHONPATH=/tmp/aura-git-install python -c 'from aura import run; assert run("40 + 2") == 42'
+          mkdir -p "$RUNNER_TEMP/aura-module-smoke"
+          printf 'let answer = 42\n' > "$RUNNER_TEMP/aura-module-smoke/values.aura"
+          printf 'import "values.aura" as values\nprint(values.answer)\n' > "$RUNNER_TEMP/aura-module-smoke/main.aura"
+          PYTHONPATH=/tmp/aura-git-install python -m aura "$RUNNER_TEMP/aura-module-smoke/main.aura"

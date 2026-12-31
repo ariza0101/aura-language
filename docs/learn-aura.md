@@ -142,6 +142,10 @@ The `study-learning` skill guides explanations, guided practice, quizzes, flashc
 
 For AI-agent setup and all specialist skills, see [the AI agent setup guide](ai-agent-setup.md).
 
+## Reusable modules
+
+After learning functions and collections, split reusable code into `.aura` files. Read the [module section in the language reference](language.md#modules), then run `python -m aura examples/modules/main.aura`. The example imports a math module using `import "math.aura" as math`, accesses module members with dot notation, and calls functions that retain their module scope. Imports execute source files; only import code you trust.
+
 ## Debugging routine
 
 When a program fails:

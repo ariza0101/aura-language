@@ -99,6 +99,27 @@ print(add(2, 3))
 
 Functions capture the environment in which they are declared. Parameters are local to each call. A function without `return` produces `nil`.
 
+## Modules
+
+Split reusable code into `.aura` files and import it with an alias. Imports are resolved relative to the importing file.
+
+```aura
+# math.aura
+let pi_approx = 3.14159
+fn square(value) { return value * value }
+
+# main.aura
+import "math.aura" as math
+print(math.square(9))
+print(math.pi_approx)
+```
+
+Run the main file with `python -m aura path/to/main.aura`. Modules have isolated top-level environments; their top-level variables and functions are available as members of the imported alias. Module functions keep access to their module's variables. Built-ins are not exported. Each module is loaded once per interpreter instance, and circular imports produce an error.
+
+Imports require a file-backed program, so `Interpreter.run_file(path)` or the CLI must be used. Absolute module paths are rejected, but relative paths can include parent-directory segments. Importing executes code; Aura is not a sandbox, so only import files you trust.
+
+See the [module example](../examples/modules/main.aura) and the [formal module semantics](language-specification.md#modules).
+
 ## Built-ins
 
 - `print(...values)` — print values separated by spaces
@@ -113,4 +134,4 @@ Functions capture the environment in which they are declared. Parameters are loc
 
 ## Limits
 
-This release is a tree-walking interpreter. It has no module system, classes, bytecode VM, native compiler, static type checker, language server, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
+This release is a tree-walking interpreter. It now has basic file-based modules, but no package manager, classes, bytecode VM, native compiler, static type checker, language server, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
