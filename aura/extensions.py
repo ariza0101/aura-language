@@ -17,7 +17,7 @@ PLUGIN_PERMISSIONS = {
 }
 CONNECTOR_PERMISSIONS = {"network.request", "secrets.access", "project.read", "project.write"}
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{2,79}$")
-VERSION_PATTERN = re.compile(r"^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$")
+VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 SECRET_KEYS = {
     "token", "access_token", "refresh_token", "password", "client_secret",
     "api_key", "api_key_value", "private_key", "secret_value",
@@ -190,7 +190,7 @@ def _run_init(kind: str, directory: str, plugin_id: str, name: str) -> int:
     if target.exists():
         print(f"aura: refusing to overwrite existing manifest: {target}", file=sys.stderr)
         return 2
-    target.write_text(json.dumps(_template(kind, plugin_id, name), indent=2) + "\\n", encoding="utf-8")
+    target.write_text(json.dumps(_template(kind, plugin_id, name), indent=2) + "\n", encoding="utf-8")
     print(f"Created {target}")
     print(f"Validate with: python -m aura {kind} validate {target}")
     return 0
