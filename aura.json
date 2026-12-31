@@ -39,7 +39,10 @@
     "builtins",
     "command_line_interface",
     "interactive_shell",
-    "ai_agent_instruction_installer"
+    "ai_agent_instruction_installer",
+    "ai_agent_workspace_installer",
+    "multi_tool_agent_instructions",
+    "reusable_agent_skills"
   ],
   "not_implemented_yet": [
     "classes",
@@ -56,6 +59,8 @@
   "agent_instructions": "AGENTS.md",
   "agent_instruction_files": [
     "AGENTS.md",
+    ".agents/skills/aura-language/SKILL.md",
+    ".claude/skills/aura-language/SKILL.md",
     "CLAUDE.md",
     "GEMINI.md",
     ".github/copilot-instructions.md",
@@ -81,6 +86,8 @@
     "python -m aura --help",
     "python -m aura examples/hello.aura",
     "python -m aura examples/collections.aura",
+    "python -m aura agent list",
+    "python -m aura agent install /tmp/aura-agent-smoke --tools all",
     "python -m aura doctor",
     "python -m aura --version",
     "python -m aura examples/game_inventory.aura",
