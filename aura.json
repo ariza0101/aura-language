@@ -77,6 +77,8 @@
     "python -m pytest -q",
     "python -m aura --help",
     "python -m aura examples/hello.aura",
-    "python -m aura examples/collections.aura"
+    "python -m aura examples/collections.aura",
+    "python -m aura doctor",
+    "python -m aura --version"
   ]
 }
