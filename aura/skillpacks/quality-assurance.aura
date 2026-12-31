@@ -1,0 +1,11 @@
+# Aura-native skill pack: Quality assurance and release testing
+fn skill() {
+    return {
+        id: "quality-assurance",
+        title: "Quality assurance and release testing",
+        summary: "Plan risk-based tests and verify software releases",
+        workflow: ["Understand requirements and identify high-risk user journeys", "Create traceable acceptance criteria and test cases", "Cover positive, negative, boundary, and regression scenarios", "Automate stable checks and keep test data isolated", "Reproduce failures and capture minimal diagnostic evidence", "Verify fixes and run the relevant regression suite", "Report release status with evidence and known risks"],
+        guardrails: ["Do not report tests as passed unless they ran successfully", "Do not hide flaky or skipped tests", "Never use production personal data in test fixtures", "Do not approve a release with unresolved critical risks"]
+    }
+}
+skill()
