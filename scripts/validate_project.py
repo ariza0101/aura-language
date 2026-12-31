@@ -9,6 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def readme_links(markdown: str) -> list[str]:
+    """Return local and external Markdown link targets from a document."""
+    return re.findall(r"\\]\\(([^)]+)\\)", markdown)
+
+
 def validate() -> list[str]:
     errors: list[str] = []
     manifest_path = ROOT / "aura.json"
@@ -43,7 +48,7 @@ def validate() -> list[str]:
     readme = ROOT / "README.md"
     if readme.is_file():
         markdown = readme.read_text(encoding="utf-8")
-        for raw_target in re.findall(r"\\]\\(([^)]+)\\)", markdown):
+        for raw_target in readme_links(markdown):
             target = raw_target.split("#", 1)[0].strip()
             if not target or "://" in target or target.startswith("mailto:"):
                 continue
