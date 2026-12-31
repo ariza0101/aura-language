@@ -140,3 +140,17 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - Security-sensitive work needs threat modelling and permission boundaries.
 - Performance claims require reproducible benchmarks on named hardware and workloads.
 - Do not claim Aura replaces Windows, C++, established game engines, or professional creative tools until real capabilities are implemented and independently validated.
+
+
+## 13. Creative editing and production suite
+
+- [ ] Shared creative UI foundation: docks, timelines, node graphs, layers, history, autosave, and plugin APIs
+- [ ] Aura Edit: multitrack video, multicam, proxies, colour grading, titles, compositing, and export queues
+- [ ] Aura Image: layers, masks, RAW workflows, retouching, vector tools, typography, and batch processing
+- [ ] Aura Audio: recording, multitrack editing, MIDI, mixing, effects, mastering, and spatial audio
+- [ ] Aura Motion: node compositing, motion graphics, tracking, keyframes, and render queues
+- [ ] Aura 3D: modelling, sculpting integrations, UVs, materials, rigging, animation, and rendering
+- [ ] Aura CAD: parametric design, assemblies, constraints, and technical drawing
+- [ ] AI-assisted editing with human review, non-destructive operations, provenance, and licensing safeguards
+- [ ] Hardware-accelerated media pipelines, colour management, codec validation, and real-media test corpus
+- [ ] Collaborative review, versioning, media relinking, cloud rendering, and production delivery workflows
