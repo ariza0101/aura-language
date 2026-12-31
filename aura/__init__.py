@@ -584,6 +584,30 @@ def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
+        print("       python -m aura doctor")
+        print("       python -m aura --version")
+        return 0
+    if args and args[0] in ("-V", "--version"):
+        print("Aura 0.1.0 (Python-hosted tree-walking interpreter)")
+        return 0
+    if args and args[0] == "doctor":
+        checks = []
+        try:
+            if sys.version_info < (3, 10):
+                raise AuraError("Python 3.10 or newer is required")
+            checks.append(f"Python {sys.version_info.major}.{sys.version_info.minor}: OK")
+            if run("40 + 2") != 42:
+                raise AuraError("Arithmetic smoke test returned an unexpected result")
+            checks.append("Arithmetic: OK")
+            if run('let items = [1, 2]\\nitems[0] = 9\\nlet data = {"ok": items[0]}\\ndata["next"] = 42\\ndata["next"]') != 42:
+                raise AuraError("Collections smoke test returned an unexpected result")
+            checks.append("Arrays, maps, and indexed assignment: OK")
+        except AuraError as exc:
+            print(f"aura doctor: FAIL: {exc}", file=sys.stderr)
+            return 1
+        print("Aura doctor: OK")
+        for check in checks:
+            print(f"- {check}")
         return 0
     if args and args[0] == "run":
         args.pop(0)
