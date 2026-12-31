@@ -54,6 +54,9 @@ python -m aura
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
+- [AI agent quickstart](docs/ai-agent-quickstart.md)
+- [Quality and test policy](docs/quality-and-test-policy.md)
+- [Blender integration status](docs/blender-integration-status.md)
 
 ## Use Aura with coding AIs
 
