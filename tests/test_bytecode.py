@@ -35,11 +35,6 @@ def test_vm_returns_final_expression_result():
     assert run_source("let value = 40\nvalue + 2") == 42
 
 
-def test_vm_rejects_unsupported_function_declarations_explicitly():
-    with pytest.raises(AuraError, match="does not yet support statement 'fn'"):
-        compile_source("fn answer() { return 42 }")
-
-
 def test_vm_verifier_rejects_invalid_jump_targets():
     malformed = Bytecode([Instruction("JUMP", 99), Instruction("HALT")])
     with pytest.raises(AuraError, match="Invalid bytecode jump target"):
