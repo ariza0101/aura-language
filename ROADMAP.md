@@ -247,3 +247,17 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Publishing operations: calendars, platform validation, rights tracking, analytics imports, and archive packages
 - [ ] Permission-scoped production agents with reversible plans, audit logs, and approval gates
 - [ ] Validate long-duration capture, stream stability, sync, exports, privacy, accessibility, recovery, and interoperability
+
+
+## 20. Media Foundry, Game Studio, Film Studio, AI training, and QA
+
+- [ ] Aura Game Studio genre templates: platformers, RPGs, strategy, simulation, racing, sports, puzzle, rhythm, horror, survival, sandbox, educational, and multiplayer games
+- [ ] Complete game creation workflow: editor, visual scripting, 2D/3D tools, animation, physics, audio, UI, assets, profiling, packaging, and release
+- [ ] Aura Film Studio: screenwriting, storyboards, previs, budgets, schedules, production reports, dailies, editorial, VFX, sound, colour, finishing, and delivery
+- [ ] Aura Animation Studio: 2D, 3D, stop-motion, rigging, character/creature animation, motion capture, and cinematic workflows
+- [ ] Media Foundry: video, image, audio, motion graphics, 3D, podcasts, capture, live streaming, clips, and creator publishing
+- [ ] Aura AI Lab: governed datasets, model evaluation, fine-tuning adapters, training orchestration, experiment tracking, model registry, and deployment
+- [ ] Specialist AI assistants for coding, game QA, film continuity, editing, captions, audio diagnostics, asset management, and release engineering
+- [ ] Aura QA: unit, property, fuzz, integration, end-to-end, visual/audio/media golden tests, compatibility, performance, accessibility, security, and recovery
+- [ ] Continuous integration with pull-request gates, nightly matrices, regression tracking, signed evidence bundles, and rollback tests
+- [ ] Validate complete user journeys and real exported artifacts before marking any product capability complete
