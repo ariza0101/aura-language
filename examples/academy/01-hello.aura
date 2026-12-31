@@ -1,0 +1,3 @@
+# Lesson 1: your first Aura program
+print("Hello from Aura!")
+print("I am learning to code.")
