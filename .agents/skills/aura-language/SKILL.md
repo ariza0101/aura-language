@@ -34,9 +34,9 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Functions: fn name(parameters) { ... }, return, recursion, and closures.
 - Modules: `import "relative.aura" as alias`; module namespaces support member access such as `alias.value`.
 - Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
-- Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment.
+- Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment, and `delete(map, key)` for removal.
 - Built-ins: print, assert, input, len, type, str, int, float, range, abs, min, max, floor, ceil, round,
-  sum, all, any, sqrt, append, pop, keys, values, and has.
+  sum, all, any, sqrt, append, pop, keys, values, has, and delete.
 
 ## Module system
 Imports must use quoted `.aura` paths relative to the importing file. Each module has an isolated environment; its top-level user names are exposed through the alias. Module functions retain their module scope. Imports are cached per interpreter and circular imports are rejected. Absolute paths are rejected, but relative parent-directory segments are allowed. Imports execute source code and are not a sandbox. Use the CLI or `Interpreter.run_file`; in-memory `run(source)` has no import location.
