@@ -573,3 +573,26 @@ def test_assert_builtin_uses_aura_truthiness_for_empty_collections():
 def test_assertions_example_runs(capsys):
     assert main(["examples/assertions.aura"]) == 0
     assert "All checks passed" in capsys.readouterr().out
+
+def test_numeric_rounding_builtins():
+    output = []
+    run("""
+print(floor(3.9))
+print(floor(-3.1))
+print(ceil(3.1))
+print(ceil(-3.9))
+print(round(3.14159, 2))
+print(round(2.5))
+""", output.append)
+    assert output == ["3", "-4", "4", "-3", "3.14", "2"]
+
+
+@pytest.mark.parametrize("source, message", [
+    ("floor(true)", "floor() expects a number"),
+    ('ceil("4")', "ceil() expects a number"),
+    ("round(1.2, 1.5)", "round() digits must be an integer"),
+    ("round(false)", "round() expects a number"),
+])
+def test_numeric_rounding_builtins_validate_arguments(source, message):
+    with pytest.raises(AuraError, match=re.escape(message)):
+        run(source)
