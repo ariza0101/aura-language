@@ -81,7 +81,7 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Media, games, film, AI training, and QA](docs/media-game-film-ai-training-and-qa.md)
 - [Language reference](docs/language.md)
-- [Formal 0.1 language specification](docs/language-specification.md)
+- [Current formal language specification](docs/language-specification.md)
 - [Legal and release policy](docs/legal-and-release-policy.md)
 - [Security policy](SECURITY.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
