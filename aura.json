@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "name": "Aura",
+  "package": "aura-lang",
+  "version": "0.1.0",
+  "description": "An experimental general-purpose programming language with a Python-hosted tree-walking interpreter.",
+  "repository": "https://github.com/ariza0101/aura-language",
+  "license": "MIT",
+  "runtime": {
+    "implementation": "Python",
+    "minimum_python": "3.10",
+    "execution_model": "tree-walking interpreter",
+    "install": "python -m pip install -e \".[dev]\"",
+    "run_file": "python -m aura path/to/file.aura",
+    "repl": "python -m aura"
+  },
+  "implemented_features": [
+    "variables",
+    "numbers",
+    "strings",
+    "booleans",
+    "nil",
+    "arithmetic",
+    "comparisons",
+    "boolean_operators",
+    "if_else",
+    "while_loops",
+    "for_in_loops",
+    "break",
+    "continue",
+    "functions",
+    "recursion",
+    "closures",
+    "builtins",
+    "command_line_interface",
+    "interactive_shell"
+  ],
+  "not_implemented_yet": [
+    "array_literal_syntax",
+    "map_literal_syntax",
+    "classes",
+    "module_imports",
+    "static_type_checker",
+    "bytecode_vm",
+    "native_compiler",
+    "language_server",
+    "game_engine",
+    "blender_integration",
+    "video_editor",
+    "ai_model_training"
+  ],
+  "agent_instructions": "AGENTS.md",
+  "language_reference": "docs/language.md",
+  "examples": ["examples/hello.aura"],
+  "validation": [
+    "python -m compileall -q aura tests",
+    "python -m pip check",
+    "python -m pytest -q",
+    "python -m aura --help",
+    "python -m aura examples/hello.aura"
+  ]
+}
