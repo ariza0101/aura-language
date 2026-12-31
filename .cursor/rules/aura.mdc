@@ -1,0 +1,10 @@
+---
+description: Repository-wide Aura language engineering rules
+alwaysApply: true
+---
+
+Follow the repository's `AGENTS.md`, `aura.json`, and `docs/language.md`.
+
+Aura is currently an early Python-hosted tree-walking interpreter. Roadmap ideas are not implemented features. Never claim a compiler, game engine, Blender integration, video editor, or model trainer exists unless code and tests prove it.
+
+After every code change, add regression tests and run all validation commands in `AGENTS.md`. Fix failures and report exact test results and limitations.
