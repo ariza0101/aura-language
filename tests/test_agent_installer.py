@@ -81,7 +81,7 @@ def test_cli_reports_invalid_agent_without_crashing(tmp_path: Path, capsys):
 
 def test_reusable_skill_example_executes_in_the_current_interpreter():
     skill = _content("agents-skill")
-    match = re.search(r"```aura\\s*(.*?)\\s*```", skill, re.DOTALL)
+    match = re.search(r"```aura\s*(.*?)\s*```", skill, re.DOTALL)
     assert match is not None
     program = match.group(1)
     output = []
