@@ -328,3 +328,9 @@ def test_map_with_numeric_keys():
     output = []
     run('let scores = {1: "one", 2: "two"}\nprint(scores[2])', output.append)
     assert output == ["two"]
+
+
+def test_print_and_str_use_aura_value_formatting():
+    output = []
+    run('print(true, false, nil)\nprint(str([true, 2]))', output.append)
+    assert output == ["true false nil", "[true, 2]"]
