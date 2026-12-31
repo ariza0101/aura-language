@@ -52,6 +52,7 @@ jobs:
         run: |
           aura apps list
           aura apps show blender
+          aura apps show vscode
           aura apps list --category ai-coding-agents
       - name: Smoke-test AI agent instruction installation
         run: |
