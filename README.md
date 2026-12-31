@@ -17,8 +17,8 @@ python -m aura
 
 - Variables, numbers, strings, booleans, and nil
 - Arithmetic, comparisons, and boolean operators
-- If/else, while loops, functions, recursion, and closures
-- Starter built-ins, command-line runner, and interactive shell
+- If/else, while and for-in loops, break/continue, functions, recursion, and closures
+- Semicolon or newline statement separators, starter built-ins, command-line runner, and interactive shell
 
 ## The complete vision
 
