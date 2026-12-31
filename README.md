@@ -27,7 +27,7 @@ python -m aura
 - **Web and cloud:** complete frontend/backend applications, databases, real-time systems, browser testing, and deployment.
 - **Desktop software:** cross-platform native apps, professional creative tools, developer tools, business software, and system utilities.
 - **Operating systems:** a low-level systems subset, kernel and driver experiments, services, utilities, and desktop environment exploration.
-- **Creative production:** professional video, photo, audio, motion graphics, compositing, 3D, animation, CAD, media pipelines, screenwriting, storyboards, film production, virtual production, VFX, sound, colour, finishing, live streaming, photography, advanced simulation, motion capture, XR, graphic design, publishing, product visualisation, architecture, BIM, engineering, manufacturing, 3D printing, music production, podcasts, 2D animation, interactive storytelling, GIS, educational media, and AI-assisted non-destructive editing.
+- **Creative production:** professional video, photo, audio, motion graphics, compositing, 3D, animation, CAD, media pipelines, screenwriting, storyboards, film production, virtual production, VFX, sound, colour, finishing, live streaming, photography, advanced simulation, motion capture, XR, graphic design, publishing, product visualisation, architecture, BIM, engineering, manufacturing, 3D printing, music production, podcasts, 2D animation, interactive storytelling, GIS, educational media, professional video editing, automated clipping, gameplay replay, live streaming, multicamera broadcast, and creator publishing, and AI-assisted non-destructive editing.
 - **Games and 3D:** rendering, physics, animation, inverse kinematics, asset pipelines, multiplayer, creator tools, and modding.
 - **Mobile:** iOS and Android integrations, responsive apps, sensors, offline storage, and notifications.
 - **Data and science:** numerical computing, analytics, visualisation, machine learning, and simulation.
@@ -47,6 +47,7 @@ python -m aura
 - [Advanced effects, sound design, and 3D creation](docs/advanced-effects-sound-and-3d.md)
 - [Live production, photography, simulation, XR, and publishing](docs/live-photo-simulation-xr-publishing.md)
 - [Engineering, manufacturing, music, animation, and learning](docs/engineering-music-animation-and-learning.md)
+- [Games, video editing, clipping, and streaming](docs/games-video-editing-clipping-streaming.md)
 - [Engineering principles and quality gates](docs/engineering-principles-and-quality.md)
 - [Language reference](docs/language.md)
 - [Architecture](docs/architecture.md)
