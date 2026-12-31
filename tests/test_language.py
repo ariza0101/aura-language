@@ -237,3 +237,76 @@ def test_cli_runs_example_file(capsys):
     output = capsys.readouterr().out
     assert "Hello from Aura!" in output
     assert "9 squared is 81" in output
+
+
+def test_array_literal_and_indexing():
+    output = []
+    run("let items = [10, 20, 30]\nprint(items[0])\nprint(items[2])", output.append)
+    assert output == ["10", "30"]
+
+
+def test_array_can_contain_expressions_and_nested_arrays():
+    output = []
+    run("let items = [2 + 3, [7, 8]]\nprint(items[0])\nprint(items[1][1])", output.append)
+    assert output == ["5", "8"]
+
+
+def test_map_literal_and_string_key_indexing():
+    output = []
+    run('let player = {"name": "Ari", "score": 12}\nprint(player["name"])\nprint(player["score"])', output.append)
+    assert output == ["Ari", "12"]
+
+
+def test_map_accepts_expression_keys_and_values():
+    output = []
+    run('let key = "level"\nlet data = {key: 2 + 3}\nprint(data[key])', output.append)
+    assert output == ["5"]
+
+
+def test_collection_builtins_append_pop_keys_values_and_has():
+    output = []
+    run('''
+let items = [1, 2]
+append(items, 3)
+print(len(items))
+print(pop(items))
+print(has(items, 1))
+let data = {"x": 4, "y": 5}
+print(len(keys(data)))
+print(len(values(data)))
+print(has(data, "x"))
+''', output.append)
+    assert output == ["3", "3", "true", "2", "2", "true"]
+
+
+def test_string_indexing():
+    output = []
+    run('print("Aura"[1])', output.append)
+    assert output == ["u"]
+
+
+@pytest.mark.parametrize("source", [
+    "print([1, 2][9])",
+    'print({"x": 1}["missing"])',
+])
+def test_invalid_collection_index_is_reported(source):
+    with pytest.raises(AuraError, match="Invalid index"):
+        run(source)
+
+
+def test_indexing_non_indexable_value_is_reported():
+    with pytest.raises(AuraError, match="Invalid index"):
+        run("print(42[0])")
+
+
+def test_collection_builtins_validate_arguments():
+    with pytest.raises(AuraError, match=r"append\(\) expects an array"):
+        run("append(4, 5)")
+    with pytest.raises(AuraError, match=r"keys\(\) expects a map"):
+        run("keys([1, 2])")
+
+
+def test_map_duplicate_key_uses_last_value():
+    output = []
+    run('let data = {"x": 1, "x": 2}\nprint(data["x"])', output.append)
+    assert output == ["2"]
