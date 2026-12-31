@@ -18,6 +18,7 @@ A failing test must be investigated and fixed. Do not skip, xfail, weaken, delet
 - Regression: every fixed bug gets a test that fails before the fix and passes after.
 - Property/fuzz: parser robustness, malformed input, bounded execution, and value invariants.
 - Integration: installed package, CLI, REPL, file execution, editor tooling, and package installation.
+- Aura-native tests: run trusted `.aura` test scripts with `aura test`; each file receives a fresh interpreter.
 - Cross-version: every supported Python version.
 - Domain: browser, game, graphics, Blender, media, audio, GPU, and model-training checks only when a real implementation and test environment exist.
 - Documentation: links, code snippets, manifests, and examples remain consistent with implementation.
