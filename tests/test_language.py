@@ -224,7 +224,7 @@ def test_repl_interpreter_keeps_state_between_runs():
 
 def test_cli_help(capsys):
     assert main(["--help"]) == 0
-    assert "Usage:" in capsys.readouterr().out
+    help_output = capsys.readouterr().out\n    assert "Usage:" in help_output\n    assert "aura agent install" in help_output
 
 
 def test_cli_missing_file_returns_error(capsys):
