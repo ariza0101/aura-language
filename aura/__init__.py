@@ -97,7 +97,7 @@ class Lexer:
         while self.i < len(self.source) and (self.source[self.i].isalnum() or self.source[self.i] == "_"):
             self.advance()
         word = self.source[start:self.i]
-        self.add(word.upper() if word in self.KEYWORDS else "IDENT", word, line, col)
+        self.add("OP" if word in ("and", "or", "not") else word.upper() if word in self.KEYWORDS else "IDENT", word, line, col)
 
     def string(self, line: int, col: int, quote: str) -> None:
         self.advance()
