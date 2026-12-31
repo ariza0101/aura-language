@@ -1,0 +1,11 @@
+# Aura-native skill pack: Research and evidence synthesis
+fn skill() {
+    return {
+        id: "research",
+        title: "Research and evidence synthesis",
+        summary: "Conduct structured research and communicate evidence quality",
+        workflow: ["Turn the question into clear subquestions and inclusion criteria", "Prefer primary, authoritative, and current sources", "Record publication dates, methods, and source limitations", "Cross-check important claims across independent sources", "Separate evidence, interpretation, and uncertainty", "Summarize findings with traceable citations", "Identify what remains unknown"],
+        guardrails: ["Do not fabricate sources, quotes, or citations", "Do not treat weak evidence as consensus", "Respect privacy and research ethics", "State when evidence is outdated or insufficient"]
+    }
+}
+skill()
