@@ -76,3 +76,16 @@ def test_agent_installer_does_not_overwrite_without_force(tmp_path, capsys):
     assert agent_main(["install", str(tmp_path), "--tools", "claude"]) == 0
     assert (tmp_path / "CLAUDE.md").read_text(encoding="utf-8") == "custom"
     assert "1 kept" in capsys.readouterr().out
+
+
+def test_installer_generates_reusable_codex_and_claude_skills(tmp_path):
+    written, skipped = install(tmp_path, ["codex-skill", "claude-skill"])
+    assert skipped == []
+    assert written == [
+        ".agents/skills/aura-language/SKILL.md",
+        ".claude/skills/aura-language/SKILL.md",
+    ]
+    for relative in written:
+        content = (tmp_path / relative).read_text(encoding="utf-8")
+        assert content.startswith("---\nname: aura-language\n")
+        assert "tree-walking interpreter" in content
