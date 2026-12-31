@@ -26,7 +26,7 @@ Operator precedence, from low to high: `or`, `and`, equality, comparison, additi
 
 ## Arrays and maps
 
-Arrays use square brackets and zero-based indexes. Arrays can contain mixed values and nested arrays.
+Arrays use square brackets and zero-based indexes. Arrays can contain mixed values and nested arrays. Array and map literals may span multiple lines; separate entries with commas.
 
 ```aura
 let inventory = ["potion", "key", "map"]
