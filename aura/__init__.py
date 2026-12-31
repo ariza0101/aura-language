@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+from pathlib import Path
 import sys
 from typing import Any, Callable
 
@@ -24,7 +25,7 @@ class Token:
 
 
 class Lexer:
-    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not"}
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as"}
 
     def __init__(self, source: str):
         self.source = source
@@ -72,7 +73,7 @@ class Lexer:
                 elif ch in "+-*/%<>=!":
                     self.advance()
                     self.add("OP", ch, line, col)
-                elif ch in "(){} ,;[]:":
+                elif ch in "(){} ,;[]:.":
                     self.advance()
                     if ch != " ":
                         self.add(ch, ch, line, col)
@@ -177,6 +178,11 @@ class Parser:
         return body
 
     def statement(self) -> Any:
+        if self.match("IMPORT"):
+            module_path = self.expect("STRING", "Expected a quoted module path after import").value
+            self.expect("AS", "Expected as after module path")
+            alias = self.expect("IDENT", "Expected module alias after as").value
+            return ("import", module_path, alias)
         if self.match("LET"):
             name = self.expect("IDENT", "Expected variable name").value
             self.expect("OP", "Expected '=' after variable name")
@@ -298,6 +304,11 @@ class Parser:
                 self.expect("]", "Expected ']' after index")
                 left = ("index", left, index)
                 continue
+            if self.at(".") and 8 >= minimum:
+                self.take()
+                name = self.expect("IDENT", "Expected member name after dot").value
+                left = ("member", left, name)
+                continue
             if self.at("(") and 8 >= minimum:
                 self.take()
                 args = []
@@ -367,7 +378,10 @@ class Interpreter:
         self.output = output
         self.input_fn = input_fn
         self.globals = Environment()
-        self._install_builtins()
+        self.current_path: Path | None = None
+        self.module_cache: dict[Path, dict[str, Any]] = {}
+        self.loading_modules: list[Path] = []
+        self.builtin_names = self._install_builtins()
 
     @classmethod
     def _stringify(cls, value: Any) -> str:
@@ -384,7 +398,7 @@ class Interpreter:
             return "{" + ", ".join(pairs) + "}"
         return str(value)
 
-    def _install_builtins(self) -> None:
+    def _install_builtins(self, env: Environment | None = None) -> set[str]:
         builtins = {
             "print": lambda *xs: self.output(" ".join(self._stringify(x) for x in xs)),
             "input": lambda prompt="": self.input_fn(str(prompt)),
@@ -404,8 +418,10 @@ class Interpreter:
             "values": lambda value: list(value.values()) if isinstance(value, dict) else self._collection_error("values", "a map"),
             "has": self._has,
         }
+        target = env or self.globals
         for name, value in builtins.items():
-            self.globals.define(name, value)
+            target.define(name, value)
+        return set(builtins)
 
     @staticmethod
     def _collection_error(name: str, expected: str) -> Any:
@@ -433,15 +449,70 @@ class Interpreter:
             raise AuraError("has() expects an array, map, or string")
         return value in collection
 
-    def run(self, source: str) -> Any:
-        tokens = Lexer(source).scan()
-        statements = Parser(tokens).program()
+    def run(self, source: str, source_path: str | Path | None = None) -> Any:
+        previous_path = self.current_path
+        if source_path is not None:
+            self.current_path = Path(source_path).expanduser().resolve()
         try:
-            return self.execute(statements, self.globals)
-        except ReturnSignal as signal:
-            raise AuraError("return can only be used inside a function") from signal
-        except LoopSignal as signal:
-            raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
+            tokens = Lexer(source).scan()
+            statements = Parser(tokens).program()
+            try:
+                return self.execute(statements, self.globals)
+            except ReturnSignal as signal:
+                raise AuraError("return can only be used inside a function") from signal
+            except LoopSignal as signal:
+                raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
+        finally:
+            self.current_path = previous_path
+
+    def run_file(self, path: str | Path) -> Any:
+        """Run a source file, resolving imports relative to that file."""
+        file_path = Path(path).expanduser().resolve()
+        try:
+            source = file_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            raise AuraError(f"Cannot read Aura source file '{file_path}': {exc}") from exc
+        return self.run(source, source_path=file_path)
+
+    def load_module(self, module_path: str) -> dict[str, Any]:
+        if self.current_path is None:
+            raise AuraError("import requires running an Aura file; use Interpreter.run_file() or the CLI")
+        requested = Path(module_path)
+        if requested.is_absolute():
+            raise AuraError("module imports must use paths relative to the importing file")
+        resolved = (self.current_path.parent / requested).resolve()
+        if resolved in self.module_cache:
+            return self.module_cache[resolved]
+        if resolved in self.loading_modules:
+            chain = " -> ".join(path.name for path in [*self.loading_modules, resolved])
+            raise AuraError(f"Circular module import: {chain}")
+        if resolved.suffix != ".aura":
+            raise AuraError("Aura module paths must end with .aura")
+        if not resolved.is_file():
+            raise AuraError(f"Module file not found: {module_path}")
+        module_env = Environment()
+        self._install_builtins(module_env)
+        self.loading_modules.append(resolved)
+        previous_path = self.current_path
+        try:
+            self.current_path = resolved
+            source = resolved.read_text(encoding="utf-8")
+            statements = Parser(Lexer(source).scan()).program()
+            try:
+                self.execute(statements, module_env)
+            except ReturnSignal as signal:
+                raise AuraError("return can only be used inside a module function") from signal
+            except LoopSignal as signal:
+                raise AuraError(f"{signal.kind} can only be used inside a loop") from signal
+            exports = {name: value for name, value in module_env.values.items()
+                       if name not in self.builtin_names}
+            self.module_cache[resolved] = exports
+            return exports
+        except OSError as exc:
+            raise AuraError(f"Cannot read module '{module_path}': {exc}") from exc
+        finally:
+            self.current_path = previous_path
+            self.loading_modules.pop()
 
     def execute(self, statements: list[Any], env: Environment) -> Any:
         result = None
@@ -451,7 +522,9 @@ class Interpreter:
 
     def statement(self, stmt: Any, env: Environment) -> Any:
         kind = stmt[0]
-        if kind == "let":
+        if kind == "import":
+            env.define(stmt[2], self.load_module(stmt[1]))
+        elif kind == "let":
             env.define(stmt[1], self.evaluate(stmt[2], env))
         elif kind == "assign":
             env.assign(stmt[1], self.evaluate(stmt[2], env))
@@ -533,6 +606,11 @@ class Interpreter:
                 return collection[index]
             except (IndexError, KeyError, TypeError) as exc:
                 raise AuraError(f"Invalid index: {exc}") from exc
+        if kind == "member":
+            target = self.evaluate(node[1], env)
+            if isinstance(target, dict) and node[2] in target:
+                return target[node[2]]
+            raise AuraError(f"Module or map has no member '{node[2]}'")
         if kind == "unary":
             value = self.evaluate(node[2], env)
             if node[1] == "-":
@@ -647,8 +725,7 @@ def main(argv: list[str] | None = None) -> int:
     if args:
         path = args[0]
         try:
-            with open(path, "r", encoding="utf-8") as file:
-                run(file.read())
+            Interpreter().run_file(path)
         except OSError as exc:
             print(f"aura: {exc}", file=sys.stderr)
             return 2
