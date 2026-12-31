@@ -95,4 +95,4 @@ def test_aura_native_skillpacks_are_packaged_and_documented():
     assert "aura_native_skillpacks" in manifest["implemented_features"]
     assert "aura skill list" in (root / "README.md").read_text(encoding="utf-8")
     assert (root / "docs" / "ai-skill-library.md").is_file()
-    assert "45 Aura-authored" in (root / "docs" / "ai-skill-library.md").read_text(encoding="utf-8")
+    assert "45 reusable skill packs" in (root / "docs" / "ai-skill-library.md").read_text(encoding="utf-8")
