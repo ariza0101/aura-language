@@ -75,6 +75,23 @@ def _manifest(root: Path) -> tuple[dict, Path]:
     return data, path
 
 
+def _tree_digest(root: Path) -> str:
+    """Hash package source files deterministically, without generated metadata."""
+    digest = hashlib.sha256()
+    ignored = {".git", ".aura", "__pycache__"}
+    for path in sorted(root.rglob("*"), key=lambda item: item.relative_to(root).as_posix()):
+        relative = path.relative_to(root)
+        if any(part in ignored for part in relative.parts):
+            continue
+        if path.is_symlink():
+            raise ValueError(f"package source contains a symlink: {relative}")
+        if path.is_file():
+            digest.update(relative.as_posix().encode("utf-8"))
+            digest.update(bytes([0]))
+            digest.update(path.read_bytes())
+            digest.update(bytes([0]))
+    return digest.hexdigest()
+
 def _resolve(
     root: Path, stack: tuple[Path, ...] = (), workspace_root: Path | None = None
 ) -> list[dict]:
@@ -91,6 +108,7 @@ def _resolve(
         "version": data["version"],
         "manifest": str(manifest_path.relative_to(root)),
         "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        "source_sha256": _tree_digest(root),
         "source": str(root.relative_to(workspace_root)),
     }
     records = [record]
