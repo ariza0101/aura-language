@@ -57,3 +57,29 @@ fn outer() {
 }
 let result = outer() + "!"
 """)
+
+
+def test_partial_return_branch_remains_dynamic():
+    # A function may reach its end without returning, so the literal return
+    # type is not a sound description of every call.
+    check_types("""
+fn maybe(flag) {
+    if flag { return 42 }
+}
+let result = maybe(true)
+result + " is not statically safe to reject"
+""")
+
+
+def test_nested_complete_return_branches_still_infer_precisely():
+    with pytest.raises(AuraError, match="operator '\\+' cannot combine number and string"):
+        check_types("""
+fn choose(flag) {
+    if flag {
+        if flag { return 1 } else { return 2 }
+    } else {
+        return 3
+    }
+}
+let result = choose(true) + "wrong"
+""")

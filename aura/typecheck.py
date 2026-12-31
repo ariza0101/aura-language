@@ -175,10 +175,30 @@ class StaticTypeChecker:
         return UNKNOWN
 
     @staticmethod
-    def _merge_return_types(values: list[TypeInfo]) -> TypeInfo:
-        """Infer a return type only when every explicit return agrees."""
+    def _always_returns(statements: list[Any]) -> bool:
+        """Return whether every path through a statement list must return.
+
+        Loops and try/match constructs are deliberately treated as potentially
+        falling through until their control-flow semantics are modelled here.
+        """
+        for statement in statements:
+            kind = statement[0]
+            if kind == "return":
+                return True
+            if kind == "if":
+                yes_returns = StaticTypeChecker._always_returns(statement[2])
+                no_returns = StaticTypeChecker._always_returns(statement[3])
+                if yes_returns and no_returns:
+                    return True
+        return False
+
+    @staticmethod
+    def _merge_return_types(values: list[TypeInfo], *, complete: bool = True) -> TypeInfo:
+        """Infer a precise type only when all function paths return that type."""
         if not values:
             return NIL
+        if not complete:
+            return UNKNOWN
         first = values[0]
         if all(value == first for value in values[1:]):
             return first
@@ -211,7 +231,10 @@ class StaticTypeChecker:
                 self.return_types.append([])
                 try:
                     self.statements(body)
-                    inferred = self._merge_return_types(self.return_types[-1])
+                    inferred = self._merge_return_types(
+                        self.return_types[-1],
+                        complete=self._always_returns(body),
+                    )
                 finally:
                     self.return_types.pop()
                     self.scopes, self.functions = old_scopes, old_functions
