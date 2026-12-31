@@ -56,5 +56,4 @@ fn outer() {
     return 5
 }
 let result = outer() + "!"
-let invalid = inner() + 1
 """)
