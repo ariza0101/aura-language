@@ -61,3 +61,23 @@ def test_manifest_marks_collections_as_implemented():
     assert "array_literal_syntax" not in planned
     assert "map_literal_syntax" not in planned
     assert "examples/collections.aura" in manifest["examples"]
+
+
+def test_module_imports_are_registered_and_documented():
+    manifest = json.loads((ROOT / "aura.json").read_text(encoding="utf-8"))
+    implemented = set(manifest["implemented_features"])
+    planned = set(manifest["not_implemented_yet"])
+    assert {"file_based_module_imports", "relative_module_resolution",
+            "module_namespaces", "module_cache_and_cycle_detection"} <= implemented
+    assert "module_imports" not in planned
+    assert "examples/modules/main.aura" in manifest["examples"]
+    assert (ROOT / "examples/modules/main.aura").is_file()
+    assert "## Modules" in (ROOT / "docs/language-specification.md").read_text(encoding="utf-8")
+
+
+def test_module_example_runs_through_cli(capsys):
+    from aura import main
+    assert main(["examples/modules/main.aura"]) == 0
+    output = capsys.readouterr().out
+    assert "Square of 9: 81" in output
+    assert "Area of radius-2 circle: 12.56636" in output
