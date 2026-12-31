@@ -66,3 +66,51 @@ def test_comments_and_escaped_strings():
     output = []
     run('print("line\\nnext") # comment\n', output.append)
     assert output == ["line\nnext"]
+
+
+def test_for_in_loop_over_range():
+    output = []
+    run("for value in range(1, 4) { print(value) }", output.append)
+    assert output == ["1", "2", "3"]
+
+
+def test_for_in_loop_over_string():
+    output = []
+    run('for letter in "Aura" { print(letter) }', output.append)
+    assert output == ["A", "u", "r", "a"]
+
+
+def test_break_and_continue():
+    output = []
+    source = """
+let n = 0
+while n < 6 {
+    n = n + 1
+    if n == 2 { continue }
+    if n == 5 { break }
+    print(n)
+}
+"""
+    run(source, output.append)
+    assert output == ["1", "3", "4"]
+
+
+def test_semicolon_separates_statements():
+    output = []
+    run('let x = 2; let y = 3; print(x + y)', output.append)
+    assert output == ["5"]
+
+
+@pytest.mark.parametrize("source, message", [
+    ("return 1", "return can only be used inside a function"),
+    ("break", "break can only be used inside a loop"),
+    ("continue", "continue can only be used inside a loop"),
+])
+def test_loop_control_and_return_are_rejected_outside_valid_context(source, message):
+    with pytest.raises(AuraError, match=message):
+        run(source)
+
+
+def test_for_in_rejects_non_iterable_values():
+    with pytest.raises(AuraError, match="requires an iterable"):
+        run("for item in 42 { print(item) }")
