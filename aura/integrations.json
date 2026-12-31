@@ -215,6 +215,231 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "amazon-bedrock",
+      "name": "Amazon Bedrock",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Amazon Bedrock is an external managed foundation model platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "managed foundation model platform"
+      ],
+      "limitations": [
+        "No native Aura Amazon Bedrock integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "anthropic-api",
+      "name": "Anthropic API",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Anthropic API is an external AI model API platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI model API platform"
+      ],
+      "limitations": [
+        "No native Aura Anthropic API integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "azure-ai",
+      "name": "Azure AI Foundry",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Azure AI Foundry is an external AI application platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI application platform"
+      ],
+      "limitations": [
+        "No native Aura Azure AI Foundry integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Dify is an external LLM application platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "LLM application platform"
+      ],
+      "limitations": [
+        "No native Aura Dify integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ElevenLabs is an external AI voice platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI voice platform"
+      ],
+      "limitations": [
+        "No native Aura ElevenLabs integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "flowise",
+      "name": "Flowise",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Flowise is an external visual AI workflow builder tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "visual AI workflow builder"
+      ],
+      "limitations": [
+        "No native Aura Flowise integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "google-ai-studio",
+      "name": "Google AI Studio",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google AI Studio is an external AI model development platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI model development platform"
+      ],
+      "limitations": [
+        "No native Aura Google AI Studio integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LangChain is an external LLM application framework tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "LLM application framework"
+      ],
+      "limitations": [
+        "No native Aura LangChain integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LlamaIndex is an external LLM data framework tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "LLM data framework"
+      ],
+      "limitations": [
+        "No native Aura LlamaIndex integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "openai-api",
+      "name": "OpenAI API",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "OpenAI API is an external AI model API platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI model API platform"
+      ],
+      "limitations": [
+        "No native Aura OpenAI API integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pika",
+      "name": "Pika",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pika is an external AI video creation platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI video creation platform"
+      ],
+      "limitations": [
+        "No native Aura Pika integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "replicate",
+      "name": "Replicate",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Replicate is an external hosted AI model inference tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "hosted AI model inference"
+      ],
+      "limitations": [
+        "No native Aura Replicate integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "runpod",
+      "name": "RunPod",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "RunPod is an external GPU cloud platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "GPU cloud platform"
+      ],
+      "limitations": [
+        "No native Aura RunPod integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Runway is an external AI video creation platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI video creation platform"
+      ],
+      "limitations": [
+        "No native Aura Runway integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper",
+      "category": "ai-and-creative",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Whisper is an external speech recognition toolkit tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "speech recognition toolkit"
+      ],
+      "limitations": [
+        "No native Aura Whisper integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "aider",
       "name": "Aider",
       "category": "ai-coding-agents",
@@ -532,6 +757,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "dynamodb",
+      "name": "Amazon DynamoDB",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Amazon DynamoDB is an external managed NoSQL database tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "managed NoSQL database"
+      ],
+      "limitations": [
+        "No native Aura Amazon DynamoDB integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "redshift",
+      "name": "Amazon Redshift",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Amazon Redshift is an external cloud data warehouse tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cloud data warehouse"
+      ],
+      "limitations": [
+        "No native Aura Amazon Redshift integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "aws",
       "name": "Amazon Web Services",
       "category": "cloud-and-data",
@@ -543,6 +798,21 @@
       ],
       "limitations": [
         "No native Aura Amazon Web Services adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "chroma",
+      "name": "Chroma",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Chroma is an external AI application database tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "AI application database"
+      ],
+      "limitations": [
+        "No native Aura Chroma integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -562,6 +832,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "cloudinary",
+      "name": "Cloudinary",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Cloudinary is an external media asset management API tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "media asset management API"
+      ],
+      "limitations": [
+        "No native Aura Cloudinary integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "comfyui",
       "name": "ComfyUI",
       "category": "cloud-and-data",
@@ -573,6 +858,36 @@
       ],
       "limitations": [
         "No native Aura ComfyUI adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Databricks is an external data and AI platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "data and AI platform"
+      ],
+      "limitations": [
+        "No native Aura Databricks integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Datadog is an external cloud monitoring and observability tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cloud monitoring and observability"
+      ],
+      "limitations": [
+        "No native Aura Datadog integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -622,6 +937,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "bigquery",
+      "name": "Google BigQuery",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google BigQuery is an external cloud data warehouse tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cloud data warehouse"
+      ],
+      "limitations": [
+        "No native Aura Google BigQuery integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "google-cloud",
       "name": "Google Cloud",
       "category": "cloud-and-data",
@@ -648,6 +978,21 @@
       ],
       "limitations": [
         "No native Aura Google Drive adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Grafana is an external observability dashboards tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "observability dashboards"
+      ],
+      "limitations": [
+        "No native Aura Grafana integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -802,6 +1147,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "new-relic",
+      "name": "New Relic",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "New Relic is an external application observability tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "application observability"
+      ],
+      "limitations": [
+        "No native Aura New Relic integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "ollama",
       "name": "Ollama",
       "category": "cloud-and-data",
@@ -813,6 +1173,21 @@
       ],
       "limitations": [
         "No native Aura Ollama adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Pinecone is an external vector database tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "vector database"
+      ],
+      "limitations": [
+        "No native Aura Pinecone integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -832,6 +1207,36 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Prometheus is an external metrics monitoring tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "metrics monitoring"
+      ],
+      "limitations": [
+        "No native Aura Prometheus integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Qdrant is an external vector search engine tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "vector search engine"
+      ],
+      "limitations": [
+        "No native Aura Qdrant integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "redis",
       "name": "Redis",
       "category": "cloud-and-data",
@@ -843,6 +1248,21 @@
       ],
       "limitations": [
         "No native Aura Redis adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Snowflake is an external cloud data platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cloud data platform"
+      ],
+      "limitations": [
+        "No native Aura Snowflake integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -892,6 +1312,21 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
+      "id": "weaviate",
+      "name": "Weaviate",
+      "category": "cloud-and-data",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Weaviate is an external vector database tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "vector database"
+      ],
+      "limitations": [
+        "No native Aura Weaviate integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
       "id": "zapier",
       "name": "Zapier",
       "category": "cloud-and-data",
@@ -903,6 +1338,111 @@
       ],
       "limitations": [
         "No native Aura Zapier adapter, plugin, or connector is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "google-meet",
+      "name": "Google Meet",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google Meet is an external video meetings platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "video meetings platform"
+      ],
+      "limitations": [
+        "No native Aura Google Meet integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Matrix is an external open communication protocol tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "open communication protocol"
+      ],
+      "limitations": [
+        "No native Aura Matrix integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "mattermost",
+      "name": "Mattermost",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Mattermost is an external team messaging platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "team messaging platform"
+      ],
+      "limitations": [
+        "No native Aura Mattermost integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "microsoft-teams",
+      "name": "Microsoft Teams",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft Teams is an external team messaging and meetings tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "team messaging and meetings"
+      ],
+      "limitations": [
+        "No native Aura Microsoft Teams integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Telegram is an external messaging platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "messaging platform"
+      ],
+      "limitations": [
+        "No native Aura Telegram integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Zoom is an external video meetings platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "video meetings platform"
+      ],
+      "limitations": [
+        "No native Aura Zoom integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "zulip",
+      "name": "Zulip",
+      "category": "communication",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Zulip is an external team chat platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "team chat platform"
+      ],
+      "limitations": [
+        "No native Aura Zulip integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
@@ -1764,6 +2304,486 @@
       ],
       "limitations": [
         "No Aura Unreal plugin or bridge is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "android-studio",
+      "name": "Android Studio",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Android Studio is an external Android application development IDE tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "Android application development IDE"
+      ],
+      "limitations": [
+        "No native Aura Android Studio integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "capacitor",
+      "name": "Capacitor",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Capacitor is an external cross-platform native runtime tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cross-platform native runtime"
+      ],
+      "limitations": [
+        "No native Aura Capacitor integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Electron is an external desktop application framework tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "desktop application framework"
+      ],
+      "limitations": [
+        "No native Aura Electron integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "expo",
+      "name": "Expo",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Expo is an external React Native development platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "React Native development platform"
+      ],
+      "limitations": [
+        "No native Aura Expo integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "fastlane",
+      "name": "Fastlane",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Fastlane is an external mobile app delivery automation tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "mobile app delivery automation"
+      ],
+      "limitations": [
+        "No native Aura Fastlane integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Flutter is an external cross-platform UI framework tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cross-platform UI framework"
+      ],
+      "limitations": [
+        "No native Aura Flutter integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "maestro",
+      "name": "Maestro",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Maestro is an external mobile UI testing tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "mobile UI testing"
+      ],
+      "limitations": [
+        "No native Aura Maestro integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "React Native is an external cross-platform mobile framework tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cross-platform mobile framework"
+      ],
+      "limitations": [
+        "No native Aura React Native integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Tauri is an external desktop application framework tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "desktop application framework"
+      ],
+      "limitations": [
+        "No native Aura Tauri integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "xcode",
+      "name": "Xcode",
+      "category": "mobile-development",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Xcode is an external Apple platform development IDE tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "Apple platform development IDE"
+      ],
+      "limitations": [
+        "No native Aura Xcode integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Airtable is an external database and workflow workspace tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "database and workflow workspace"
+      ],
+      "limitations": [
+        "No native Aura Airtable integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "asana",
+      "name": "Asana",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Asana is an external work management platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "work management platform"
+      ],
+      "limitations": [
+        "No native Aura Asana integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "clickup",
+      "name": "ClickUp",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "ClickUp is an external project management workspace tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "project management workspace"
+      ],
+      "limitations": [
+        "No native Aura ClickUp integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "evernote",
+      "name": "Evernote",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Evernote is an external note-taking application tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "note-taking application"
+      ],
+      "limitations": [
+        "No native Aura Evernote integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Google Sheets is an external online spreadsheets tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "online spreadsheets"
+      ],
+      "limitations": [
+        "No native Aura Google Sheets integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LibreOffice is an external open-source office suite tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "open-source office suite"
+      ],
+      "limitations": [
+        "No native Aura LibreOffice integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "microsoft-excel",
+      "name": "Microsoft Excel",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft Excel is an external spreadsheet application tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "spreadsheet application"
+      ],
+      "limitations": [
+        "No native Aura Microsoft Excel integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "microsoft-powerpoint",
+      "name": "Microsoft PowerPoint",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft PowerPoint is an external presentation software tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "presentation software"
+      ],
+      "limitations": [
+        "No native Aura Microsoft PowerPoint integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "microsoft-word",
+      "name": "Microsoft Word",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Microsoft Word is an external document editor tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "document editor"
+      ],
+      "limitations": [
+        "No native Aura Microsoft Word integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "monday",
+      "name": "monday.com",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "monday.com is an external work management platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "work management platform"
+      ],
+      "limitations": [
+        "No native Aura monday.com integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Obsidian is an external local-first knowledge base tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "local-first knowledge base"
+      ],
+      "limitations": [
+        "No native Aura Obsidian integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "category": "productivity",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Trello is an external kanban project management tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "kanban project management"
+      ],
+      "limitations": [
+        "No native Aura Trello integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "browserstack",
+      "name": "BrowserStack",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "BrowserStack is an external cross-browser testing platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "cross-browser testing platform"
+      ],
+      "limitations": [
+        "No native Aura BrowserStack integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Cypress is an external web application testing tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "web application testing"
+      ],
+      "limitations": [
+        "No native Aura Cypress integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "launchdarkly",
+      "name": "LaunchDarkly",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "LaunchDarkly is an external feature management tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "feature management"
+      ],
+      "limitations": [
+        "No native Aura LaunchDarkly integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Playwright is an external browser automation and end-to-end testing tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "browser automation and end-to-end testing"
+      ],
+      "limitations": [
+        "No native Aura Playwright integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "PostHog is an external product analytics and feature flags tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "product analytics and feature flags"
+      ],
+      "limitations": [
+        "No native Aura PostHog integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sauce-labs",
+      "name": "Sauce Labs",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Sauce Labs is an external software testing platform tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "software testing platform"
+      ],
+      "limitations": [
+        "No native Aura Sauce Labs integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Selenium is an external browser automation tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "browser automation"
+      ],
+      "limitations": [
+        "No native Aura Selenium integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Sentry is an external application error monitoring tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "application error monitoring"
+      ],
+      "limitations": [
+        "No native Aura Sentry integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "sonarqube",
+      "name": "SonarQube",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "SonarQube is an external code quality and security analysis tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "code quality and security analysis"
+      ],
+      "limitations": [
+        "No native Aura SonarQube integration is currently implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "testmo",
+      "name": "Testmo",
+      "category": "testing-and-quality",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Testmo is an external test management tool or service that can be used alongside Aura.",
+      "capabilities": [
+        "test management"
+      ],
+      "limitations": [
+        "No native Aura Testmo integration is currently implemented."
       ],
       "docs": "docs/apps-plugins-connectors.md"
     },
