@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_registry_is_valid_and_ids_are_unique():
     registry = load_registry()
     ids = [entry["id"] for entry in registry["apps"]]
-    assert len(ids) >= 10
+    assert len(ids) >= 100
     assert len(ids) == len(set(ids))
     assert {"vscode", "blender", "github", "claude", "godot"} <= set(ids)
     vscode = next(entry for entry in registry["apps"] if entry["id"] == "vscode")
