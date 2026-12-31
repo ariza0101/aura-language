@@ -44,6 +44,14 @@ jobs:
           aura agent list
       - name: Check Aura version
         run: aura --version
+      - name: List supported AI agent formats
+        run: aura agent list
+      - name: Smoke-test AI agent instruction installation
+        run: |
+          mkdir -p /tmp/aura-agent-smoke
+          aura agent install /tmp/aura-agent-smoke
+          test -f /tmp/aura-agent-smoke/AGENTS.md
+          test -f /tmp/aura-agent-smoke/.continue/rules/aura.md
       - name: Run example program through module CLI
         run: python -m aura examples/hello.aura
       - name: Run example program through installed CLI
