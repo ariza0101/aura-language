@@ -422,6 +422,7 @@ class Interpreter:
     def _install_builtins(self, env: Environment | None = None) -> set[str]:
         builtins = {
             "print": lambda *xs: self.output(" ".join(self._stringify(x) for x in xs)),
+            "assert": self._assert,
             "input": lambda prompt="": self.input_fn(str(prompt)),
             "len": len,
             "type": lambda x: "nil" if x is None else ("bool" if isinstance(x, bool) else "number" if isinstance(x, (int, float)) else "string" if isinstance(x, str) else "array" if isinstance(x, list) else "map" if isinstance(x, dict) else type(x).__name__),
@@ -453,6 +454,13 @@ class Interpreter:
             target.define(name, value)
         return set(builtins)
 
+
+    @staticmethod
+    def _assert(condition: Any, message: Any = "Assertion failed") -> None:
+        """Raise an Aura error when a condition is false under Aura truthiness."""
+        if not Interpreter.truthy(condition):
+            raise AuraError(Interpreter._stringify(message))
+        return None
 
     @staticmethod
     def _string_operation(name: str, value: Any, operation: Callable[[str], str]) -> str:
