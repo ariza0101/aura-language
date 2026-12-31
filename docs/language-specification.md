@@ -174,6 +174,7 @@ try {
 | `pop(array[, index])` | Removes and returns an array item; default index is -1 |
 | `keys(map)`, `values(map)` | Return arrays of map keys or values |
 | `has(collection, item_or_key)` | Checks membership in an array, map, or string |
+| `delete(map, key)` | Removes an existing map key and returns true; returns false when the key is absent |
 | `sum(array)` | Adds numeric array items; rejects booleans and non-numeric values |
 | `all(array)`, `any(array)` | Test whether every or at least one item is truthy; empty arrays return true and false respectively |
 | `upper(value)`, `lower(value)`, `trim(value)` | Uppercase, lowercase, or trim a string |
