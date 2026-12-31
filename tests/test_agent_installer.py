@@ -1,5 +1,6 @@
 """Tests for installing Aura instructions into AI coding-agent workspaces."""
 from pathlib import Path
+import re
 
 import pytest
 
@@ -80,7 +81,9 @@ def test_cli_reports_invalid_agent_without_crashing(tmp_path: Path, capsys):
 
 def test_reusable_skill_example_executes_in_the_current_interpreter():
     skill = _content("agents-skill")
-    program = skill.split("```aura\\n", 1)[1].split("\\n```", 1)[0]
+    match = re.search(r"```aura\\s*(.*?)\\s*```", skill, re.DOTALL)
+    assert match is not None
+    program = match.group(1)
     output = []
     Interpreter(output=output.append).run(program)
     assert output == ["key", "potion", "torch", "Ari 13"]
