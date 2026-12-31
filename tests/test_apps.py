@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_registry_is_valid_and_ids_are_unique():
     registry = load_registry()
     ids = [entry["id"] for entry in registry["apps"]]
-    assert len(ids) >= 300
+    assert len(ids) >= 500
     assert len(ids) == len(set(ids))
-    assert {"vscode", "blender", "github", "claude", "godot", "stride", "bevy", "o3de", "playwright", "ollama", "pytorch", "ffmpeg"} <= set(ids)
+    assert {"vscode", "blender", "github", "claude", "godot", "stride", "bevy", "o3de", "playwright", "ollama", "pytorch", "ffmpeg", "rojo", "wally", "roblox-ts", "luau-lsp", "stylua", "selene", "capcut", "after-effects", "canva", "gitleaks", "khan-academy"} <= set(ids)
     vscode = next(entry for entry in registry["apps"] if entry["id"] == "vscode")
     assert vscode["status"] == "workspace-extension"
     assert "TextMate syntax highlighting" in vscode["summary"]
@@ -75,7 +75,8 @@ def test_apps_json_output_is_parseable(capsys):
     assert any(entry["id"] == "blender" for entry in data)
     assert main(["categories", "--json"]) == 0
     categories = json.loads(capsys.readouterr().out)
-    assert categories["games"] >= 1
+    assert categories["games"] >= 100
+    assert categories["education-and-learning"] >= 15
 
 
 def test_apps_kind_filter(capsys):
