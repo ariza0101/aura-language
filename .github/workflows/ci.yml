@@ -38,6 +38,8 @@ jobs:
         run: aura --help
       - name: Run Aura doctor
         run: aura doctor
+      - name: Run Aura-native test suite
+        run: aura test
       - name: Test agent installer CLI
         run: |
           mkdir -p "$RUNNER_TEMP/aura-agent-smoke"
