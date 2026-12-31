@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from aura.agent import ADAPTERS, install, main
+from aura import Interpreter
+from aura.agent import ADAPTERS, _content, install, main
 
 
 def test_install_all_agent_instruction_formats(tmp_path: Path):
@@ -75,3 +76,20 @@ def test_cli_installs_and_lists_supported_agents(tmp_path: Path, capsys):
 def test_cli_reports_invalid_agent_without_crashing(tmp_path: Path, capsys):
     assert main(["install", str(tmp_path), "--tools", "unknown"]) == 2
     assert "Unknown agent" in capsys.readouterr().err
+
+
+def test_reusable_skill_example_executes_in_the_current_interpreter():
+    skill = _content("agents-skill")
+    program = skill.split("```aura\\n", 1)[1].split("\\n```", 1)[0]
+    output = []
+    Interpreter(output=output.append).run(program)
+    assert output == ["key", "potion", "torch", "Ari 13"]
+
+
+def test_checked_in_agent_skills_match_the_installer_template():
+    root = Path(__file__).resolve().parents[1]
+    for relative in (
+        ".agents/skills/aura-language/SKILL.md",
+        ".claude/skills/aura-language/SKILL.md",
+    ):
+        assert (root / relative).read_text(encoding="utf-8") == _content("agents-skill")
