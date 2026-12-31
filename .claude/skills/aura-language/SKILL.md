@@ -29,7 +29,7 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Values: integers, floats, strings, booleans, nil, arrays, and maps.
 - Variables: let name = expression; reassign existing names with name = expression.
 - Operators: + - * / %, comparisons, and/or/not/!.
-- Control flow: if/elif/else, while, for name in iterable, break, continue, try/catch/finally, and throw.
+- Control flow: if/elif/else, match/case, while, for name in iterable, break, continue, try/catch/finally, and throw.
 - Functions: fn name(parameters) { ... }, return, recursion, and closures.
 - Modules: `import "relative.aura" as alias`; module namespaces support member access such as `alias.value`.
 - Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
