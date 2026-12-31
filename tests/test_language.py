@@ -453,3 +453,28 @@ def test_only_arrays_and_strings_can_be_sliced():
 def test_empty_index_is_rejected():
     with pytest.raises(AuraError, match="Empty index"):
         run("let items = [1, 2]\nprint(items[])")
+
+
+
+def test_slicing_example_runs(capsys):
+    assert main(["examples/slicing.aura"]) == 0
+    output = capsys.readouterr().out.splitlines()
+    assert output == [
+        "[gameplay, outro]",
+        "[intro, gameplay]",
+        "[outro, credits]",
+        "[credits, outro, gameplay, intro]",
+        "Language",
+        "rLnaue",
+    ]
+
+
+def test_slice_returns_independent_array():
+    output = []
+    run("let original = [1, 2, 3]\\nlet copied = original[1:]\\ncopied[0] = 99\\nprint(original[1])\\nprint(copied[0])", output.append)
+    assert output == ["2", "99"]
+
+
+def test_slice_rejects_boolean_bounds():
+    with pytest.raises(AuraError, match="Slice indexes must be integers"):
+        run("let items = [1, 2, 3]\\nprint(items[true:])")
