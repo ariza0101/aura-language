@@ -1,0 +1,12 @@
+# Lesson 10: plan a simple media timeline (metadata only)
+let clips = [
+    {"name": "Opening", "seconds": 3},
+    {"name": "Main scene", "seconds": 14},
+    {"name": "Closing", "seconds": 4}
+]
+let total_seconds = 0
+for clip in clips {
+    total_seconds = total_seconds + clip["seconds"]
+    print(clip["name"], "starts within the sequence; duration:", clip["seconds"])
+}
+print("Planned duration:", total_seconds, "seconds")
