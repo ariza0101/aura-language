@@ -62,6 +62,10 @@ Review the generated files before using them. The installer never contacts an AI
 
 The generated AGENTS.md is the canonical instruction document. The reusable SKILL.md files teach Aura's implemented syntax and provide specialist workflows for Roblox/Luau, game engines, Blender, video/audio, design, studying, application development, AI tooling, testing, and security. The Roblox skill explicitly distinguishes Luau scripts from Aura programs. Tool-specific files point agents back to the shared policy so the project has one engineering standard.
 
+## Aura-native skills
+
+The repository includes 20 built-in skill packs written in Aura itself, not Python or JavaScript. Run `aura skill list` to discover them and `aura skill show SKILL_ID` to read a workflow. They cover language engineering, AI agents, plugin development, games, Roblox, video, streaming, 3D, web, desktop, mobile, data science, automation, security, testing, DevOps, learning, UI, audio, and robotics.
+
 ## Teach an agent Aura
 
 When the agent has access to this repository, ask it to read:
