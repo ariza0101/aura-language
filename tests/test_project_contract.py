@@ -16,6 +16,8 @@ def test_agent_instruction_files_exist():
     for path in (
         "AGENTS.md", "CLAUDE.md", "GEMINI.md",
         ".github/copilot-instructions.md", ".cursor/rules/aura.mdc",
+        ".aider.conf.yml", ".roo/rules/aura.md", ".clinerules/01-aura.md",
+        ".windsurf/rules/aura.md", ".continue/rules/aura.md", "llms.txt",
     ):
         assert (ROOT / path).is_file()
 
