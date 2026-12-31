@@ -1002,6 +1002,38 @@ def test_parser_error_exposes_structured_syntax_location():
     assert diagnostic["column"] == 12
 
  
+def test_run_file_attaches_source_path_to_lexical_diagnostics(tmp_path):
+    from aura import Interpreter
+
+    source_file = tmp_path / "broken.aura"
+    source_file.write_text("let value = 1\n@", encoding="utf-8")
+
+    with pytest.raises(AuraError) as exc:
+        Interpreter().run_file(source_file)
+
+    diagnostic = exc.value.to_dict()
+    assert diagnostic["code"] == "AURA1000"
+    assert diagnostic["phase"] == "lexical"
+    assert diagnostic["source"] == str(source_file.resolve())
+    assert diagnostic["line"] == 2
+    assert diagnostic["column"] == 1
+
+
+def test_run_file_attaches_source_path_to_runtime_diagnostics(tmp_path):
+    from aura import Interpreter
+
+    source_file = tmp_path / "runtime-error.aura"
+    source_file.write_text("print(missing_name)", encoding="utf-8")
+
+    with pytest.raises(AuraError) as exc:
+        Interpreter().run_file(source_file)
+
+    diagnostic = exc.value.to_dict()
+    assert diagnostic["code"] == "AURA3000"
+    assert diagnostic["phase"] == "runtime"
+    assert diagnostic["source"] == str(source_file.resolve())
+    assert diagnostic["message"] == "Undefined name 'missing_name'"
+
 def test_for_in_array_iteration_uses_snapshot_when_array_is_appended():
     output = []
     run("""
