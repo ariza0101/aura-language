@@ -22,7 +22,7 @@ aura = "aura:main"
 packages = ["aura"]
 
 [tool.setuptools.package-data]
-aura = ["integrations.json"]
+aura = ["integrations.json", "skillpacks/*.aura"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
