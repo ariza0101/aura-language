@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         files = sorted(_SKILL_DIR.glob("*.aura"))
         skills = [load_skill(path.stem) for path in files]
-    except (OSError, ValueError, Exception) as exc:
+    except Exception as exc:
         print(f"aura skill: {exc}", file=sys.stderr)
         return 1
     if args.command == "list":
