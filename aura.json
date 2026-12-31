@@ -71,7 +71,8 @@
     "aura_skill_cli",
     "try_catch_exception_handling",
     "throw_values",
-    "aura_native_test_runner"
+    "aura_native_test_runner",
+    "sum_all_any_builtins"
   ],
   "not_implemented_yet": [
     "classes",
@@ -142,7 +143,9 @@
     "examples/assertions.aura",
     "examples/exceptions.aura",
     "aura_tests/test_core.aura",
-    "aura_tests/test_collections.aura"
+    "aura_tests/test_collections.aura",
+    "examples/numeric_helpers.aura",
+    "examples/array_aggregation.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
