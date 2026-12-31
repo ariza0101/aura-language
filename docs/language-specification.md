@@ -204,7 +204,7 @@ try {
 ## Errors and limits
 
 - Lexer and parser errors include line and column for many syntax errors.
-- Runtime errors use `AuraError`; diagnostics do not yet have stable machine-readable codes or full source spans.
+- All failures use `AuraError`, which preserves the human-readable message and exposes `code`, `phase`, `source`, `line`, and `column` fields through `to_dict()`. The initial stable phase codes are `AURA1000` (lexical), `AURA2000` (syntax), and `AURA3000` (runtime). Lexer and parser locations are populated when available; runtime source spans and call traces are not implemented yet.
 - `while` and `for` loops have a one-million-iteration guard. This is an accidental-infinite-loop guard, not a time, memory, or security sandbox.
 - Host-language implementation details still leak through some conversions, comparisons, and built-ins.
 
