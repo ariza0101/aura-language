@@ -36,7 +36,7 @@ def test_installer_force_replaces_existing_file(tmp_path):
 def test_installer_supports_agent_aliases(tmp_path):
     written, skipped = install(tmp_path, ["codex", "github-copilot", "chatgpt"])
     assert skipped == []
-    assert written == ["AGENTS.md", ".github/copilot-instructions.md"]
+    assert written == ["AGENTS.md", ".agents/skills/aura-language/SKILL.md", ".github/copilot-instructions.md"]
 
 
 def test_installer_rejects_unknown_agent(tmp_path):
@@ -58,7 +58,7 @@ def test_agent_cli_lists_supported_formats(capsys):
 
 
 def test_agent_cli_installs_selected_formats(tmp_path, capsys):
-    assert agent_main(["install", str(tmp_path), "--tools", "codex,claude"]) == 0
+    assert agent_main(["install", str(tmp_path), "--tools", "agents,claude"]) == 0
     output = capsys.readouterr().out
     assert "2 written" in output
     assert (tmp_path / "AGENTS.md").is_file()
@@ -79,7 +79,7 @@ def test_agent_installer_does_not_overwrite_without_force(tmp_path, capsys):
 
 
 def test_installer_generates_reusable_codex_and_claude_skills(tmp_path):
-    written, skipped = install(tmp_path, ["codex-skill", "claude-skill"])
+    written, skipped = install(tmp_path, ["agents-skill", "claude-skill"])
     assert skipped == []
     assert written == [
         ".agents/skills/aura-language/SKILL.md",
