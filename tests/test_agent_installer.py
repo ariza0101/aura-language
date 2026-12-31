@@ -1,0 +1,72 @@
+"""Tests for installing Aura instructions into AI coding-agent workspaces."""
+from pathlib import Path
+
+import pytest
+
+from aura.agent import ADAPTERS, install, main
+
+
+def test_install_all_agent_instruction_formats(tmp_path: Path):
+    written, skipped = install(tmp_path, ["all"])
+    assert len(written) == len(ADAPTERS)
+    assert skipped == []
+    assert (tmp_path / "AGENTS.md").is_file()
+    assert (tmp_path / "CLAUDE.md").is_file()
+    assert (tmp_path / ".github/copilot-instructions.md").is_file()
+    assert (tmp_path / ".cursor/rules/aura.mdc").is_file()
+    assert "Do not silently replace Aura with Python" in (tmp_path / "AGENTS.md").read_text()
+
+
+def test_install_codex_alias_only_writes_shared_agents_file(tmp_path: Path):
+    written, skipped = install(tmp_path, ["codex"])
+    assert written == ["AGENTS.md"]
+    assert skipped == []
+    assert not (tmp_path / "CLAUDE.md").exists()
+
+
+def test_existing_agent_instructions_are_preserved_by_default(tmp_path: Path):
+    existing = tmp_path / "AGENTS.md"
+    existing.write_text("my existing instructions", encoding="utf-8")
+    written, skipped = install(tmp_path, ["agents"])
+    assert written == []
+    assert skipped == ["AGENTS.md"]
+    assert existing.read_text(encoding="utf-8") == "my existing instructions"
+
+
+def test_force_replaces_existing_agent_instructions(tmp_path: Path):
+    existing = tmp_path / "AGENTS.md"
+    existing.write_text("old", encoding="utf-8")
+    written, skipped = install(tmp_path, ["agents"], force=True)
+    assert written == ["AGENTS.md"]
+    assert skipped == []
+    assert "Aura project instructions" in existing.read_text(encoding="utf-8")
+
+
+def test_install_selected_multiple_agents_without_duplicates(tmp_path: Path):
+    written, skipped = install(tmp_path, ["claude", "claude", "copilot"])
+    assert written == ["CLAUDE.md", ".github/copilot-instructions.md"]
+    assert skipped == []
+
+
+def test_unknown_agent_is_rejected(tmp_path: Path):
+    with pytest.raises(ValueError, match="Unknown agent"):
+        install(tmp_path, ["made-up-ai"])
+
+
+def test_missing_target_directory_is_rejected(tmp_path: Path):
+    with pytest.raises(ValueError, match="does not exist"):
+        install(tmp_path / "missing", ["all"])
+
+
+def test_cli_installs_and_lists_supported_agents(tmp_path: Path, capsys):
+    assert main(["install", str(tmp_path), "--tools", "claude,cursor"]) == 0
+    output = capsys.readouterr().out
+    assert "Installed: CLAUDE.md" in output
+    assert "Installed: .cursor/rules/aura.mdc" in output
+    assert main(["list"]) == 0
+    assert "windsurf" in capsys.readouterr().out
+
+
+def test_cli_reports_invalid_agent_without_crashing(tmp_path: Path, capsys):
+    assert main(["install", str(tmp_path), "--tools", "unknown"]) == 2
+    assert "Unknown agent" in capsys.readouterr().err
