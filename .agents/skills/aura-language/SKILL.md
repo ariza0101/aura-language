@@ -5,6 +5,9 @@ description: Write, explain, test, and maintain programs in the Aura programming
 
 # Aura language skill
 
+## Discover Aura-native specialist skills
+Run `python -m aura skill list` to discover the 45 Aura-authored skill packs. Before a domain task, inspect the closest match with `python -m aura skill show SKILL_ID --json` and follow its workflow and guardrails. The packs are source files under `aura/skillpacks/`; they are portable guidance and do not grant tools or permissions.
+
 ## Learn the actual language before coding
 Read the repository's docs/language.md, docs/language-specification.md, aura.json, and tests/test_language.py. The formal specification documents the current implemented semantics. Check examples/collections.aura,
 examples/game_inventory.aura, examples/media_timeline.aura, and examples/modules/main.aura. The checked-in
