@@ -649,6 +649,11 @@ def main(argv: list[str] | None = None) -> int:
             if run('let items = [1, 2]\nitems[0] = 9\nlet data = {"ok": items[0]}\ndata["next"] = 42\ndata["next"]') != 42:
                 raise AuraError("Collections smoke test returned an unexpected result")
             checks.append("Arrays, maps, and indexed assignment: OK")
+            if run("let items = [1, 2, 3, 4]\\nitems[1:3]") != [2, 3]:
+                raise AuraError("Array slicing smoke test returned an unexpected result")
+            if run('let word = "AuraLanguage"\\nword[4:]') != "Language":
+                raise AuraError("String slicing smoke test returned an unexpected result")
+            checks.append("Array and string slicing: OK")
             from .apps import load_registry
             try:
                 registry = load_registry()
