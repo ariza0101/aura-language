@@ -1,0 +1,17 @@
+# Media-project metadata example: clips and a simple timeline summary.
+let project = {"name": "Aura Demo Reel", "fps": 30}
+let clips = [
+    {"name": "intro", "seconds": 4},
+    {"name": "gameplay", "seconds": 12},
+    {"name": "outro", "seconds": 3}
+]
+let total_seconds = 0
+
+for clip in clips {
+    total_seconds = total_seconds + clip["seconds"]
+    print("Clip:", clip["name"], "duration:", clip["seconds"])
+}
+
+print("Project:", project["name"])
+print("Frame rate:", project["fps"])
+print("Timeline seconds:", total_seconds)
