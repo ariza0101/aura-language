@@ -131,6 +131,10 @@ See the [module example](../examples/modules/main.aura) and the [formal module s
 - `abs(value)`, `min(...)`, `max(...)`, `sqrt(value)`
 - `append(array, value)`, `pop(array)` — add or remove an array item
 - `keys(map)`, `values(map)`, `has(collection, key_or_value)` — inspect maps or check membership
+- `upper(string)`, `lower(string)`, `trim(string)` — change string casing or remove surrounding whitespace
+- `split(string[, separator])`, `join(separator, array)` — split or combine strings
+- `replace(string, old, new)` — replace all matching substrings
+- `starts_with(string, prefix)`, `ends_with(string, suffix)`, `contains(string, part)` — test string content
 
 ## Limits
 
