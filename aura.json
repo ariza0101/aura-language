@@ -25,7 +25,7 @@
     "boolean_operators",
     "if_else",
     "while_loops",
-    "for_in_loops",\n    "array_literals",\n    "map_literals",\n    "index_read",\n    "append_pop_keys_values_has_builtins",
+    "for_in_loops",\n    "array_literals",\n    "map_literals",\n    "index_read",\n    "indexed_assignment",\n    "append_pop_keys_values_has_builtins",
     "break",
     "continue",
     "functions",
