@@ -49,7 +49,7 @@ def test_force_replaces_existing_agent_instructions(tmp_path: Path):
 
 def test_install_selected_multiple_agents_without_duplicates(tmp_path: Path):
     written, skipped = install(tmp_path, ["claude", "claude", "copilot"])
-    assert written == ["CLAUDE.md", ".github/copilot-instructions.md"]
+    assert written == ["CLAUDE.md", ".claude/skills/aura-language/SKILL.md", ".github/copilot-instructions.md"]
     assert skipped == []
 
 
