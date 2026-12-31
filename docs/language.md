@@ -6,7 +6,7 @@ A comment begins with `#` and continues to the end of the line. Statements are s
 
 ## Values
 
-The current interpreter supports integer and floating-point numbers, strings, booleans (`true`, `false`), and `nil`.
+The current interpreter supports integer and floating-point numbers, strings, booleans (`true`, `false`), `nil`, arrays, and maps.
 
 ## Variables
 
@@ -23,6 +23,31 @@ print(score)
 Arithmetic operators: `+`, `-`, `*`, `/`, `%`. Comparisons: `==`, `!=`, `<`, `<=`, `>`, `>=`. Boolean operators: `and`, `or`, and `!`.
 
 Operator precedence, from low to high: `or`, `and`, equality, comparison, addition/subtraction, multiplication/division/remainder, unary operators, and function calls.
+
+## Arrays and maps
+
+Arrays use square brackets and zero-based indexes. Arrays can contain mixed values and nested arrays.
+
+```aura
+let inventory = ["potion", "key", "map"]
+print(inventory[0])
+append(inventory, "torch")
+print(pop(inventory))
+print(len(inventory))
+```
+
+Maps use braces with `key: value` pairs. Keys must be hashable values, such as strings and numbers.
+
+```aura
+let player = {"name": "Ari", "score": 120}
+print(player["name"])
+print(player["score"])
+print(keys(player))
+print(values(player))
+print(has(player, "score"))
+```
+
+Indexing also works on strings. Invalid indexes produce Aura runtime errors. Arrays and maps are mutable through the collection built-ins; direct indexed assignment is not implemented yet.
 
 ## Conditions and loops
 
@@ -84,4 +109,4 @@ Functions capture the environment in which they are declared. Parameters are loc
 
 ## Limits
 
-This release is a tree-walking interpreter. It has no module system, classes, collections syntax, native compiler, static type checker, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
+This release is a tree-walking interpreter. It has no module system, classes, indexed assignment, native compiler, static type checker, sandbox, or production-grade runtime. The loop iteration guard is a basic protection against accidental infinite loops, not a security boundary.
