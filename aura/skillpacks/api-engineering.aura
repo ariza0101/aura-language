@@ -1,0 +1,11 @@
+# Aura-native skill pack: API engineering
+fn skill() {
+    return {
+        id: "api-engineering",
+        title: "API engineering",
+        summary: "Design versioned, documented, secure APIs and integrations",
+        workflow: ["Identify consumers, resources, operations, and compatibility requirements", "Choose consistent naming, status, pagination, filtering, and error conventions", "Define schemas and validate requests and responses", "Implement authentication, authorization, rate limits, and idempotency where needed", "Add contract tests, negative tests, and compatibility checks", "Generate accurate examples and API documentation", "Measure latency and verify behaviour against the published contract"],
+        guardrails: ["Never trust client-provided identity or authorization claims", "Do not log tokens or sensitive request bodies", "Do not silently break existing clients", "Do not invent provider endpoints"]
+    }
+}
+skill()

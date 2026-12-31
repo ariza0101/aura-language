@@ -144,10 +144,10 @@ def test_builtin_aura_skillpacks_are_valid_and_cover_core_domains(capsys):
     from aura.skills import main as skills_main, load_skill
 
     assert skills_main(["list"]) == 0
-    assert "20 Aura-native skill packs" in capsys.readouterr().out
+    assert "45 Aura-native skill packs" in capsys.readouterr().out
     for skill_id in ("aura-language", "ai-agents", "plugin-development", "game-development",
                      "video-editing", "streaming", "three-dimensional", "web-development",
-                     "mobile-development", "security", "testing", "robotics"):
+                     "mobile-development", "security", "testing", "robotics", "backend-development", "frontend-development", "api-engineering", "database-engineering", "cloud-architecture", "compiler-engineering", "systems-programming", "accessibility", "performance-engineering", "data-engineering", "machine-learning", "mathematics", "scientific-computing", "electronics", "embedded-systems", "cad-engineering", "architecture-design", "technical-writing", "research", "product-design", "localization", "quality-assurance", "creative-writing"):
         item = load_skill(skill_id)
         assert item["id"] == skill_id
         assert len(item["workflow"]) >= 5

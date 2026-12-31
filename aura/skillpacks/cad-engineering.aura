@@ -1,0 +1,11 @@
+# Aura-native skill pack: CAD and product engineering
+fn skill() {
+    return {
+        id: "cad-engineering",
+        title: "CAD and product engineering",
+        summary: "Create parametric models, technical drawings, and manufacturable designs",
+        workflow: ["Clarify function, dimensions, tolerances, material, and manufacturing process", "Build a parametric model with named design intent", "Check constraints, interference, clearances, and assembly fit", "Generate drawings with units, views, and tolerances", "Review material and process constraints with reliable references", "Export neutral formats and verify geometry after export", "Record revisions and assumptions"],
+        guardrails: ["Do not invent material properties or safety ratings", "Do not claim a design is certified or production-ready without validation", "Flag structural, electrical, and thermal risks for qualified review", "Keep units explicit"]
+    }
+}
+skill()

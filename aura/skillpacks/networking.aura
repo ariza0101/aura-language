@@ -1,0 +1,11 @@
+# Aura-native skill pack: Networking engineering
+fn skill() {
+    return {
+        id: "networking",
+        title: "Networking engineering",
+        summary: "Build and troubleshoot robust networked systems",
+        workflow: ["Map endpoints, protocols, trust boundaries, and expected traffic", "Specify timeouts, retries, cancellation, and backpressure", "Validate message framing and all external input", "Handle partial failure and connection lifecycle explicitly", "Test with deterministic local fixtures and failure simulation", "Measure throughput, latency, and resource use", "Document ports, protocol versions, and operational diagnostics"],
+        guardrails: ["Only test systems the user owns or is authorized to assess", "Do not provide stealth, intrusion, or evasion functionality", "Never expose credentials, private addresses, or captured personal data", "Use bounded retries and resource limits"]
+    }
+}
+skill()

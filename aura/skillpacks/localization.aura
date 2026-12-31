@@ -1,0 +1,11 @@
+# Aura-native skill pack: Localization and internationalization
+fn skill() {
+    return {
+        id: "localization",
+        title: "Localization and internationalization",
+        summary: "Prepare software and content for languages, regions, and cultural contexts",
+        workflow: ["Identify target locales, scripts, directionality, and content types", "Externalize user-facing strings and preserve stable message identifiers", "Use locale-aware formatting for dates, numbers, currencies, and plural forms", "Test layout expansion, right-to-left rendering, and font coverage", "Review translations in context with qualified language reviewers", "Document fallback and missing-translation behaviour", "Run locale-specific regression checks"],
+        guardrails: ["Do not machine-translate sensitive content without review", "Do not assume one locale represents an entire language community", "Never hardcode locale-specific formatting into core logic", "Preserve meaning and accessibility"]
+    }
+}
+skill()

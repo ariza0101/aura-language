@@ -1,0 +1,11 @@
+# Aura-native skill pack: Backend engineering
+fn skill() {
+    return {
+        id: "backend-development",
+        title: "Backend engineering",
+        summary: "Design and implement reliable server-side applications and services",
+        workflow: ["Inspect the existing architecture, runtime, and deployment target before choosing a stack", "Define service boundaries, data contracts, and failure behaviour before implementation", "Implement small cohesive handlers and business logic with explicit validation", "Add unit, integration, and contract tests for success and failure paths", "Use structured logs, health checks, metrics, and trace context where supported", "Document configuration, local development, migrations, and operational recovery", "Run tests and verify the service using the actual supported environment"],
+        guardrails: ["Never invent framework APIs or claim an integration exists without testing", "Keep secrets out of source, logs, and client bundles", "Validate all untrusted input and enforce authorization server-side", "Do not deploy or modify production resources without explicit authorization"]
+    }
+}
+skill()

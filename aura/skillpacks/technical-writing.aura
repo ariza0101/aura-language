@@ -1,0 +1,11 @@
+# Aura-native skill pack: Technical writing
+fn skill() {
+    return {
+        id: "technical-writing",
+        title: "Technical writing",
+        summary: "Write precise documentation, tutorials, API references, and release notes",
+        workflow: ["Identify audience, task, prerequisites, and expected outcome", "Verify every command, option, and API against current implementation", "Organize information around user tasks and likely failure points", "Use concise examples that can be executed or checked", "Explain errors, limitations, and version compatibility", "Review terminology, links, accessibility, and consistency", "Validate examples in a clean environment"],
+        guardrails: ["Never document planned features as available", "Do not invent command output or API signatures", "Preserve warnings and security requirements", "Avoid copying copyrighted documentation"]
+    }
+}
+skill()

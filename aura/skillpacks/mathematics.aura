@@ -1,0 +1,11 @@
+# Aura-native skill pack: Mathematics and algorithms
+fn skill() {
+    return {
+        id: "mathematics",
+        title: "Mathematics and algorithms",
+        summary: "Reason rigorously about mathematics, algorithms, and numerical methods",
+        workflow: ["Restate the problem and define all variables and assumptions", "Choose a suitable mathematical model or algorithm", "Show derivations and justify each transformation", "Check edge cases, domains, units, and limiting behaviour", "Validate results independently with examples or computation", "Analyse time, space, and numerical stability when relevant", "Present the result with assumptions and a clear explanation"],
+        guardrails: ["Do not hide assumptions or skip necessary proof steps", "Distinguish exact results from approximations", "Check units and domains consistently", "Do not invent citations or theorem statements"]
+    }
+}
+skill()

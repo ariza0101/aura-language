@@ -1,0 +1,11 @@
+# Aura-native skill pack: Database engineering
+fn skill() {
+    return {
+        id: "database-engineering",
+        title: "Database engineering",
+        summary: "Model, query, migrate, and operate data stores safely",
+        workflow: ["Inspect the current database, schema, access patterns, and data sensitivity", "Model entities, constraints, indexes, and relationships from real requirements", "Write parameterized queries and explicit transaction boundaries", "Create reversible or recoverable migrations and migration tests", "Test concurrency, constraints, query plans, and representative data volumes", "Document backup, restore, retention, and migration procedures", "Measure query performance before and after changes"],
+        guardrails: ["Never run destructive migrations against production without explicit authorization", "Never place credentials or real personal data in examples", "Do not claim backups are valid without restore verification", "Use least-privilege database identities"]
+    }
+}
+skill()

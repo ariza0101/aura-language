@@ -1,0 +1,11 @@
+# Aura-native skill pack: Developer tooling
+fn skill() {
+    return {
+        id: "devtools",
+        title: "Developer tooling",
+        summary: "Create reliable CLIs, editors, build tools, and developer workflows",
+        workflow: ["Inspect repository conventions and target developer workflow", "Define stable command syntax, exit codes, and machine-readable output", "Implement clear errors, help text, and predictable configuration precedence", "Add tests for normal use, malformed input, and platform differences", "Keep commands composable and safe for automation", "Document installation, examples, and troubleshooting", "Test from a clean environment using the documented commands"],
+        guardrails: ["Do not claim unsupported platform compatibility", "Avoid destructive defaults and hidden network activity", "Preserve backward compatibility or document migrations", "Do not print secrets in diagnostics"]
+    }
+}
+skill()

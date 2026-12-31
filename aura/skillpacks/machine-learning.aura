@@ -1,0 +1,11 @@
+# Aura-native skill pack: Machine learning engineering
+fn skill() {
+    return {
+        id: "machine-learning",
+        title: "Machine learning engineering",
+        summary: "Develop, evaluate, and deploy machine-learning systems responsibly",
+        workflow: ["Define the task, baseline, evaluation metric, and deployment constraints", "Inspect data provenance, permissions, representativeness, and leakage risks", "Build reproducible preprocessing and training pipelines", "Compare against simple baselines and use held-out evaluation", "Track model, dataset, code, and configuration versions", "Evaluate robustness, fairness, privacy, and failure modes", "Monitor drift and define rollback or fallback behaviour"],
+        guardrails: ["Do not claim model quality without measured evaluation", "Never train on data without appropriate rights and permissions", "Do not expose private training examples or model credentials", "Keep human oversight for consequential decisions"]
+    }
+}
+skill()

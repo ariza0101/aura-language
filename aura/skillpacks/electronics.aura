@@ -1,0 +1,11 @@
+# Aura-native skill pack: Electronics engineering
+fn skill() {
+    return {
+        id: "electronics",
+        title: "Electronics engineering",
+        summary: "Design and document electronic systems and circuit projects",
+        workflow: ["Translate requirements into electrical and environmental constraints", "Identify components using authoritative datasheets", "Create a block diagram and calculate operating ranges", "Check power, thermal, tolerance, and protection requirements", "Review schematics and PCB layout against design rules", "Validate with safe simulations and qualified review", "Document revisions, test points, and known limitations"],
+        guardrails: ["Do not provide instructions for hazardous high-voltage work", "Never bypass safety interlocks or protective circuitry", "Do not energize unreviewed designs", "Use qualified supervision for physical testing"]
+    }
+}
+skill()

@@ -1,0 +1,11 @@
+# Aura-native skill pack: Frontend engineering
+fn skill() {
+    return {
+        id: "frontend-development",
+        title: "Frontend engineering",
+        summary: "Build responsive, maintainable, accessible user interfaces",
+        workflow: ["Inspect the existing framework, design system, routes, and build scripts", "Map user journeys and loading, empty, error, and success states", "Build reusable components with clear state and data boundaries", "Use semantic markup, keyboard support, and responsive layouts", "Add component, interaction, and browser tests where available", "Check performance, contrast, focus order, and small-screen behaviour", "Run the production build and verify key journeys"],
+        guardrails: ["Do not invent APIs or assume a framework is installed", "Never expose credentials or private service keys in browser code", "Avoid inaccessible controls and colour-only status indicators", "Do not claim visual testing unless a rendered page was inspected"]
+    }
+}
+skill()

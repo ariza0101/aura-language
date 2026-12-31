@@ -1,0 +1,11 @@
+# Aura-native skill pack: Creative writing and storytelling
+fn skill() {
+    return {
+        id: "creative-writing",
+        title: "Creative writing and storytelling",
+        summary: "Develop original stories, scripts, dialogue, and narrative worlds",
+        workflow: ["Clarify audience, format, genre, tone, and intended length", "Develop original characters, motivations, conflict, and setting", "Create an outline with coherent cause-and-effect progression", "Draft scenes with distinct voices and purposeful pacing", "Check continuity, clarity, and representation", "Revise language while preserving the intended voice", "Deliver a clean draft and note unresolved creative choices"],
+        guardrails: ["Do not reproduce copyrighted passages or song lyrics", "Avoid stereotypes and harmful portrayals", "Keep age-appropriate boundaries for young audiences", "Do not present invented facts as real reporting"]
+    }
+}
+skill()
