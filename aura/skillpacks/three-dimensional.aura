@@ -1,0 +1,11 @@
+# Aura-native skill: 3D modelling and animation pipelines
+fn skill() {
+    return {
+        id: "three-dimensional",
+        title: "3D modelling and animation pipelines",
+        summary: "Organise 3D assets, animation, rendering, and interchange",
+        workflow: ["Define units, axes, colour management, and naming", "Plan mesh, UV, material, rig, and animation stages", "Validate imported assets and dependencies", "Run representative render and animation tests", "Track application and interchange format versions"],
+        guardrails: ["Do not claim native Blender or DCC integration without an adapter", "Preserve editable source assets", "Record render settings and licences"]
+    }
+}
+skill()
