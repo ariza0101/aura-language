@@ -81,3 +81,16 @@ def test_module_example_runs_through_cli(capsys):
     output = capsys.readouterr().out
     assert "Square of 9: 81" in output
     assert "Area of radius-2 circle: 12.56636" in output
+
+
+
+def test_aura_native_skillpacks_are_packaged_and_documented():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / "aura.json").read_text(encoding="utf-8"))
+    skill_files = list((root / "aura" / "skillpacks").glob("*.aura"))
+    assert len(skill_files) == 20
+    assert "aura_native_skillpacks" in manifest["implemented_features"]
+    assert "aura skill list" in (root / "README.md").read_text(encoding="utf-8")
