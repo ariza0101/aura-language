@@ -54,6 +54,16 @@ jobs:
           aura apps show blender
           aura apps show vscode
           aura apps list --category ai-coding-agents
+          aura apps list --search blender
+          aura apps categories
+      - name: Validate plugin and connector manifests
+        run: |
+          aura plugin validate examples/plugins/greeter/aura-plugin.json
+          aura connector validate examples/connectors/status/aura-connector.json
+          aura plugin init "$RUNNER_TEMP/aura-plugin-smoke" --id org.example.smoke --name "Smoke Plugin"
+          aura plugin validate "$RUNNER_TEMP/aura-plugin-smoke/aura-plugin.json"
+          aura connector init "$RUNNER_TEMP/aura-connector-smoke" --id org.example.smoke --name "Smoke Connector"
+          aura connector validate "$RUNNER_TEMP/aura-connector-smoke/aura-connector.json"
       - name: Smoke-test AI agent instruction installation
         run: |
           mkdir -p /tmp/aura-agent-smoke
