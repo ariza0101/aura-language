@@ -438,11 +438,68 @@ class Interpreter:
             "keys": lambda value: list(value.keys()) if isinstance(value, dict) else self._collection_error("keys", "a map"),
             "values": lambda value: list(value.values()) if isinstance(value, dict) else self._collection_error("values", "a map"),
             "has": self._has,
+            "upper": lambda value: self._string_operation("upper", value, str.upper),
+            "lower": lambda value: self._string_operation("lower", value, str.lower),
+            "trim": lambda value: self._string_operation("trim", value, str.strip),
+            "split": self._split,
+            "join": self._join,
+            "replace": self._replace,
+            "starts_with": self._starts_with,
+            "ends_with": self._ends_with,
+            "contains": self._contains,
         }
         target = env or self.globals
         for name, value in builtins.items():
             target.define(name, value)
         return set(builtins)
+
+
+    @staticmethod
+    def _string_operation(name: str, value: Any, operation: Callable[[str], str]) -> str:
+        if not isinstance(value, str):
+            raise AuraError(f"{name}() expects a string")
+        return operation(value)
+
+    @staticmethod
+    def _split(value: Any, separator: Any = None) -> list[str]:
+        if not isinstance(value, str) or (separator is not None and not isinstance(separator, str)):
+            raise AuraError("split() expects a string and an optional string separator")
+        try:
+            return value.split(separator)
+        except ValueError as exc:
+            raise AuraError(f"split() failed: {exc}") from exc
+
+    @staticmethod
+    def _join(separator: Any, values: Any) -> str:
+        if not isinstance(separator, str) or not isinstance(values, list):
+            raise AuraError("join() expects a string separator and an array of strings")
+        if not all(isinstance(value, str) for value in values):
+            raise AuraError("join() array items must all be strings")
+        return separator.join(values)
+
+    @staticmethod
+    def _replace(value: Any, old: Any, new: Any) -> str:
+        if not all(isinstance(item, str) for item in (value, old, new)):
+            raise AuraError("replace() expects three strings")
+        return value.replace(old, new)
+
+    @staticmethod
+    def _starts_with(value: Any, prefix: Any) -> bool:
+        if not isinstance(value, str) or not isinstance(prefix, str):
+            raise AuraError("starts_with() expects two strings")
+        return value.startswith(prefix)
+
+    @staticmethod
+    def _ends_with(value: Any, suffix: Any) -> bool:
+        if not isinstance(value, str) or not isinstance(suffix, str):
+            raise AuraError("ends_with() expects two strings")
+        return value.endswith(suffix)
+
+    @staticmethod
+    def _contains(value: Any, part: Any) -> bool:
+        if not isinstance(value, str) or not isinstance(part, str):
+            raise AuraError("contains() expects two strings")
+        return part in value
 
     @staticmethod
     def _collection_error(name: str, expected: str) -> Any:
