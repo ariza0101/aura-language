@@ -595,7 +595,7 @@ def main(argv: list[str] | None = None) -> int:
         return agent_main(args[1:])
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
-        print("       python -m aura doctor")
+        print("       python -m aura doctor")\n        print("       python -m aura agent install [DIRECTORY] [--tools all]")\n        print("       python -m aura agent list")
         print("       python -m aura --version")
         return 0
     if args and args[0] in ("-V", "--version"):
