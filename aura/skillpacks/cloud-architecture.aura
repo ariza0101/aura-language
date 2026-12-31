@@ -1,0 +1,11 @@
+# Aura-native skill pack: Cloud architecture
+fn skill() {
+    return {
+        id: "cloud-architecture",
+        title: "Cloud architecture",
+        summary: "Plan resilient, observable, cost-aware cloud systems",
+        workflow: ["Identify workload, availability, data residency, recovery, and budget needs", "Map components, trust boundaries, and data flows", "Choose managed services only after checking actual availability and limits", "Define identity, network segmentation, encryption, and secret handling", "Specify scaling, monitoring, backup, and disaster recovery", "Estimate cost using current provider pricing and workload assumptions", "Validate infrastructure changes in a non-production environment"],
+        guardrails: ["Do not invent cloud service capabilities or prices", "Never publish secrets or open broad network access for convenience", "Do not apply infrastructure changes without explicit authorization", "State assumptions and unresolved risks clearly"]
+    }
+}
+skill()
