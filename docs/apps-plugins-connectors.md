@@ -19,6 +19,7 @@ The registry lives in `aura/integrations.json` and is included in the installed 
 ## Status meanings
 
 - **workspace-support** — Aura repository files and workflows support the app, such as VS Code tasks.
+- **workspace-extension** — Aura ships a local editor extension with concrete language features, but may not yet be Marketplace-published.
 - **instruction-support** — Aura can generate project instructions or skills for an AI coding agent.
 - **external-connector** — a separately connected provider integration may be usable by an AI agent; Aura itself does not own the connection.
 - **external-tool-only** — the application can be used independently, but Aura has no bridge.
@@ -30,7 +31,7 @@ A catalog entry is not an installer, plugin, connector, SDK, or proof of compati
 
 | App / service | Current Aura status | What that means |
 |---|---|---|
-| VS Code | workspace-support | Python workspace tasks and extension recommendations |
+| VS Code | workspace-extension | .aura file registration, TextMate syntax highlighting, comments, brackets, and indentation via editors/vscode-aura |
 | GitHub | external-connector | Use a connected GitHub tool separately |
 | Claude Code | instruction-support | CLAUDE.md and Aura skill generation |
 | Codex / AGENTS agents | instruction-support | AGENTS.md and reusable skill |
@@ -40,7 +41,7 @@ A catalog entry is not an installer, plugin, connector, SDK, or proof of compati
 | DaVinci Resolve / OBS | planned-adapter | No video or streaming connector yet |
 | Figma | external-connector | Requires a separately connected provider integration |
 
-Run `aura apps list` for the complete directory and `aura apps show ID` for details.
+The VS Code extension currently does not include a language server, semantic diagnostics, autocomplete, formatter, debugger, or refactoring. See [its setup guide](../editors/vscode-aura/README.md). Run `aura apps list` for the complete directory and `aura apps show ID` for details.
 
 ## Plugin architecture: proposed design
 
