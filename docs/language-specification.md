@@ -13,7 +13,7 @@ This document records the behaviour implemented by the current interpreter. It i
 ## Lexical rules
 
 - Identifiers begin with a Unicode alphabetic character or underscore; later characters may be alphanumeric or underscore.
-- Keywords: `let fn return if else while for in break continue true false nil and or not import as`.
+- Keywords: `let fn return if else while for in break continue true false nil and or not import as try catch throw`.
 - Integers, decimal floating-point literals, and scientific notation (for example, `1.25e3`, `2E-2`) are supported. Exponents require at least one digit after the optional sign.
 - Single- and double-quoted strings are supported.
 - String escapes: `\\n`, `\\r`, `\\t`, `\\\\`, `\\"`, and `\\'`. Unknown escapes currently insert the escaped character without the backslash.
@@ -29,7 +29,7 @@ The grammar below describes the supported surface syntax. Newline handling is co
 program       = { separator }, { statement, { separator } } ;
 separator     = newline | ";" ;
 statement     = let-stmt | fn-stmt | return-stmt | if-stmt
-              | while-stmt | for-stmt | import-stmt | "break" | "continue"
+              | while-stmt | for-stmt | import-stmt | try-stmt | throw-stmt | "break" | "continue"
               | assignment | expression ;
 let-stmt      = "let", identifier, "=", expression ;
 fn-stmt       = "fn", identifier, "(", [ parameters ], ")", block ;
@@ -39,6 +39,8 @@ if-stmt       = "if", expression, block, [ "else", block ] ;
 while-stmt    = "while", expression, block ;
 for-stmt      = "for", identifier, "in", expression, block ;
 import-stmt   = "import", string, "as", identifier ;
+try-stmt      = "try", block, "catch", identifier, block ;
+throw-stmt    = "throw", expression ;
 block         = "{", { separator }, { statement, { separator } }, "}" ;
 assignment    = identifier, "=", expression
               | indexed-target, "=", expression ;
@@ -129,6 +131,29 @@ print(math.pi_approx)
 - Circular imports are detected and reported.
 - Importing from an in-memory `run(source)` call is rejected because there is no source-file location. Use `Interpreter.run_file(path)` or the CLI.
 - Importing executes the module's source code. Only import trusted files; Aura is not a sandbox.
+
+## Exceptions
+
+Aura supports explicit thrown values and catching runtime errors:
+
+```aura
+fn load_score() {
+    throw "score file is unavailable"
+}
+
+try {
+    print(load_score())
+} catch problem {
+    print("Could not load score: " + problem)
+}
+```
+
+- `throw expression` raises the evaluated Aura value. The catch variable receives that original value.
+- Runtime `AuraError` failures are also caught; the catch variable receives the error message as a string.
+- The catch variable is local to the catch block.
+- A try statement requires one catch block. There is no `finally` clause or typed exception hierarchy yet.
+- Lexer and parser errors occur before execution and cannot be caught by Aura code.
+- Function returns and loop-control signals (`break` and `continue`) pass through try/catch unchanged.
 
 ## Built-ins
 
