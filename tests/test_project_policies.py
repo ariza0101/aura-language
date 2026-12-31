@@ -81,5 +81,5 @@ def test_gitignore_excludes_local_secrets():
 def test_learning_guide_and_roblox_examples_are_linked():
     guide = (ROOT / "docs/learn-aura.md").read_text(encoding="utf-8")
     assert "12-leaderboard.aura" in guide
-    assert "Roblox games use **Luau**" in guide
+    assert "Roblox games use **Luau in Roblox Studio**" in guide
     assert (ROOT / "examples/roblox/README.md").is_file()
