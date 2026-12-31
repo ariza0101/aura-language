@@ -48,7 +48,14 @@
     "vscode_language_configuration",
     "apps_and_integrations_directory_cli",
     "machine_readable_integrations_registry",
-    "beginner_aura_academy_lessons"
+    "beginner_aura_academy_lessons",
+    "app_directory_search_and_filters",
+    "plugin_manifest_scaffolding",
+    "connector_manifest_scaffolding",
+    "metadata_only_plugin_validation",
+    "metadata_only_connector_validation",
+    "permission_declaration_checks",
+    "connector_write_confirmation_checks"
   ],
   "not_implemented_yet": [
     "classes",
@@ -60,7 +67,15 @@
     "game_engine",
     "blender_integration",
     "video_editor",
-    "ai_model_training"
+    "ai_model_training",
+    "plugin_loader",
+    "connector_runtime",
+    "mcp_client",
+    "plugin_marketplace",
+    "app_installation_manager",
+    "native_game_engine_adapters",
+    "native_3d_and_animation_adapters",
+    "native_video_and_audio_adapters"
   ],
   "agent_instructions": "AGENTS.md",
   "agent_instruction_files": [
@@ -90,7 +105,9 @@
     "examples/academy/04-loops.aura",
     "examples/academy/05-functions.aura",
     "examples/academy/06-collections.aura",
-    "examples/academy/07-mini-project.aura"
+    "examples/academy/07-mini-project.aura",
+    "examples/plugins/greeter/aura-plugin.json",
+    "examples/connectors/status/aura-connector.json"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -108,7 +125,11 @@
     "python -m aura --version",
     "python -m aura examples/game_inventory.aura",
     "python -m aura examples/media_timeline.aura",
-    "aura agent list"
+    "aura agent list",
+    "python -m aura apps categories",
+    "python -m aura apps list --search blender",
+    "python -m aura plugin validate examples/plugins/greeter/aura-plugin.json",
+    "python -m aura connector validate examples/connectors/status/aura-connector.json"
   ],
   "vscode_extension": "editors/vscode-aura",
   "integrations_registry": "aura/integrations.json"
