@@ -42,7 +42,10 @@
     "ai_agent_instruction_installer",
     "ai_agent_workspace_installer",
     "multi_tool_agent_instructions",
-    "reusable_agent_skills"
+    "reusable_agent_skills",
+    "vscode_aura_file_registration",
+    "vscode_textmate_syntax_highlighting",
+    "vscode_language_configuration"
   ],
   "not_implemented_yet": [
     "classes",
@@ -82,6 +85,7 @@
   "validation": [
     "python -m compileall -q aura tests",
     "python -m pip check",
+    "python -m pytest -q tests/test_vscode_extension.py",
     "python -m pytest -q",
     "python -m aura --help",
     "python -m aura examples/hello.aura",
@@ -93,5 +97,6 @@
     "python -m aura examples/game_inventory.aura",
     "python -m aura examples/media_timeline.aura",
     "aura agent list"
-  ]
+  ],
+  "vscode_extension": "editors/vscode-aura"
 }
