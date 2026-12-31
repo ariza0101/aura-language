@@ -112,6 +112,8 @@ jobs:
         run: aura examples/exceptions.aura
       - name: Run finally example
         run: aura examples/finally.aura
+      - name: Run elif example
+        run: aura examples/elif.aura
       - name: Run array and string slicing example
         run: aura examples/slicing.aura
       - name: Run all Aura Academy lessons
