@@ -21,11 +21,32 @@ python -m aura apps categories
 
 After installing Aura, use `aura apps ...`.
 
-The registry lives in `aura/integrations.json` and is included in the installed Python package. It currently contains **328 entries across 12 categories**, including game engines and game creation, 3D/animation/rendering, developer environments and DevOps, AI/model development, testing/security, media production, design, cloud/data, and mobile development.
+The registry lives in `aura/integrations.json` and is included in the installed Python package. It currently contains **526 entries across 13 categories**, including game engines and game creation, 3D/animation/rendering, developer environments and DevOps, AI/model development, testing/security, media production, design, cloud/data, and mobile development.
 
-The expanded directory includes additional engines and frameworks such as Stride, Open 3D Engine, Bevy, Fyrox, Defold, Cocos Creator, GameMaker, CRYENGINE, Flax, MonoGame, libGDX, Phaser, Babylon.js, Three.js, raylib, LÖVE, and Pygame. It also tracks Blender-adjacent and 3D pipeline tools, CAD, rendering, motion capture, IDEs, build systems, containers, cloud platforms, databases, API tools, local model runtimes, ML frameworks, fine-tuning tools, agent frameworks, browser testing, security scanners, video editors, compositing, streaming, and media processing.
+The expanded directory includes 124 game-development entries, including 2D/3D engines, rendering libraries, multiplayer backends, game audio, level editors, profiling tools, asset pipelines, and a dedicated Roblox toolchain: Rojo, Wally, Aftman, Foreman, Lune, Remodel, rbx-dom, Roblox Open Cloud, roblox-ts, Luau LSP, StyLua, Selene, Darklua, TestEZ, and more. It also includes 79 video/audio and image-production entries, 35 design tools, 20 education/learning tools, and 80 developer tools. It also tracks Blender-adjacent and 3D pipeline tools, CAD, rendering, motion capture, IDEs, build systems, containers, cloud platforms, databases, API tools, local model runtimes, ML frameworks, fine-tuning tools, agent frameworks, browser testing, security scanners, video editors, compositing, streaming, and media processing.
 
-Use `--search`, `--category`, `--kind`, and `--status` to filter it.
+Use `--search`, `--category`, `--kind`, and `--status` to filter it. For example: `aura apps list --category games --search roblox`, `aura apps list --category education-and-learning`, or `aura apps list --category video-and-audio`.
+
+## Roblox development ecosystem
+
+Aura includes discovery metadata and AI-agent skills for Roblox creators. The Roblox workflow is built around **Luau and Roblox Studio**, not Aura syntax: Roblox does not execute Aura programs. The skill explains project structure, server/client boundaries, RemoteEvent validation, DataStore reliability, profiling, Rojo/Wally toolchains, testing, publishing checks, and protection against unreviewed free-model/plugin code.
+
+Useful discovery commands:
+
+```bash
+aura apps list --category games --search roblox
+aura apps show rojo
+aura apps show roblox-open-cloud
+aura apps show stylua
+```
+
+The catalogue is not a claim that these tools are installed or connected. No native Roblox Studio bridge is shipped yet. See [the Roblox starter examples](../examples/roblox/README.md) and [Aura agent setup](ai-agent-setup.md).
+
+## Portable AI agent skills
+
+The repository now carries domain skills for Aura language work, Roblox development, multi-engine game development, Blender/3D, video/audio production, visual design, study support, software quality/security, web/application development, and AI tooling. They are stored in native locations for Codex, Claude Code, and GitHub Copilot in VS Code. Other supported agents receive project instructions and can be pointed to the same skill documentation.
+
+Use `aura agent install . --tools all` in a project to install all supported instruction files and skills, or choose `codex`, `claude`, or `github-copilot`. See [the complete setup guide](ai-agent-setup.md). Provider support and skill discovery vary; instructions do not grant permissions, install the AI application, or create external connectors.
 
 ## Status meanings
 
@@ -36,7 +57,7 @@ Use `--search`, `--category`, `--kind`, and `--status` to filter it.
 - **external-tool-only** — the application can be used independently, but Aura has no bridge.
 - **planned-adapter** — an integration is a design target, not working code.
 
-A catalog entry is not an installer, plugin, connector, SDK, or proof of compatibility. Most of the newly added entries are intentionally marked `planned-adapter` or `external-tool-only`; they do not imply working Aura integrations.
+A catalog entry is not an installer, plugin, connector, SDK, or proof of compatibility. Most entries are intentionally marked `planned-adapter` or `external-tool-only`; they do not imply working Aura integrations. Aura has 526 discovery records, not 526 implemented integrations.
 
 ## App directory highlights
 
