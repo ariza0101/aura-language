@@ -1,6 +1,6 @@
 # Connect Aura to Claude, Codex, Copilot, and other coding agents
 
-Aura ships reusable project instructions and Agent Skills so compatible coding agents can learn the language and apply specialist workflows. This is a portable instruction pack; it does not install AI applications, change model weights, grant account access, or automatically enable external tools.
+Aura ships reusable project instructions, provider-specific Agent Skills, and 45 Aura-native specialist skill packs so compatible coding agents can learn the language and apply domain workflows. This is a portable instruction pack; it does not install AI applications, change model weights, grant account access, or automatically enable external tools.
 
 ## Give an AI the repository
 
@@ -67,7 +67,22 @@ Existing files are preserved by default. Use `--force` only when you intentional
 
 Native skill discovery varies by product and version. The same repository can carry several formats, but each agent harness decides which files it loads. Some products may require a new session, explicit skill selection, approval, or configuration.
 
-## Included specialist skills
+## Aura-native skill library
+
+Aura includes 45 specialist packs authored as executable Aura source in `aura/skillpacks/`. They cover Aura language learning, AI agents, backend and frontend development, APIs, databases, cloud, compilers, systems, networking, security, testing, accessibility, performance, data engineering, machine learning, mathematics, scientific computing, electronics, embedded systems, CAD, architecture, research, technical writing, localization, product design, games, Roblox, 3D, robotics, audio, video, streaming, visual design, and creative writing.
+
+Discover and inspect them with:
+
+```bash
+aura skill list
+aura skill list --json
+aura skill show aura-language --json
+aura skill show backend-development --json
+```
+
+Agents should inspect the closest matching pack before starting a task, follow its workflow and guardrails, and verify the real target tools. The packs are portable guidance, not permissions or working integrations. See [the complete skill library](ai-skill-library.md).
+
+## Included provider-specific specialist skills
 
 - `aura-language` — learn Aura syntax, runtime, tests, and limitations.
 - `aura-roblox` — Roblox Studio, Luau, Rojo, Wally, server/client design, testing, and safe publishing practices.
