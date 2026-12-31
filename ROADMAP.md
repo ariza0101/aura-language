@@ -171,3 +171,18 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Aura Deliver: QC, cinema/broadcast/streaming packages, captions, masters, and archive
 - [ ] Secure collaboration, rights/consent tracking, AI provenance, and production approvals
 - [ ] Validate interoperability, timecode, sync, colour, audio, deliverables, and real-world production workflows
+
+
+## 15. Advanced effects, sound design, and 3D creation
+
+- [ ] Large editable video-effects library: colour, blur, glow, lens, distortion, keying, tracking, repair, stylisation, and time effects
+- [ ] Node-based effect authoring, reusable groups, presets, keyframes, expressions, and GPU shader integration
+- [ ] Transition, title, typography, motion-graphics, and template creation systems
+- [ ] Audio synthesis: subtractive, additive, wavetable, FM, granular, physical modelling, and sample instruments
+- [ ] Sound-design and Foley workflows, procedural ambience, impacts, textures, and sound libraries
+- [ ] Professional mixing/mastering, plugin interoperability, spatial audio, metering, and stems
+- [ ] Full 3D modelling, sculpting, retopology, UV, texture painting, PBR materials, and node shaders
+- [ ] Lighting, camera, rendering, AOVs, compositing handoff, render queues, and render-farm integrations
+- [ ] Rigging, facial animation, motion capture, retargeting, and simulation integrations
+- [ ] Procedural geometry, environments, reusable node systems, and asset pipelines
+- [ ] Regression tests for image, audio, geometry, animation, rendering, performance, and compatibility
