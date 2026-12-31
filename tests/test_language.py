@@ -674,3 +674,16 @@ def test_throw_requires_a_value():
 def test_uncaught_throw_becomes_a_clear_aura_runtime_error():
     with pytest.raises(AuraError, match="Uncaught throw: boom"):
         run('throw "boom"')
+
+
+def test_try_catch_handles_throw_from_imported_module(tmp_path):
+    module = tmp_path / "bad.aura"
+    module.write_text('throw "module failed"\\n', encoding="utf-8")
+    main_file = tmp_path / "main.aura"
+    main_file.write_text(
+        'try { import "bad.aura" as bad } catch problem { print(problem) }\\n',
+        encoding="utf-8",
+    )
+    output = []
+    Interpreter(output=output.append).run_file(main_file)
+    assert output == ["module failed"]
