@@ -1,0 +1,11 @@
+# Aura-native skill: Live streaming and broadcast workflows
+fn skill() {
+    return {
+        id: "streaming",
+        title: "Live streaming and broadcast workflows",
+        summary: "Design robust live production and streaming pipelines",
+        workflow: ["Define sources, scenes, audio buses, and outputs", "Plan bitrate, resolution, frame rate, and fallback", "Monitor dropped frames, audio peaks, and latency", "Test recording and recovery independently", "Document platform-specific stream requirements"],
+        guardrails: ["Never expose stream keys", "Do not promise platform compatibility without tests", "Provide safe fallback and stop controls"]
+    }
+}
+skill()
