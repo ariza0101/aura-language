@@ -146,6 +146,10 @@ print(math.pi_approx)
 | `pop(array[, index])` | Removes and returns an array item; default index is -1 |
 | `keys(map)`, `values(map)` | Return arrays of map keys or values |
 | `has(collection, item_or_key)` | Checks membership in an array, map, or string |
+| `upper(value)`, `lower(value)`, `trim(value)` | Uppercase, lowercase, or trim a string |
+| `split(value[, separator])`, `join(separator, array)` | Split a string into an array or join an array of strings |
+| `replace(value, old, new)` | Replace all occurrences of a substring |
+| `starts_with(value, prefix)`, `ends_with(value, suffix)`, `contains(value, part)` | String prefix, suffix, and substring checks |
 
 ## Errors and limits
 
@@ -156,7 +160,7 @@ print(math.pi_approx)
 
 ## Not implemented yet
 
-Classes, exceptions in Aura syntax, package management, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
+Classes, exceptions in Aura syntax, remote package registries and package signing, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
 
 ## Conformance rule
 

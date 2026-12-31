@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "The experimental Aura programming language"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE"}
+license = "MIT"
 authors = [{name = "Aura contributors"}]
 classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only", "Topic :: Software Development :: Interpreters"]
 
@@ -19,7 +19,7 @@ dev = ["pytest>=8"]
 aura = "aura:main"
 
 [tool.setuptools]
-packages = ["aura"]
+packages = ["aura", "aura.skillpacks"]
 
 [tool.setuptools.package-data]
 aura = ["integrations.json", "skillpacks/*.aura"]
