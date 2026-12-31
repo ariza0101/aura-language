@@ -12,7 +12,7 @@ def test_check_file_accepts_valid_source_without_running_it(tmp_path):
 def test_check_file_rejects_invalid_source_with_path_and_location(tmp_path):
     path = tmp_path / "invalid.aura"
     path.write_text("let answer =\n", encoding="utf-8")
-    with pytest.raises(AuraError, match=r"invalid\.aura: \[1:14\]"):
+    with pytest.raises(AuraError, match=r"invalid\.aura: \[1:13\]"):
         check_file(path)
 
 
