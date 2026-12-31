@@ -11,7 +11,7 @@ This roadmap is a long-term vision, not a list of implemented features. Every ca
 - [ ] Improve diagnostics, source spans, and call traces
 - [x] Array and map literals, indexed reads and writes, and collection built-ins
 - [x] Indexed assignment
-- [ ] Array/string slicing (implementation and tests added; awaiting CI validation)
+- [x] Array/string slicing for arrays and strings, including optional bounds and steps
 - [ ] Iteration semantics and robust value semantics
 - [ ] Modules, imports, formatter, linter, and package foundations
 
