@@ -851,3 +851,74 @@ def test_if_without_matching_branch_or_else_runs_nothing():
     output = []
     run('if false { print("not run") } elif false { print("also not run") }', output.append)
     assert output == []
+
+
+def test_match_case_selects_first_matching_case_and_wildcard():
+    output = []
+    run('''
+let level = 2
+match level {
+    case 1 { print("easy") }
+    case 2 { print("normal") }
+    case _ { print("other") }
+}
+''', output.append)
+    assert output == ["normal"]
+
+
+def test_match_case_supports_string_and_boolean_patterns():
+    output = []
+    run('''
+match "ready" {
+    case "waiting" { print("wait") }
+    case "ready" { print("go") }
+}
+match true {
+    case false { print("off") }
+    case true { print("on") }
+}
+''', output.append)
+    assert output == ["go", "on"]
+
+
+def test_match_case_supports_expression_patterns():
+    output = []
+    run('''
+let expected = 4
+match 2 + 2 {
+    case expected { print("matched") }
+    case _ { print("not matched") }
+}
+''', output.append)
+    assert output == ["matched"]
+
+
+def test_match_case_without_match_runs_no_case():
+    output = []
+    run('match 3 { case 1 { print("one") } case 2 { print("two") } }', output.append)
+    assert output == []
+
+
+def test_match_expression_is_evaluated_once():
+    output = []
+    run('''
+fn selected() {
+    print("evaluated")
+    return 2
+}
+match selected() {
+    case 1 { print("one") }
+    case 2 { print("two") }
+}
+''', output.append)
+    assert output == ["evaluated", "two"]
+
+
+def test_match_requires_at_least_one_case():
+    with pytest.raises(AuraError, match="match requires at least one case"):
+        run("match 1 {}")
+
+
+def test_match_wildcard_must_be_last():
+    with pytest.raises(AuraError, match="Wildcard case must be the final"):
+        run('match 1 { case _ {} case 1 {} }')
