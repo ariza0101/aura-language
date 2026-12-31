@@ -55,7 +55,11 @@
     "metadata_only_plugin_validation",
     "metadata_only_connector_validation",
     "permission_declaration_checks",
-    "connector_write_confirmation_checks"
+    "connector_write_confirmation_checks",
+    "multi_provider_domain_agent_skills",
+    "roblox_luau_starter_project",
+    "expanded_526_entry_integration_directory",
+    "education_and_learning_tool_directory"
   ],
   "not_implemented_yet": [
     "classes",
@@ -82,6 +86,7 @@
     "AGENTS.md",
     ".agents/skills/aura-language/SKILL.md",
     ".claude/skills/aura-language/SKILL.md",
+    ".github/skills/aura-language/SKILL.md",
     "CLAUDE.md",
     "GEMINI.md",
     ".github/copilot-instructions.md",
@@ -107,7 +112,18 @@
     "examples/academy/06-collections.aura",
     "examples/academy/07-mini-project.aura",
     "examples/plugins/greeter/aura-plugin.json",
-    "examples/connectors/status/aura-connector.json"
+    "examples/connectors/status/aura-connector.json",
+    "examples/academy/08-quest-tracker.aura",
+    "examples/academy/09-study-quiz.aura",
+    "examples/academy/10-media-timeline.aura",
+    "examples/academy/11-project-planner.aura",
+    "examples/academy/12-leaderboard.aura",
+    "examples/roblox/README.md",
+    "examples/roblox/default.project.json",
+    "examples/roblox/src/ReplicatedStorage/Shared/GameConfig.luau",
+    "examples/roblox/src/ServerScriptService/Services/Leaderstats.server.luau",
+    "examples/roblox/src/ServerScriptService/Services/CollectibleService.server.luau",
+    "examples/roblox/src/StarterPlayer/StarterPlayerScripts/Welcome.client.luau"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -149,5 +165,24 @@
     "trademarks": "TRADEMARKS.md",
     "code_of_conduct": "CODE_OF_CONDUCT.md",
     "support": "SUPPORT.md"
-  }
+  },
+  "agent_skill_directories": {
+    "codex": ".agents/skills",
+    "claude": ".claude/skills",
+    "github_copilot": ".github/skills"
+  },
+  "agent_skills": [
+    "aura-language",
+    "aura-roblox",
+    "game-development",
+    "blender-3d",
+    "media-production",
+    "visual-design",
+    "study-learning",
+    "software-quality",
+    "web-app-development",
+    "ai-tooling"
+  ],
+  "learning_guide": "docs/learn-aura.md",
+  "ai_agent_setup": "docs/ai-agent-setup.md"
 }
