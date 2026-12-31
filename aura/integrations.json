@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "description": "Aura's integration directory. Catalog entries describe compatibility and roadmap status; they do not install apps or activate connectors.",
+  "apps": [
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "developer-tools",
+      "kind": "editor",
+      "status": "workspace-support",
+      "summary": "Open Aura's Python interpreter, documentation, examples, and tests with checked-in workspace tasks and extension recommendations.",
+      "capabilities": [
+        "Python development",
+        "test tasks",
+        "repository navigation"
+      ],
+      "limitations": [
+        "No dedicated Aura language server, syntax highlighting, or debugger yet."
+      ],
+      "docs": "README.md#vs-code"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "developer-tools",
+      "kind": "connector",
+      "status": "external-connector",
+      "summary": "Host Aura repositories, issues, pull requests, and CI workflows. A connected AI agent may use its own GitHub connector.",
+      "capabilities": [
+        "source hosting",
+        "issues and pull requests",
+        "GitHub Actions CI"
+      ],
+      "limitations": [
+        "Aura runtime does not itself authenticate to GitHub or call GitHub APIs."
+      ],
+      "docs": "docs/ai-agent-quickstart.md"
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": "3d-and-animation",
+      "kind": "external-app",
+      "status": "external-tool-only",
+      "summary": "Blender can be used separately for 3D modelling, animation, and rendering.",
+      "capabilities": [
+        "3D modelling",
+        "animation",
+        "rendering"
+      ],
+      "limitations": [
+        "No Aura bpy bridge, add-on, scene API, or render orchestration is implemented."
+      ],
+      "docs": "docs/blender-integration-status.md"
+    },
+    {
+      "id": "godot",
+      "name": "Godot",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Potential game-engine adapter target for scene, asset, and project automation.",
+      "capabilities": [
+        "2D and 3D game engine via external application"
+      ],
+      "limitations": [
+        "No Aura Godot adapter or game engine is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Potential integration target for game project automation and editor workflows.",
+      "capabilities": [
+        "game development via external application"
+      ],
+      "limitations": [
+        "No Aura Unity package or editor connector is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "unreal",
+      "name": "Unreal Engine",
+      "category": "games",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Potential integration target for high-end game and virtual production workflows.",
+      "capabilities": [
+        "game development",
+        "virtual production via external application"
+      ],
+      "limitations": [
+        "No Aura Unreal plugin or bridge is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "davinci-resolve",
+      "name": "DaVinci Resolve",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Potential integration target for editing, colour, audio, and finishing workflows.",
+      "capabilities": [
+        "video editing",
+        "colour",
+        "audio post via external application"
+      ],
+      "limitations": [
+        "No Aura Resolve scripting adapter or media editor is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "category": "video-and-audio",
+      "kind": "external-app",
+      "status": "planned-adapter",
+      "summary": "Potential integration target for capture, scenes, and streaming automation.",
+      "capabilities": [
+        "capture",
+        "streaming via external application"
+      ],
+      "limitations": [
+        "No Aura OBS connector is implemented."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "category": "design",
+      "kind": "connector",
+      "status": "external-connector",
+      "summary": "A connected AI agent may use an available Figma connector to inspect or create design files.",
+      "capabilities": [
+        "design collaboration through provider connector"
+      ],
+      "limitations": [
+        "Aura does not include Figma credentials, API access, or a native connector."
+      ],
+      "docs": "docs/apps-plugins-connectors.md"
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate CLAUDE.md and a reusable Claude skill in a target workspace.",
+      "capabilities": [
+        "project instructions",
+        "Aura learning skill"
+      ],
+      "limitations": [
+        "Does not install Claude Code or control account and permission settings."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "codex",
+      "name": "Codex and AGENTS-compatible agents",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate AGENTS.md and a reusable skill for compatible agents.",
+      "capabilities": [
+        "project instructions",
+        "Aura learning skill"
+      ],
+      "limitations": [
+        "Agent auto-discovery varies by product and environment."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate repository-level Copilot instructions.",
+      "capabilities": [
+        "repository instructions"
+      ],
+      "limitations": [
+        "Does not install Copilot or guarantee every client reads the file."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate a Cursor project rule.",
+      "capabilities": [
+        "project rules"
+      ],
+      "limitations": [
+        "Does not install Cursor or configure account settings."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate a GEMINI.md project instruction file.",
+      "capabilities": [
+        "project instructions"
+      ],
+      "limitations": [
+        "Does not install Gemini CLI or configure provider permissions."
+      ],
+      "docs": "docs/agent-installer.md"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "category": "ai-coding-agents",
+      "kind": "ai-agent",
+      "status": "instruction-support",
+      "summary": "Aura can generate Aider configuration that points to shared project instructions.",
+      "capabilities": [
+        "shared instruction loading"
+      ],
+      "limitations": [
+        "Does not install Aider or connect an AI model."
+      ],
+      "docs": "docs/agent-installer.md"
+    }
+  ]
+}
