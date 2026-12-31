@@ -14,6 +14,8 @@ interpreter and tests are authoritative; roadmap documents are not implementatio
 Aura currently runs on a Python 3.10+ tree-walking interpreter.
 
 - Run a file: python -m aura path/to/file.aura (relative imports resolve from the file)
+- Parse without executing: python -m aura check path/to/file.aura
+- Run Aura tests: python -m aura test
 - Run the module example: python -m aura examples/modules/main.aura
 - Browse integrations: python -m aura apps list
 - Inspect an integration: python -m aura apps show blender
@@ -22,6 +24,7 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Interactive shell: python -m aura
 - Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 - Run repository tests: python -m pytest -q
+- Run Aura-native test scripts: python -m aura test
 - Run Aura-native test scripts: python -m aura test
 
 ## Implemented language basics
