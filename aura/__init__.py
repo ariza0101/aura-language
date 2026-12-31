@@ -25,7 +25,7 @@ class Token:
 
 
 class Lexer:
-    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw", "finally"}
+    KEYWORDS = {"let", "fn", "return", "if", "else", "while", "for", "in", "break", "continue", "true", "false", "nil", "and", "or", "not", "import", "as", "try", "catch", "throw", "finally", "elif"}
 
     def __init__(self, source: str):
         self.source = source
@@ -187,6 +187,23 @@ class Parser:
         self.expect("}", "Expected '}' to close block")
         return body
 
+    def if_statement(self):
+        condition = self.expression()
+        yes = self.block()
+        saved = self.i
+        self.separators()
+        if self.match("ELIF"):
+            no = self.if_statement()
+        elif self.match("ELSE"):
+            if self.match("IF"):
+                no = self.if_statement()
+            else:
+                no = self.block()
+        else:
+            self.i = saved
+            no = []
+        return ("if", condition, yes, no)
+
     def statement(self) -> Any:
         if self.match("IMPORT"):
             module_path = self.expect("STRING", "Expected a quoted module path after import").value
@@ -237,16 +254,7 @@ class Parser:
                 raise AuraError("Expected 'catch' or 'finally' after try block")
             return ("try", body, catch_name, catch_body, finally_body)
         if self.match("IF"):
-            condition = self.expression()
-            yes = self.block()
-            saved = self.i
-            self.separators()
-            if self.match("ELSE"):
-                no = self.block()
-            else:
-                self.i = saved
-                no = []
-            return ("if", condition, yes, no)
+            return self.if_statement()
         if self.match("WHILE"):
             return ("while", self.expression(), self.block())
         if self.match("FOR"):
