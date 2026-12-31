@@ -1,0 +1,6 @@
+# Example Aura-native plugin
+fn greet(name) {
+    print("Hello, " + name + "!")
+}
+
+greet("Aura developer")
