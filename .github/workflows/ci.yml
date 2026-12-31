@@ -44,6 +44,10 @@ jobs:
         run: python -m aura examples/collections.aura
       - name: Run collections example through installed CLI
         run: aura examples/collections.aura
+      - name: Run game logic example
+        run: aura examples/game_inventory.aura
+      - name: Run media timeline example
+        run: aura examples/media_timeline.aura
       - name: Verify installation directly from GitHub
         run: |
           python -m pip install --target /tmp/aura-git-install "git+https://github.com/ariza0101/aura-language.git"
