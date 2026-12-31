@@ -110,7 +110,7 @@ Truthiness is false for `nil`, `false`, numeric zero, and the empty string. Othe
 
 ## Modules
 
-Aura 0.2 adds file-based module imports:
+The current experimental interpreter supports file-based module imports:
 
 ```aura
 import "math.aura" as math
@@ -152,7 +152,7 @@ print(math.pi_approx)
 - `while` and `for` loops have a one-million-iteration guard. This is an accidental-infinite-loop guard, not a time, memory, or security sandbox.
 - Host-language implementation details still leak through some conversions, comparisons, and built-ins.
 
-## Explicitly not part of 0.2
+## Not implemented yet
 
 Classes, exceptions in Aura syntax, package management, static types, generics, traits, macros, bytecode, native compilation, async/concurrency, FFI, a stable ABI, a sandbox, a standard library beyond the listed built-ins, a language server, and engine/editor integrations are not implemented.
 
