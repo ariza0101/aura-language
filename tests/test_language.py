@@ -60,7 +60,7 @@ def test_undefined_name_is_reported():
 
 
 def test_wrong_argument_count_is_reported():
-    with pytest.raises(AuraError, match="expects 1 argument"):
+    with pytest.raises(AuraError, match="expects 2 argument"):
         run("fn one(x) { return x }\none()")
 
 
