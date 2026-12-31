@@ -4,7 +4,7 @@ This guide is for ChatGPT, Claude, Gemini, Copilot, Cursor, Aider, local agents,
 
 ## Important: instruction files are guidance, not a universal switch
 
-No repository can force every AI product to automatically load its instructions. This repository provides common instruction-file conventions and one canonical guide. If your AI does not automatically read `AGENTS.md`, attach it or tell the AI to read it before coding.
+No repository can force every AI product to automatically load its instructions. This repository provides a canonical guide plus tool-specific conventions for Codex/AGENTS, Claude, Gemini, GitHub Copilot, Cursor, Aider, Roo Code, Cline, Windsurf, and Continue. If your AI does not automatically read its tool-specific file or `AGENTS.md`, attach `AGENTS.md` or tell the AI to read it before coding. The root `llms.txt` is a compact machine-readable project overview.
 
 ## 1. Give the AI the repository
 
@@ -14,7 +14,7 @@ Ask the agent:
 
 > Read AGENTS.md, aura.json, README.md, and docs/language.md. Tell me which Aura features are implemented and which are planned. Do not guess. Use the current interpreter and tests as the source of truth.
 
-## 2. Install Aura
+## Supported agent instruction locations\n\n- Codex and compatible agents: `AGENTS.md`\n- Claude Code: `CLAUDE.md`\n- Gemini CLI: `GEMINI.md`\n- GitHub Copilot: `.github/copilot-instructions.md`\n- Cursor: `.cursor/rules/aura.mdc`\n- Aider: `.aider.conf.yml`\n- Roo Code: `.roo/rules/aura.md`\n- Cline: `.clinerules/01-aura.md`\n- Windsurf: `.windsurf/rules/aura.md`\n- Continue: `.continue/rules/aura.md`\n\nThese files provide project context; they do not install Aura into the AI provider itself or guarantee automatic loading in every product or plan.\n\n## 2. Install Aura
 
 From a terminal with Python 3.10 or newer:
 
