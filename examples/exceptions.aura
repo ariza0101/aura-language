@@ -1,0 +1,19 @@
+fn divide(numerator, denominator) {
+    if denominator == 0 {
+        throw "cannot divide by zero"
+    }
+    return numerator / denominator
+}
+
+try {
+    print(divide(12, 3))
+    print(divide(12, 0))
+} catch problem {
+    print("Caught: " + problem)
+}
+
+try {
+    print(missing_value)
+} catch problem {
+    print("Runtime error: " + problem)
+}
