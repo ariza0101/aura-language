@@ -7,17 +7,18 @@
       "name": "Visual Studio Code",
       "category": "developer-tools",
       "kind": "editor",
-      "status": "workspace-support",
-      "summary": "Open Aura's Python interpreter, documentation, examples, and tests with checked-in workspace tasks and extension recommendations.",
+      "status": "workspace-extension",
+      "summary": "The repository includes a local VS Code extension at editors/vscode-aura with .aura file registration, TextMate syntax highlighting, comment toggling, bracket matching, auto-closing pairs, and basic indentation.",
       "capabilities": [
         "Python development",
         "test tasks",
         "repository navigation"
       ],
       "limitations": [
-        "No dedicated Aura language server, syntax highlighting, or debugger yet."
+        "No language server, semantic diagnostics, autocomplete engine, formatter, debugger, or refactoring support yet.",
+        "The extension is not yet published in the VS Code Marketplace; launch it locally with the Extension Development Host or package it as a VSIX."
       ],
-      "docs": "README.md#vs-code"
+      "docs": "editors/vscode-aura/README.md"
     },
     {
       "id": "github",
