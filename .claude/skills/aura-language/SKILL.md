@@ -49,6 +49,9 @@ Read docs/learn-aura.md and execute every lesson in examples/academy/. Start wit
 ## Apps and integrations
 Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 526-entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
 
+## Aura-native skill library
+Run `python -m aura skill list` and inspect the matching pack with `python -m aura skill show SKILL_ID --json`. The 45 source-authored packs cover Aura, AI, application engineering, data, science, learning, games, 3D, robotics, and creative production. Treat them as guidance; verify real tool availability and current implementation.
+
 ## Specialist skills
 Use the relevant installed skill before domain work: aura-roblox, game-development, blender-3d, media-production, visual-design, study-learning, software-quality, web-app-development, and ai-tooling. Roblox runtime scripts must be Luau in Roblox Studio; Aura is not a Roblox scripting language. Use the real target application's API and versioned docs for Blender, game engines, CapCut, Premiere, After Effects, DaVinci Resolve, Canva, Photoshop, and other external tools. A catalogue entry is discovery metadata, not a working connector.
 
