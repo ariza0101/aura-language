@@ -1,0 +1,76 @@
+# Instructions for AI coding agents working in Aura
+
+Read this file first, then `README.md`, `aura.json`, and the relevant sections of `docs/language.md`.
+
+## Non-negotiable workflow
+
+1. Inspect the current repository and the exact feature status before making claims.
+2. Treat the checked-in implementation as the source of truth. Roadmaps and design documents describe plans, not working features.
+3. Make the smallest complete change that solves the task.
+4. Every code change must include relevant automated tests, a runnable example when it adds user-facing syntax/API, and updated documentation.
+5. Run the full validation commands below after every change, even a one-line change.
+6. If a test fails, reproduce it, identify the root cause, fix it, and rerun the full suite. Never hide, skip, or weaken a failing test just to get a green build.
+7. Do not claim a test passed unless you actually ran it and observed the result.
+8. Report changed files, exact commands, test totals, supported platforms, and known limitations.
+
+## Current implementation reality
+
+Aura is currently an early Python-hosted tree-walking interpreter. The current syntax and built-ins are documented in `docs/language.md`. It is not yet a native compiler, bytecode VM, sandbox, game engine, video editor, 3D editor, AI model trainer, operating system, or replacement for VS Code, Blender, Unreal, Unity, DaVinci Resolve, or other established applications.
+
+Never pretend an unimplemented roadmap item works. If a task depends on a missing capability, explain the gap and either implement a real minimal vertical slice or clearly mark the work as planned.
+
+## Setup
+
+Requires Python 3.10 or newer.
+
+```bash
+python -m venv .venv
+# Activate the virtual environment using your platform's instructions.
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+To install directly from the public Git repository:
+
+```bash
+python -m pip install "git+https://github.com/ariza0101/aura-language.git"
+```
+
+## Required validation after every change
+
+```bash
+python -m compileall -q aura tests
+python -m pip check
+python -m pytest -q
+python -m aura --help
+python -m aura examples/hello.aura
+aura --help
+aura examples/hello.aura
+```
+
+Also run any focused tests and domain-specific checks relevant to the changed feature. If Blender, a browser, GPU, or other external application is unavailable, say so; do not fabricate a successful integration test.
+
+## Language implementation rules
+
+- Keep the grammar, parser, interpreter, reference, examples, and tests in sync.
+- Add regression tests for bugs before or alongside fixes.
+- Test both successful behavior and invalid inputs/error cases.
+- Preserve source locations in diagnostics and avoid swallowing exceptions.
+- Keep runtime limits documented; the current interpreter is not a security sandbox.
+- Do not expose arbitrary host capabilities to Aura programs without an explicit design, threat model, permissions, and tests.
+- Avoid changing syntax or public APIs silently; document compatibility impact.
+
+## AI and editor interoperability
+
+- Prefer standard project conventions: `AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/`.
+- Do not assume every AI product automatically reads every instruction file. Tell users how to attach or point their agent at `AGENTS.md`.
+- Use the official language reference and examples rather than guessing syntax.
+- When a tool cannot run Aura directly, use the Python package/CLI and report the exact limitation.
+
+## Game, Blender, video, and creative workflows
+
+Aura does not currently ship an engine or creative application. For integrations, first check whether the target app and its SDK are installed. Add an isolated adapter and a smoke test only when a real API exists. Keep project files safe and make edits non-destructive. Never claim Blender, game-engine, video-render, streaming, or GPU tests passed unless those tools actually ran.
+
+## Definition of done
+
+A change is complete only when implementation, tests, documentation, example/fixture, and applicable CI checks agree. State what was not tested.
