@@ -59,7 +59,8 @@
     "multi_provider_domain_agent_skills",
     "roblox_luau_starter_project",
     "expanded_526_entry_integration_directory",
-    "education_and_learning_tool_directory"
+    "education_and_learning_tool_directory",
+    "array_and_string_slicing"
   ],
   "not_implemented_yet": [
     "classes",
@@ -185,4 +186,4 @@
   ],
   "learning_guide": "docs/learn-aura.md",
   "ai_agent_setup": "docs/ai-agent-setup.md"
-}
+}\n
