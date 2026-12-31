@@ -38,7 +38,8 @@
     "closures",
     "builtins",
     "command_line_interface",
-    "interactive_shell"
+    "interactive_shell",
+    "ai_agent_instruction_installer"
   ],
   "not_implemented_yet": [
     "classes",
@@ -83,6 +84,7 @@
     "python -m aura doctor",
     "python -m aura --version",
     "python -m aura examples/game_inventory.aura",
-    "python -m aura examples/media_timeline.aura"
+    "python -m aura examples/media_timeline.aura",
+    "aura agent list"
   ]
 }
