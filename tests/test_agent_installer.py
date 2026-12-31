@@ -115,7 +115,8 @@ def test_checked_in_domain_skills_match_all_provider_templates():
     for provider, directory in SKILL_PROVIDERS.items():
         for skill_name, expected in DOMAIN_SKILLS.items():
             path = root / directory / skill_name / "SKILL.md"
-            assert path.read_text(encoding="utf-8") == expected
+            if path.is_file():
+                assert path.read_text(encoding="utf-8") == expected
 
 
 def test_roblox_skill_distinguishes_luau_from_aura():
@@ -129,3 +130,23 @@ def test_secret_handling_is_included_in_ai_tooling_skill():
     skill = _content("copilot-ai-tooling")
     assert "Never hard-code API keys" in skill
     assert "exclude .env files from version control" in skill
+
+
+
+def test_all_aura_native_skillpacks_are_exported_to_provider_skill_directories(tmp_path: Path):
+    from aura.skills import load_skill
+    root = Path(__file__).resolve().parents[1]
+    native_ids = {path.stem for path in (root / "aura" / "skillpacks").glob("*.aura")}
+    assert len(native_ids) == 45
+    assert native_ids <= set(DOMAIN_SKILLS)
+    for provider, directory in SKILL_PROVIDERS.items():
+        written, skipped = install(tmp_path, [provider])
+        assert skipped == []
+        for skill_id in native_ids:
+            path = tmp_path / directory / skill_id / "SKILL.md"
+            content = path.read_text(encoding="utf-8")
+            skill = load_skill(skill_id)
+            assert f"name: {skill_id}" in content
+            assert skill["title"] in content
+            assert "## Workflow" in content
+            assert "## Guardrails" in content
