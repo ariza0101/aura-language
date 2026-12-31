@@ -47,7 +47,7 @@ def test_cli_unknown_integration_returns_error(capsys):
 
 def test_all_academy_examples_execute():
     examples = sorted((ROOT / "examples" / "academy").glob("*.aura"))
-    assert len(examples) >= 7
+    assert len(examples) >= 12
     for example in examples:
         output = []
         source = example.read_text(encoding="utf-8")
