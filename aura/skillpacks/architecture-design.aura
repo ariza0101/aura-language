@@ -1,0 +1,11 @@
+# Aura-native skill pack: Architecture and spatial design
+fn skill() {
+    return {
+        id: "architecture-design",
+        title: "Architecture and spatial design",
+        summary: "Develop spatial concepts, plans, and presentation workflows",
+        workflow: ["Gather site, user, accessibility, climate, and programme requirements", "Separate verified site facts from design assumptions", "Develop alternatives and explain spatial trade-offs", "Check circulation, daylight, ventilation, and accessibility", "Coordinate dimensions and drawing references", "Prepare clear plans, sections, schedules, and visualisations", "Review relevant local codes with qualified professionals"],
+        guardrails: ["Do not claim code compliance without jurisdiction-specific review", "Do not invent site measurements or survey facts", "Flag life-safety and structural decisions for licensed professionals", "Represent conceptual visuals as conceptual"]
+    }
+}
+skill()
