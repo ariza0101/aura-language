@@ -24,7 +24,8 @@ def test_function_and_return():
 def test_if_else_and_boolean_operators():
     output = []
     run('if 3 > 2 and true { print("yes") } else { print("no") }', output.append)
-    assert output == ["yes"]
+    run('if false or not false { print("also yes") }', output.append)
+    assert output == ["yes", "also yes"]
 
 
 def test_while_loop_and_assignment():
@@ -37,6 +38,18 @@ def test_builtin_range_and_len():
     output = []
     run('print(len(range(1, 5)))', output.append)
     assert output == ["4"]
+
+
+def test_recursive_function():
+    output = []
+    run("fn factorial(n) {\n if n <= 1 { return 1 }\n return n * factorial(n - 1)\n}\nprint(factorial(5))", output.append)
+    assert output == ["120"]
+
+
+def test_closure_reads_outer_variable():
+    output = []
+    run("let base = 7\nfn add_base(x) { return base + x }\nprint(add_base(5))", output.append)
+    assert output == ["12"]
 
 
 def test_undefined_name_is_reported():
