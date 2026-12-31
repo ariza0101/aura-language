@@ -15,7 +15,7 @@ python -m aura
 
 ## Current language foundation
 
-- Variables, numbers, strings, booleans, nil, arrays, maps, and indexed reads
+- Variables, numbers, strings, booleans, nil, arrays, maps, and indexed reads/writes
 - Arithmetic, comparisons, and boolean operators
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
 - Semicolon or newline statement separators, starter built-ins, command-line runner, and interactive shell
@@ -60,7 +60,7 @@ python -m aura
 
 ## Use Aura with coding AIs
 
-Aura includes shared agent instructions for common coding tools: [AGENTS.md](AGENTS.md), [Claude](CLAUDE.md), [Gemini](GEMINI.md), [GitHub Copilot](.github/copilot-instructions.md), and [Cursor](.cursor/rules/aura.mdc). See the [AI agent quickstart](docs/ai-agent-quickstart.md) and machine-readable [aura.json manifest](aura.json).
+Aura includes instructions for Codex/AGENTS, Claude, Gemini, GitHub Copilot, Cursor, Aider, Roo Code, Cline, Windsurf, and Continue. Start with [AGENTS.md](AGENTS.md), [llms.txt](llms.txt), the [AI agent quickstart](docs/ai-agent-quickstart.md), or the machine-readable [aura.json manifest](aura.json). Tool-specific rules are included where supported.
 
 No repository can force every AI product to read its instructions automatically. If your agent does not load `AGENTS.md`, ask it to read that file first.
 
