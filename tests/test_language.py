@@ -444,7 +444,7 @@ def test_slice_step_cannot_be_zero():
     with pytest.raises(AuraError, match="Invalid slice"):
         run("""
 let items = [1, 2, 3]
-print(items[true:])
+print(items[::0])
 """)
 
 
