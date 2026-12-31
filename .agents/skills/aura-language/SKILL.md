@@ -22,17 +22,18 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 - Interactive shell: python -m aura
 - Install package: python -m pip install "git+https://github.com/ariza0101/aura-language.git"
 - Run repository tests: python -m pytest -q
+- Run Aura-native test scripts: python -m aura test
 
 ## Implemented language basics
 - Values: integers, floats, strings, booleans, nil, arrays, and maps.
 - Variables: let name = expression; reassign existing names with name = expression.
 - Operators: + - * / %, comparisons, and/or/not/!.
-- Control flow: if/else, while, for name in iterable, break, continue.
+- Control flow: if/else, while, for name in iterable, break, continue, try/catch, and throw.
 - Functions: fn name(parameters) { ... }, return, recursion, and closures.
 - Modules: `import "relative.aura" as alias`; module namespaces support member access such as `alias.value`.
 - Arrays: [value, ...], zero-based indexing, nested indexing, indexed assignment.
 - Maps: {key: value, ...}, key indexing, adding/replacing entries with indexed assignment.
-- Built-ins: print, input, len, type, str, int, float, range, abs, min, max,
+- Built-ins: print, assert, input, len, type, str, int, float, range, abs, min, max, floor, ceil, round,
   sqrt, append, pop, keys, values, and has.
 
 ## Module system
