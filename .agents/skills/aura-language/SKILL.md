@@ -37,7 +37,7 @@ Aura currently runs on a Python 3.10+ tree-walking interpreter.
 Read docs/learn-aura.md and execute every lesson in examples/academy/. Start with 01-hello.aura, then values, decisions, loops, functions, collections, and the mini project. Do not skip running the examples.
 
 ## Apps and integrations
-Use `python -m aura apps list` and `python -m aura apps show ID` to inspect the packaged directory. Read docs/apps-plugins-connectors.md. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
+Use `python -m aura apps list`, `python -m aura apps list --search TERM --json`, and `python -m aura apps show ID` to inspect the 200+ entry directory. Read docs/apps-plugins-connectors.md. Create and validate manifests with `aura plugin init|validate` and `aura connector init|validate`; consult docs/plugin-and-connector-development.md and schemas/. These commands only scaffold and validate metadata: they do not load plugins, install apps, or call external connectors. Status labels are authoritative: an external app or planned adapter is not a working Aura connector.
 
 ## Small valid example
 ```aura
