@@ -165,7 +165,9 @@ ALIASES = {
     "codex": ("agents", "agents-skill", *(f"codex-{name}" for name in DOMAIN_SKILLS)),
     "chatgpt": ("agents", "agents-skill", *(f"codex-{name}" for name in DOMAIN_SKILLS)),
     "claude": ("claude", "claude-skill", *(f"claude-{name}" for name in DOMAIN_SKILLS)),
+    "copilot": ("copilot", "copilot-skill", *(f"copilot-{name}" for name in DOMAIN_SKILLS)),
     "github-copilot": ("copilot", "copilot-skill", *(f"copilot-{name}" for name in DOMAIN_SKILLS)),
+    "vscode-copilot": ("copilot", "copilot-skill", *(f"copilot-{name}" for name in DOMAIN_SKILLS)),
 }
 
 
@@ -252,7 +254,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "list":
         for name, path in ADAPTERS.items():
-            print(f"{name:10} {path}")
+            print(f"{name:24} {path}")
+        print("\nProvider aliases:")
+        for alias, targets in ALIASES.items():
+            print(f"{alias:24} {len(targets)} instruction/skill files")
         return 0
 
     try:
