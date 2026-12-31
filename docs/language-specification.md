@@ -168,3 +168,8 @@ Every language change must update:
 5. The agent skill and machine-readable manifest when capabilities change.
 
 Do not promote an item to stable until semantics are specified, cross-version tests pass, compatibility is considered, and the release gates in [the master roadmap](../ROADMAP.md) are satisfied.
+
+
+### Map key shorthand
+
+Within a map literal, an identifier key resolves to the value of a bound variable with that name. If no such variable is bound, the identifier's spelling is used as a string key. Quoted string keys and other expression keys retain their normal expression semantics.
