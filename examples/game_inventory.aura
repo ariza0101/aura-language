@@ -1,0 +1,21 @@
+# Game-side logic example: a tiny inventory and item lookup.
+let inventory = ["key", "potion"]
+let item_data = {
+    "key": {"kind": "quest", "stackable": false},
+    "potion": {"kind": "consumable", "stackable": true}
+}
+
+fn add_item(name) {
+    append(inventory, name)
+    return len(inventory)
+}
+
+print("Starting inventory:", inventory)
+print("Added item count:", add_item("torch"))
+for item in inventory {
+    if has(item_data, item) {
+        print(item, "type:", item_data[item]["kind"])
+    } else {
+        print(item, "type: unregistered")
+    }
+}
