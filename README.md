@@ -71,6 +71,8 @@ Aura includes a tested-in-CI **static starter project** for Roblox creators unde
 
 - [Local-first package manager](docs/package-manager.md)
 - [Parse-only syntax checking](docs/syntax-checking.md)
+- [Aura source formatter](docs/formatting.md)
+- [Aura source linter](docs/linting.md)
 
 - [AI-first language and agent ecosystem](docs/ai-first-ecosystem.md)
 - [AI agent installation and specialist skills](docs/ai-agent-setup.md)

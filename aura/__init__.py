@@ -1021,6 +1021,9 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] in ("fmt", "format"):
         from .formatting import main as format_main
         return format_main(args[1:])
+    if args and args[0] == "lint":
+        from .linting import main as lint_main
+        return lint_main(args[1:])
     if args and args[0] == "test":
         from .testing import main as testing_main
         return testing_main(args[1:])
@@ -1043,6 +1046,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Usage: python -m aura [run] [FILE.aura]")
         print("       python -m aura check FILE.aura [FILE.aura ...] (parse only; no execution)")
         print("       python -m aura fmt [--check] FILE.aura [FILE.aura ...] (format source)")
+        print("       python -m aura lint [--fix] FILE.aura [FILE.aura ...] (style checks)")
         print("       python -m aura test [PATH ...] (run Aura test files; default: aura_tests)")
         print("       python -m aura doctor")
         print("       python -m aura package init DIRECTORY --id ID --name NAME")
