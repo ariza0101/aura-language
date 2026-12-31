@@ -13,6 +13,7 @@ python -m aura examples/hello.aura
 python -m aura examples/collections.aura
 python -m aura doctor
 python -m aura check examples/hello.aura
+python -m aura test
 python -m aura
 ```
 
@@ -25,6 +26,10 @@ The discovery catalogue now tracks **526 external tools across 13 categories**, 
 - If/else, while and for-in loops, break/continue, functions, recursion, and closures
 - File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
 - Semicolon or newline statement separators, numeric/collection/string built-ins, command-line runner, interactive shell, and parse-only `aura check`
+
+## Aura-native testing
+
+Aura includes a small script-based test runner. Put trusted `.aura` test files in `aura_tests/` and run `python -m aura test`. Each file runs in a fresh interpreter and can use `assert(condition[, message])`. See [Aura-native testing](docs/testing.md).
 
 ## AI coding agents and specialist skills
 

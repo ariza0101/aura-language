@@ -801,6 +801,9 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] == "check":
         from .check import main as check_main
         return check_main(args[1:])
+    if args and args[0] == "test":
+        from .testing import main as testing_main
+        return testing_main(args[1:])
     if args and args[0] == "package":
         from .packages import main as packages_main
         return packages_main(args[1:])
@@ -819,6 +822,7 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] in ("-h", "--help"):
         print("Usage: python -m aura [run] [FILE.aura]")
         print("       python -m aura check FILE.aura [FILE.aura ...] (parse only; no execution)")
+        print("       python -m aura test [PATH ...] (run Aura test files; default: aura_tests)")
         print("       python -m aura doctor")
         print("       python -m aura package init DIRECTORY --id ID --name NAME")
         print("       python -m aura package validate [MANIFEST.json]")
