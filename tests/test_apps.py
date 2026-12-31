@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_registry_is_valid_and_ids_are_unique():
     registry = load_registry()
     ids = [entry["id"] for entry in registry["apps"]]
-    assert len(ids) >= 200
+    assert len(ids) >= 300
     assert len(ids) == len(set(ids))
-    assert {"vscode", "blender", "github", "claude", "godot"} <= set(ids)
+    assert {"vscode", "blender", "github", "claude", "godot", "stride", "bevy", "o3de", "playwright", "ollama", "pytorch", "ffmpeg"} <= set(ids)
     vscode = next(entry for entry in registry["apps"] if entry["id"] == "vscode")
     assert vscode["status"] == "workspace-extension"
     assert "TextMate syntax highlighting" in vscode["summary"]
