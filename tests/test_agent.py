@@ -58,11 +58,12 @@ def test_agent_cli_lists_supported_formats(capsys):
 
 
 def test_agent_cli_installs_selected_formats(tmp_path, capsys):
-    assert agent_main(["install", str(tmp_path), "--tools", "agents,claude"]) == 0
+    assert agent_main(["install", str(tmp_path), "--tools", "codex,claude"]) == 0
     output = capsys.readouterr().out
-    assert "3 written" in output
+    assert "4 written" in output
     assert (tmp_path / "AGENTS.md").is_file()
     assert (tmp_path / "CLAUDE.md").is_file()
+    assert (tmp_path / ".agents/skills/aura-language/SKILL.md").is_file()
     assert (tmp_path / ".claude/skills/aura-language/SKILL.md").is_file()
 
 
