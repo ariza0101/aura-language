@@ -81,7 +81,7 @@ def _tree_digest(root: Path) -> str:
     ignored = {".git", ".aura", "__pycache__"}
     for path in sorted(root.rglob("*"), key=lambda item: item.relative_to(root).as_posix()):
         relative = path.relative_to(root)
-        if any(part in ignored for part in relative.parts):
+        if relative.as_posix() == "aura.lock.json" or any(part in ignored for part in relative.parts):
             continue
         if path.is_symlink():
             raise ValueError(f"package source contains a symlink: {relative}")
