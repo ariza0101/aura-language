@@ -32,6 +32,10 @@ jobs:
         run: python -m aura --help
       - name: Run installed CLI help
         run: aura --help
+      - name: Run Aura doctor
+        run: aura doctor
+      - name: Check Aura version
+        run: aura --version
       - name: Run example program through module CLI
         run: python -m aura examples/hello.aura
       - name: Run example program through installed CLI
