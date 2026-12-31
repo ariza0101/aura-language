@@ -442,6 +442,7 @@ class Interpreter:
             "keys": lambda value: list(value.keys()) if isinstance(value, dict) else self._collection_error("keys", "a map"),
             "values": lambda value: list(value.values()) if isinstance(value, dict) else self._collection_error("values", "a map"),
             "has": self._has,
+            "delete": self._delete,
             "sum": self._sum,
             "all": self._all,
             "any": self._any,
@@ -557,6 +558,19 @@ class Interpreter:
             return collection.pop(index)
         except (IndexError, TypeError) as exc:
             raise AuraError(f"pop() failed: {exc}") from exc
+
+    @staticmethod
+    def _delete(collection: Any, key: Any) -> bool:
+        """Delete a key from a map and report whether it was present."""
+        if not isinstance(collection, dict):
+            raise AuraError("delete() expects a map")
+        try:
+            if key not in collection:
+                return False
+            del collection[key]
+            return True
+        except TypeError as exc:
+            raise AuraError("delete() map key must be hashable") from exc
 
     @staticmethod
     def _has(collection: Any, value: Any) -> bool:
