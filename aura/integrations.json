@@ -4198,7 +4198,7 @@
       "docs": "docs/apps-plugins-connectors.md"
     },
     {
-      "id": "k6",
+      "id": "k6-load-test",
       "name": "k6",
       "category": "testing-and-quality",
       "kind": "external-app",
