@@ -71,7 +71,8 @@
     "aura_native_skillpacks",
     "aura_skill_cli",
     "try_catch_exception_handling",
-    "throw_values"
+    "throw_values",
+    "finally_blocks"
   ],
   "not_implemented_yet": [
     "classes",
@@ -139,7 +140,8 @@
     "examples/modules/math.aura",
     "examples/slicing.aura",
     "examples/plugins/greeter/plugin.aura",
-    "examples/exceptions.aura"
+    "examples/exceptions.aura",
+    "examples/finally.aura"
   ],
   "validation": [
     "python -m compileall -q aura tests",
@@ -167,7 +169,8 @@
     "python -m aura connector init /tmp/aura-connector-smoke --id org.example.connector --name Connector",
     "python -m aura examples/modules/main.aura",
     "python -m aura examples/slicing.aura",
-    "python -m aura examples/exceptions.aura"
+    "python -m aura examples/exceptions.aura",
+    "python -m aura examples/finally.aura"
   ],
   "vscode_extension": "editors/vscode-aura",
   "integrations_registry": "aura/integrations.json",

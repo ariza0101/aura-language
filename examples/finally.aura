@@ -1,0 +1,18 @@
+fn save_checkpoint() {
+    print("Saving checkpoint")
+}
+
+try {
+    print("Running level")
+    throw "level failed"
+} catch problem {
+    print("Handled: " + problem)
+} finally {
+    save_checkpoint()
+}
+
+try {
+    print("Second task")
+} finally {
+    print("Cleanup always runs")
+}

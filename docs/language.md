@@ -167,7 +167,7 @@ Map literals support identifier-key shorthand: `{name: "Aura"}` uses the string 
 
 ## Exceptions
 
-Use `throw` to raise a value and `try/catch` to handle explicit thrown values or runtime Aura errors.
+Use `throw` to raise a value and `try/catch/finally` to handle explicit thrown values or runtime Aura errors. A `finally` block runs whether the try body succeeds, fails, returns, or breaks from a loop.
 
 ```aura
 try {
