@@ -60,6 +60,7 @@ python -m aura
 - [Architecture](docs/architecture.md)
 - [Master roadmap](ROADMAP.md)
 - [AI agent quickstart](docs/ai-agent-quickstart.md)
+- [One-command AI agent installer](docs/agent-installer.md)
 - [Quality and test policy](docs/quality-and-test-policy.md)
 - [Blender integration status](docs/blender-integration-status.md)
 
