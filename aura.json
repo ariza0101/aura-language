@@ -129,8 +129,15 @@
     "python -m aura apps categories",
     "python -m aura apps list --search blender",
     "python -m aura plugin validate examples/plugins/greeter/aura-plugin.json",
-    "python -m aura connector validate examples/connectors/status/aura-connector.json"
+    "python -m aura connector validate examples/connectors/status/aura-connector.json",
+    "python -m aura apps list --search blender --json",
+    "python -m aura plugin init /tmp/aura-plugin-smoke --id org.example.plugin --name Plugin",
+    "python -m aura connector init /tmp/aura-connector-smoke --id org.example.connector --name Connector"
   ],
   "vscode_extension": "editors/vscode-aura",
-  "integrations_registry": "aura/integrations.json"
+  "integrations_registry": "aura/integrations.json",
+  "manifest_schemas": {
+    "plugin": "schemas/aura-plugin.schema.json",
+    "connector": "schemas/aura-connector.schema.json"
+  }
 }
