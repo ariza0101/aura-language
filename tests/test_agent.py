@@ -9,7 +9,7 @@ from aura.agent import ADAPTERS, DOMAIN_SKILLS, install, main as agent_main
 
 def test_install_all_agent_instruction_formats(tmp_path):
     written, skipped = install(tmp_path, ["all"])
-    assert len(written) == len(ADAPTERS)
+    assert len(written) == len(set(ADAPTERS.values()))
     assert skipped == []
     for relative in ADAPTERS.values():
         assert (tmp_path / relative).is_file()
