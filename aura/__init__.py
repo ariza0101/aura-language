@@ -352,13 +352,28 @@ class Interpreter:
         self.globals = Environment()
         self._install_builtins()
 
+    @classmethod
+    def _stringify(cls, value: Any) -> str:
+        if value is None:
+            return "nil"
+        if value is True:
+            return "true"
+        if value is False:
+            return "false"
+        if isinstance(value, list):
+            return "[" + ", ".join(cls._stringify(item) for item in value) + "]"
+        if isinstance(value, dict):
+            pairs = (f"{cls._stringify(key)}: {cls._stringify(item)}" for key, item in value.items())
+            return "{" + ", ".join(pairs) + "}"
+        return str(value)
+
     def _install_builtins(self) -> None:
         builtins = {
-            "print": lambda *xs: self.output(" ".join(str(x) for x in xs)),
+            "print": lambda *xs: self.output(" ".join(self._stringify(x) for x in xs)),
             "input": lambda prompt="": self.input_fn(str(prompt)),
             "len": len,
             "type": lambda x: "nil" if x is None else ("bool" if isinstance(x, bool) else "number" if isinstance(x, (int, float)) else "string" if isinstance(x, str) else "array" if isinstance(x, list) else "map" if isinstance(x, dict) else type(x).__name__),
-            "str": str,
+            "str": self._stringify,
             "int": int,
             "float": float,
             "range": lambda *xs: list(range(*[int(x) for x in xs])),
