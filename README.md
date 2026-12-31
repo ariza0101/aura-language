@@ -86,7 +86,7 @@ This creates shared AGENTS.md, tool-specific instruction files, and reusable SKI
 
 ## VS Code
 
-Open this repository folder in VS Code. The `.vscode` folder provides recommended extensions, Python test discovery, and tasks for installing dependencies, running tests, launching the example, and validating the project. This is a Python-based development setup; a dedicated Aura language server, syntax highlighter, and debugger are not yet implemented.
+A small VS Code language extension now registers .aura files and provides TextMate syntax highlighting, comment toggling, bracket matching, and basic indentation. See [Aura Language Support for VS Code](editors/vscode-aura/README.md). Open this repository folder in VS Code. The `.vscode` folder provides recommended extensions, Python test discovery, and tasks for installing dependencies, running tests, launching the example, and validating the project. This is a Python-based development setup; a dedicated Aura language server, syntax highlighter, and debugger are not yet implemented.
 
 ## External creative tools
 
