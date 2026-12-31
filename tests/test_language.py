@@ -66,7 +66,7 @@ def test_wrong_argument_count_is_reported():
 
 def test_comments_and_escaped_strings():
     output = []
-    run('print("line\nnext") # comment\n', output.append)
+    run('print("line\\nnext") # comment\n', output.append)
     assert output == ["line\nnext"]
 
 
