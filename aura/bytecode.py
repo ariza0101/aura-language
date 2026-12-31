@@ -8,9 +8,10 @@ instead of silently falling back to the tree-walking interpreter.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
-from . import AuraError, Environment, Interpreter, Lexer, Parser
+from . import AuraError, AuraThrown, Environment, Interpreter, Lexer, LoopSignal, Parser, ReturnSignal
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,9 @@ class Compiler:
 
     def statement(self, node: Any) -> None:
         kind = node[0]
-        if kind == "let":
+        if kind == "import":
+            self.emit("IMPORT", (node[1], node[2]))
+        elif kind == "let":
             self.expression(node[2]); self.emit("DEFINE", node[1])
         elif kind == "assign":
             self.expression(node[2]); self.emit("STORE", node[1])
@@ -81,6 +84,12 @@ class Compiler:
             function_code = nested.compile(node[3])
             self.emit("MAKE_FUNCTION", (node[1], tuple(node[2]), function_code))
             self.emit("DEFINE", node[1])
+        elif kind == "throw":
+            self.expression(node[1]); self.emit("THROW")
+        elif kind == "try":
+            self.emit("TRY", (node[1], node[2], node[3], node[4]))
+        elif kind == "match":
+            self.expression(node[1]); self.emit("MATCH", node[2])
         elif kind == "return":
             if self.function_depth == 0:
                 raise AuraError("return can only be used inside a function")
@@ -266,6 +275,51 @@ class VirtualMachine:
             try:
                 if op == "CONST":
                     stack.append(arg)
+                elif op == "IMPORT":
+                    module_path, alias = arg
+                    previous_path = self.runtime.current_path
+                    try:
+                        if not bytecode.source_name.startswith("<"):
+                            self.runtime.current_path = Path(bytecode.source_name).expanduser().resolve()
+                        env.define(alias, self.runtime.load_module(module_path))
+                    finally:
+                        self.runtime.current_path = previous_path
+                elif op == "THROW":
+                    raise AuraThrown(stack.pop())
+                elif op == "MATCH":
+                    value = stack.pop()
+                    for pattern, body in arg:
+                        wildcard = pattern[0] == "name" and pattern[1] == "_"
+                        if wildcard or value == self.runtime.evaluate(pattern, env):
+                            self.runtime.execute(body, Environment(env))
+                            break
+                elif op == "TRY":
+                    body, catch_name, catch_body, finally_body = arg
+                    pending = None
+                    try:
+                        try:
+                            self.runtime.execute(body, Environment(env))
+                        except AuraThrown as exc:
+                            if catch_body is None:
+                                pending = exc
+                            else:
+                                local = Environment(env)
+                                local.define(catch_name, exc.value)
+                                self.runtime.execute(catch_body, local)
+                        except AuraError as exc:
+                            if catch_body is None:
+                                pending = exc
+                            else:
+                                local = Environment(env)
+                                local.define(catch_name, str(exc))
+                                self.runtime.execute(catch_body, local)
+                        except (ReturnSignal, LoopSignal) as signal:
+                            pending = signal
+                    finally:
+                        if finally_body is not None:
+                            self.runtime.execute(finally_body, Environment(env))
+                    if pending is not None:
+                        raise pending
                 elif op == "LOAD":
                     stack.append(env.get(arg))
                 elif op == "DEFINE":
@@ -409,7 +463,7 @@ class VirtualMachine:
         """Reject malformed instructions and invalid jump destinations."""
         size = len(bytecode.instructions)
         known = {
-            "CONST", "LOAD", "DEFINE", "STORE", "RESULT", "POP", "BUILD_LIST",
+            "CONST", "IMPORT", "THROW", "TRY", "MATCH", "LOAD", "DEFINE", "STORE", "RESULT", "POP", "BUILD_LIST",
             "BUILD_MAP", "INDEX", "SLICE", "MEMBER", "UNARY", "TRUTHY",
             "BINARY", "MAKE_FUNCTION", "RETURN", "CALL", "ENTER_SCOPE", "EXIT_SCOPE", "UNWIND", "JUMP",
             "JUMP_IF_FALSE", "JUMP_IF_TRUE", "SET_INDEX", "ITER_INIT",
