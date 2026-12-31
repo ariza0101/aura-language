@@ -1,0 +1,11 @@
+# Aura-native skill: Mobile application development
+fn skill() {
+    return {
+        id: "mobile-development",
+        title: "Mobile application development",
+        summary: "Design reliable mobile applications and device workflows",
+        workflow: ["Define iOS and Android support targets", "Model lifecycle, navigation, and offline states", "Request camera, location, and sensor permissions just in time", "Test on real devices and varied screen sizes", "Measure battery, startup, and network behaviour"],
+        guardrails: ["Do not claim Aura mobile runtime exists", "Respect platform permission policies", "Avoid collecting unnecessary personal data"]
+    }
+}
+skill()
