@@ -146,3 +146,13 @@ def test_check_cli_types_flag_reports_type_error(tmp_path, capsys):
 def test_check_types_does_not_execute_source():
     from aura.check import check_source
     check_source('print("must not execute")', type_check=True)
+
+
+def test_type_checker_accepts_every_built_in_aura_skillpack():
+    from pathlib import Path
+    from aura.check import check_file
+    skill_dir = Path(__file__).resolve().parents[1] / "aura" / "skillpacks"
+    skill_files = sorted(skill_dir.glob("*.aura"))
+    assert len(skill_files) == 45
+    for path in skill_files:
+        check_file(path, type_check=True)
