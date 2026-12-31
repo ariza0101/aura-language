@@ -40,6 +40,7 @@ class Compiler:
         self.source_name = source_name
         self.loops: list[dict[str, Any]] = []
         self.scope_depth = 0
+        self.function_depth = 0
 
     def emit(self, op: str, arg: Any = None) -> int:
         self.code.append(Instruction(op, arg))
@@ -74,6 +75,19 @@ class Compiler:
             self.emit("SET_INDEX")
         elif kind == "expr":
             self.expression(node[1]); self.emit("RESULT")
+        elif kind == "fn":
+            nested = Compiler(self.source_name)
+            nested.function_depth = self.function_depth + 1
+            function_code = nested.compile(node[3])
+            self.emit("MAKE_FUNCTION", (node[1], tuple(node[2]), function_code))
+        elif kind == "return":
+            if self.function_depth == 0:
+                raise AuraError("return can only be used inside a function")
+            if node[1] is None:
+                self.emit("CONST", None)
+            else:
+                self.expression(node[1])
+            self.emit("RETURN")
         elif kind == "if":
             self.expression(node[1])
             otherwise = self.emit("JUMP_IF_FALSE", -1)
@@ -206,6 +220,25 @@ class Compiler:
             )
 
 
+@dataclass
+class VMFunction:
+    name: str
+    params: tuple[str, ...]
+    code: Bytecode
+    closure: Environment
+    vm: "VirtualMachine"
+
+    def __call__(self, *args: Any) -> Any:
+        if len(args) != len(self.params):
+            raise AuraError(
+                f"{self.name}() expects {len(self.params)} argument(s), got {len(args)}"
+            )
+        local = Environment(self.closure)
+        for name, value in zip(self.params, args):
+            local.define(name, value)
+        return self.vm.run(self.code, environment=local)
+
+
 class VirtualMachine:
     """Verified, deterministic stack VM for compiled Aura bytecode."""
 
@@ -216,10 +249,10 @@ class VirtualMachine:
     def _truthy(value: Any) -> bool:
         return Interpreter.truthy(value)
 
-    def run(self, bytecode: Bytecode) -> Any:
+    def run(self, bytecode: Bytecode, environment: Environment | None = None) -> Any:
         self.verify(bytecode)
         stack: list[Any] = []
-        scopes = [self.runtime.globals]
+        scopes = [environment if environment is not None else self.runtime.globals]
         iterators: list[Any] = []
         ip = 0
         result = None
@@ -304,6 +337,11 @@ class VirtualMachine:
                         stack.append(operations[arg]())
                     except (TypeError, ZeroDivisionError) as exc:
                         raise AuraError(f"Invalid operation '{arg}': {exc}") from exc
+                elif op == "MAKE_FUNCTION":
+                    name, params, function_code = arg
+                    stack.append(VMFunction(name, params, function_code, env, self))
+                elif op == "RETURN":
+                    return stack.pop()
                 elif op == "CALL":
                     args = stack[-arg:] if arg else []
                     if arg: del stack[-arg:]
@@ -372,7 +410,7 @@ class VirtualMachine:
         known = {
             "CONST", "LOAD", "DEFINE", "STORE", "RESULT", "POP", "BUILD_LIST",
             "BUILD_MAP", "INDEX", "SLICE", "MEMBER", "UNARY", "TRUTHY",
-            "BINARY", "CALL", "ENTER_SCOPE", "EXIT_SCOPE", "UNWIND", "JUMP",
+            "BINARY", "MAKE_FUNCTION", "RETURN", "CALL", "ENTER_SCOPE", "EXIT_SCOPE", "UNWIND", "JUMP",
             "JUMP_IF_FALSE", "JUMP_IF_TRUE", "SET_INDEX", "ITER_INIT",
             "ITER_NEXT", "ITER_END", "HALT",
         }
