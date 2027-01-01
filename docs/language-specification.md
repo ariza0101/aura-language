@@ -200,6 +200,9 @@ try {
 | `split(value[, separator])`, `join(separator, array)` | Split a string into an array or join an array of strings |
 | `replace(value, old, new)` | Replace all occurrences of a substring |
 | `starts_with(value, prefix)`, `ends_with(value, suffix)`, `contains(value, part)` | String prefix, suffix, and substring checks |
+| `enumerate(array_or_string[, start])` | Returns `[index, value]` pairs, beginning at the optional integer start (default 0) |
+| `zip(array_or_string, ...)` | Returns arrays of corresponding items and stops at the shortest input; zero inputs return an empty array |
+| `sorted(array)`, `reversed(array_or_string)` | Return a new sorted or reversed array without mutating the input |
 
 ## Errors and limits
 
