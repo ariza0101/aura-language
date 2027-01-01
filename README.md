@@ -25,7 +25,7 @@ The discovery catalogue now tracks **526 external tools across 13 categories**, 
 - Arithmetic, comparisons, boolean operators, and runtime `assert(condition[, message])` checks
 - If/elif/else and match/case, while and for-in loops, break/continue, functions, recursion, closures, and basic try/catch/finally exception handling
 - File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
-- Semicolon or newline statement separators, numeric/collection/string built-ins, command-line runner, interactive shell, and parse-only `aura check`
+- Semicolon or newline statement separators; numeric, collection, and string built-ins including `enumerate`, `zip`, `sorted`, and `reversed`; command-line runner, interactive shell, and parse-only `aura check`
 
 ## Aura-native testing
 

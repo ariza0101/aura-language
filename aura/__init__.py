@@ -546,6 +546,10 @@ class Interpreter:
             "starts_with": self._starts_with,
             "ends_with": self._ends_with,
             "contains": self._contains,
+            "enumerate": self._enumerate,
+            "zip": self._zip,
+            "sorted": self._sorted,
+            "reversed": self._reversed,
         }
         target = env or self.globals
         for name, value in builtins.items():
@@ -610,6 +614,35 @@ class Interpreter:
     @staticmethod
     def _collection_error(name: str, expected: str) -> Any:
         raise AuraError(f"{name}() expects {expected}")
+
+    @staticmethod
+    def _enumerate(values: Any, start: Any = 0) -> list[list[Any]]:
+        if not isinstance(values, (list, str)):
+            raise AuraError("enumerate() expects an array or string")
+        if type(start) is not int:
+            raise AuraError("enumerate() start must be an integer")
+        return [[index, value] for index, value in enumerate(values, start)]
+
+    @staticmethod
+    def _zip(*values: Any) -> list[list[Any]]:
+        if any(not isinstance(value, (list, str)) for value in values):
+            raise AuraError("zip() expects arrays or strings")
+        return [list(items) for items in zip(*values)]
+
+    @staticmethod
+    def _sorted(values: Any) -> list[Any]:
+        if not isinstance(values, list):
+            raise AuraError("sorted() expects an array")
+        try:
+            return sorted(values)
+        except TypeError as exc:
+            raise AuraError(f"sorted() items cannot be compared: {exc}") from exc
+
+    @staticmethod
+    def _reversed(values: Any) -> list[Any]:
+        if not isinstance(values, (list, str)):
+            raise AuraError("reversed() expects an array or string")
+        return list(reversed(values))
 
     @staticmethod
     def _numeric_argument(name: str, value: Any) -> int | float:
@@ -1154,3 +1187,43 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+def test_enumerate_returns_index_value_pairs_and_supports_start():
+    output = []
+    run('print(enumerate(["a", "b"], 3))', output.append)
+    assert output == ["[[3, a], [4, b]]"]
+
+
+def test_zip_stops_at_shortest_input():
+    output = []
+    run('print(zip([1, 2, 3], ["a", "b"]))', output.append)
+    assert output == ["[[1, a], [2, b]]"]
+
+
+def test_sorted_and_reversed_do_not_mutate_input():
+    output = []
+    run('''
+let values = [3, 1, 2]
+print(sorted(values))
+print(reversed(values))
+print(values)
+''', output.append)
+    assert output == ["[1, 2, 3]", "[2, 1, 3]", "[3, 1, 2]"]
+
+
+def test_collection_builtins_validate_arguments():
+    with pytest.raises(AuraError, match="enumerate\\(\\) start must be an integer"):
+        run('enumerate([1], "zero")')
+    with pytest.raises(AuraError, match="zip\\(\\) expects"):
+        run('zip([1], 2)')
+    with pytest.raises(AuraError, match="sorted\\(\\) expects an array"):
+        run('sorted("abc")')
+    with pytest.raises(AuraError, match="reversed\\(\\) expects"):
+        run('reversed(42)')
+
+
+def test_collection_builtins_work_in_vm_too():
+    from aura.bytecode import run_source
+    output = []
+    run_source('print(enumerate(["x", "y"]))\\nprint(sorted([3, 1, 2]))', output.append)
+    assert output == ["[[0, x], [1, y]]", "[1, 2, 3]"]
