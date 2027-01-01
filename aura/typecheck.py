@@ -220,7 +220,14 @@ class StaticTypeChecker:
         for stmt in statements:
             kind = stmt[0]
             if kind == "let":
-                self.define(stmt[1], self.expression(stmt[2]))
+                if len(stmt) > 3 and stmt[2] is not None:
+                    actual = self.expression(stmt[3])
+                    expected = TypeInfo(stmt[2])
+                    if expected.kind != "any" and not self.compatible(expected, actual):
+                        self.error(f"variable '{stmt[1]}' is declared as {expected.kind} but its value is {actual.kind}")
+                    self.define(stmt[1], expected if expected.kind != "any" else actual)
+                else:
+                    self.define(stmt[1], self.expression(stmt[3] if len(stmt) > 3 else stmt[2]))
             elif kind == "assign":
                 self.assign(stmt[1], self.expression(stmt[2]))
             elif kind == "set_index":
