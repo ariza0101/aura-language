@@ -10,6 +10,7 @@ Requires Python 3.10 or newer.
 
 ```bash
 python -m aura examples/hello.aura
+python -m aura examples/collection_utilities.aura
 python -m aura examples/collections.aura
 python -m aura doctor
 python -m aura check examples/hello.aura
