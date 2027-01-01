@@ -66,7 +66,7 @@ def test_wrong_argument_count_is_reported():
 
 def test_comments_and_escaped_strings():
     output = []
-    run('print("line\\nnext") # comment\n', output.append)
+    run('print("line\nnext") # comment\n', output.append)
     assert output == ["line\nnext"]
 
 
@@ -1109,7 +1109,7 @@ def test_collection_builtins_work_in_vm_too():
 def test_typed_let_declarations_are_parsed_and_checked():
     from aura.typecheck import check_types
 
-    check_types('let count: number = 3\\nlet title: string = "Aura"\\nlet ready: bool = true')
+    check_types('let count: number = 3\nlet title: string = "Aura"\nlet ready: bool = true')
     with pytest.raises(AuraError, match="declared as number but its value is string"):
         check_types('let count: number = "three"')
 
@@ -1117,7 +1117,7 @@ def test_typed_let_declarations_are_parsed_and_checked():
 def test_typed_let_declarations_accept_any_and_infer_unannotated_values():
     from aura.typecheck import check_types
 
-    check_types('let value: any = "dynamic"\\nlet inferred = 42')
+    check_types('let value: any = "dynamic"\nlet inferred = 42')
 
 
 def test_typed_let_declarations_reject_unknown_type_names():
@@ -1128,7 +1128,7 @@ def test_typed_let_declarations_reject_unknown_type_names():
 def test_typed_let_declarations_execute_in_interpreter_and_vm():
     from aura.bytecode import run_source
 
-    source = 'let count: number = 3\\nprint(count)'
+    source = 'let count: number = 3\nprint(count)'
     output = []
     run(source, output.append)
     assert output == ["3"]
