@@ -70,7 +70,7 @@ class Compiler:
         if kind == "import":
             self.emit("IMPORT", (node[1], node[2]))
         elif kind == "let":
-            self.expression(node[2]); self.emit("DEFINE", node[1])
+            self.expression(node[3] if len(node) > 3 else node[2]); self.emit("DEFINE", node[1])
         elif kind == "assign":
             self.expression(node[2]); self.emit("STORE", node[1])
         elif kind == "set_index":
