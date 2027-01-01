@@ -246,12 +246,18 @@ class Parser:
             return ("import", module_path, alias)
         if self.match("LET"):
             name = self.expect("IDENT", "Expected variable name").value
-            self.expect("OP", "Expected '=' after variable name")
+            annotation = None
+            if self.match(":"):
+                annotation = self.expect("IDENT", "Expected a type name after ':'").value
+                if annotation not in ("number", "string", "bool", "nil", "array", "map", "any"):
+                    token = self.tokens[self.i - 1]
+                    raise AuraError(f"[{token.line}:{token.column}] Unknown type '{annotation}'")
+            self.expect("OP", "Expected '=' after variable name or type annotation")
             # The operator token must specifically be '='.
             if self.tokens[self.i - 1].value != "=":
                 t = self.tokens[self.i - 1]
-                raise AuraError(f"[{t.line}:{t.column}] Expected '=' after variable name")
-            return ("let", name, self.expression())
+                raise AuraError(f"[{t.line}:{t.column}] Expected '=' after variable name or type annotation")
+            return ("let", name, annotation, self.expression())
         if self.match("FN"):
             name = self.expect("IDENT", "Expected function name").value
             self.expect("(", "Expected '(' after function name")
@@ -850,7 +856,7 @@ class Interpreter:
         if kind == "import":
             env.define(stmt[2], self.load_module(stmt[1]))
         elif kind == "let":
-            env.define(stmt[1], self.evaluate(stmt[2], env))
+            env.define(stmt[1], self.evaluate(stmt[3] if len(stmt) > 3 else stmt[2], env))
         elif kind == "assign":
             env.assign(stmt[1], self.evaluate(stmt[2], env))
         elif kind == "set_index":
