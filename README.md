@@ -21,7 +21,7 @@ python -m aura
 
 The discovery catalogue now tracks **526 external tools across 13 categories**, including **124 game-development tools**, **79 media/audio/image tools**, and a new education-and-learning category. These are discovery records, not 526 working Aura integrations; check each entry's status before relying on it.
 
-- Variables, numbers, strings, booleans, nil, arrays, maps, indexed reads/writes, map-key deletion, and array/string slicing
+- Variables with optional `number`, `string`, `bool`, `nil`, `array`, `map`, or `any` annotations (checked by `aura check`), numbers, strings, booleans, nil, arrays, maps, indexed reads/writes, map-key deletion, and array/string slicing
 - Arithmetic, comparisons, boolean operators, and runtime `assert(condition[, message])` checks
 - If/elif/else and match/case, while and for-in loops, break/continue, functions, recursion, closures, and basic try/catch/finally exception handling
 - File-based module imports with isolated namespaces, relative resolution, caching, and circular-import detection
